@@ -1,0 +1,341 @@
+<section class="slide title" id="title" data-auto="title">
+  <aside class="notes"><p>Open with the week's inventory: criteria, an evaluator, resets, memory, subagents, a durable log. Each was added for a reason. Today the question is which of them still earns its place, and how anyone would know. Every lab today starts from supplied result files, so nobody depends on their own earlier runs.</p></aside>
+</section>
+
+<section class="slide" id="agenda" data-auto="agenda"></section>
+
+<section class="slide" id="review-day3" data-lo="LO4">
+  <div class="kicker">Review of Day 3</div>
+  <h2>A retry after a crash</h2>
+  <div class="quiz" data-type="single" data-lo="LO4">
+    <p class="lead">Nassakh's harness dies after a catalogue write committed and before its event was logged. A new harness resumes. What keeps the record from being written twice?</p>
+    <div class="opts">
+      <div class="opt" data-why="A resumed harness redoes the step precisely because its event is missing">The new harness skips every write step</div>
+      <div class="opt" data-why="The log and the catalogue are separate stores; the log undoes nothing">The event log rolls the write back</div>
+      <div class="opt" data-ok>The write tool's key, derived from the session and the step, returns the first answer</div>
+      <div class="opt" data-why="A person approves publishing, not each draft write; nobody sees the retry">The unit head's approval of the batch</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> The resumed harness redoes the step; the idempotency key makes the redo harmless.</div>
+  </div>
+  <aside class="notes"><p>Answer: C. Lab 3.3's kill-after-write event, explained by Lab 3.4.</p></aside>
+</section>
+
+<!-- ======================= SESSION 1 ======================= -->
+<section class="slide section" id="s1" data-auto="section" data-session="1"></section>
+
+<section class="slide" data-label="The question" id="ablation-question" data-lo="LO5">
+  <div class="kicker">Ablation</div>
+  <h2>Remove one component at a time, with the model held fixed</h2>
+  <table class="t small">
+    <tr><th>Variant</th><th>criteria</th><th>evaluator</th><th>reset</th><th>memory</th></tr>
+    <tr class="hl"><td>full</td><td>on</td><td>on</td><td>on</td><td>on</td></tr>
+    <tr><td>no-criteria</td><td>off</td><td>on</td><td>on</td><td>on</td></tr>
+    <tr><td>no-evaluator</td><td>on</td><td>off</td><td>on</td><td>on</td></tr>
+    <tr><td>no-reset</td><td>on</td><td>on</td><td>off</td><td>on</td></tr>
+    <tr><td>no-memory</td><td>on</td><td>on</td><td>on</td><td>off</td></tr>
+  </table>
+  <p class="small mt">Same model, same tasks, same seeds: a difference comes from the component removed.</p>
+  <aside class="notes"><p>Each variant answers one question: what does this component buy, given all the others? Adding components one at a time from a bare loop answers a different question and costs more runs. Ask the room which of the four they expect to matter most, and write the guesses down: Lab 4.2 checks them.</p></aside>
+</section>
+
+<section class="slide" data-label="Count" id="count-calls" data-lo="LO5">
+  <div class="kicker">Lab 4.1 · the pilot</div>
+  <h2>The whole matrix needs about 2,240 calls; the unit has 1,500</h2>
+  <div class="cols cols-2">
+    <div class="bars">
+      <div class="row"><span>full</span><div class="bar c-teal" style="--w:87%"></div><span class="val">8.7</span></div>
+      <div class="row"><span>no-criteria</span><div class="bar c-cyan" style="--w:50%"></div><span class="val">5.0</span></div>
+      <div class="row"><span>no-evaluator</span><div class="bar c-cyan" style="--w:63%"></div><span class="val">6.3</span></div>
+      <div class="row"><span>no-reset</span><div class="bar c-cyan" style="--w:93%"></div><span class="val">9.3</span></div>
+      <div class="row"><span>no-memory</span><div class="bar c-cyan" style="--w:80%"></div><span class="val">8.0</span></div>
+    </div>
+    <ul class="bullets small">
+      <li>Calls per run from a pilot: one trial on three tasks</li>
+      <li>Calls = Σ calls per run × tasks × trials</li>
+      <li>5 variants × 12 tasks × 5 trials ≈ 2,240</li>
+    </ul>
+  </div>
+  <aside class="notes"><p>Pilot numbers from data/ablation/pilot.json, stand-in A. A missing criteria file ends runs early, which is why no-criteria is the cheapest per run and, as Lab 4.2 shows, the dearest per accepted task. Free hosted models also limit requests per minute and per day: check the provider's limits page before planning a study on them.</p></aside>
+</section>
+
+<section class="slide" data-label="What fits" id="what-fits" data-lo="LO5">
+  <div class="kicker">Lab 4.1 · candidates</div>
+  <h2>Spend the budget on tasks before trials</h2>
+  <table class="t small">
+    <tr><th>Variants</th><th class="num">Tasks</th><th class="num">Trials</th><th class="num">Calls</th><th>Reads as</th></tr>
+    <tr class="hl"><td>all five</td><td class="num">12</td><td class="num">3</td><td class="num">1,344</td><td>every component, the whole suite</td></tr>
+    <tr><td>all five</td><td class="num">8</td><td class="num">5</td><td class="num">1,493</td><td>no margin left</td></tr>
+    <tr><td>all five</td><td class="num">10</td><td class="num">4</td><td class="num">1,493</td><td>no margin left</td></tr>
+    <tr><td>three of five</td><td class="num">12</td><td class="num">5</td><td class="num">1,460</td><td>two components never tested</td></tr>
+  </table>
+  <aside class="notes"><p>Tasks differ more than trials of one task, and the interval of Session 2 is computed over tasks: twelve tasks give it more to work with than eight. Three trials is the least that says something about success in every trial. The slice in step 5 cost 2% and 11% more per run than the pilot: the chosen matrix then needs about 1,431 calls, still inside. With a 20% reserve for retries and rate limits (the stretch), ten tasks by three trials is the choice.</p></aside>
+</section>
+
+<section class="slide" id="checkpoint-1" data-lo="LO5">
+  <div class="kicker">Checkpoint</div>
+  <h2>Which matrix answers the question?</h2>
+  <div class="quiz" data-type="single" data-lo="LO5">
+    <p class="lead">The unit head asks which of the four components to keep. Which matrix fits 1,500 calls and answers her?</p>
+    <div class="opts">
+      <div class="opt" data-ok>All five variants, twelve tasks, three trials</div>
+      <div class="opt" data-why="Fits, but two components are never removed, so the question is answered for only two">Full, no-evaluator and no-reset, twelve tasks, five trials</div>
+      <div class="opt" data-why="Twelve trials of three tasks says little about tasks in general; the interval is over tasks">All five variants, three tasks, twelve trials</div>
+      <div class="opt" data-why="About 2,240 calls: half again the budget">All five variants, twelve tasks, five trials</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> Every component needs its variant, and tasks buy more certainty than repeated trials of the same few.</div>
+  </div>
+  <aside class="notes"><p>Answer: A.</p></aside>
+</section>
+
+<section class="slide lab" id="lab-4-1" data-auto="lab" data-lab="4.1">
+  <aside class="notes"><p>Walk the room. Usual problems: using the full variant's calls for every variant; forgetting that every variant runs every task; choosing by the largest number of runs instead of by what the question needs. The slice runs on the stand-in in seconds; with hosted models it is the only part of the matrix anyone runs today.</p></aside>
+</section>
+
+<!-- ======================= SESSION 2 ======================= -->
+<section class="slide section" id="s2" data-auto="section" data-session="2"></section>
+
+<section class="slide" data-label="Every and any" id="every-any" data-lo="LO5">
+  <div class="kicker">Repeated trials</div>
+  <h2>Success in any trial flatters; success in every trial is what runs unattended</h2>
+  <div class="cols cols-2">
+    <div class="card c-coral flat"><h4>pass@k: any of k</h4><p class="small mb0">1 − C(n − c, k) / C(n, k). Grows with k. Right when a person picks the best of k attempts.</p></div>
+    <div class="card c-teal flat"><h4>pass^k: all of k</h4><p class="small mb0">C(c, k) / C(n, k). Falls with k. Right when the harness must succeed every time it runs.</p></div>
+  </div>
+  <p class="small mt">n trials of a task, c accepted; averaged over tasks.</p>
+  <aside class="notes"><p>Sources: Chen et al. 2021 (pass@k, with this unbiased estimator); Yao et al., tau-bench, 2024 (pass^k, reliability over repeated trials, with pass^8 below 25% in its retail domain for the best agent then tested). Nassakh writes catalogue code overnight with nobody choosing among attempts: pass^k is its measure.</p></aside>
+</section>
+
+<section class="slide" data-label="Lab 4.2 pass" id="pass-numbers" data-lo="LO5">
+  <div class="kicker">Lab 4.2 · 300 runs on stand-in A</div>
+  <h2>The full harness passes 62% of runs, but three in a row only 19% of the time</h2>
+  <table class="t small">
+    <tr><th>Variant</th><th class="num">pass^1</th><th class="num">pass^3</th><th class="num">pass^5</th><th class="num">pass@3</th></tr>
+    <tr class="hl"><td>full</td><td class="num">0.62</td><td class="num">0.19</td><td class="num">0.00</td><td class="num">0.97</td></tr>
+    <tr><td>no-reset</td><td class="num">0.45</td><td class="num">0.07</td><td class="num">0.00</td><td class="num">0.87</td></tr>
+    <tr><td>no-memory</td><td class="num">0.43</td><td class="num">0.04</td><td class="num">0.00</td><td class="num">0.84</td></tr>
+    <tr><td>no-evaluator</td><td class="num">0.30</td><td class="num">0.03</td><td class="num">0.00</td><td class="num">0.63</td></tr>
+    <tr><td>no-criteria</td><td class="num">0.15</td><td class="num">0.00</td><td class="num">0.00</td><td class="num">0.40</td></tr>
+  </table>
+  <aside class="notes"><p>From data/ablation/ablation_A.csv: five variants, twelve tasks, five trials. No task passed all five trials in any variant. A report that said "97% of tasks solved" (pass@3) would describe the same harness. Ask which number belongs on the unit head's slide.</p></aside>
+</section>
+
+<section class="slide" data-label="Bootstrap" id="cluster-bootstrap" data-lo="LO5">
+  <div class="kicker">Intervals</div>
+  <h2>Resample whole tasks, not runs</h2>
+  <div class="flow">
+    <div class="step c-navy"><b>Per task</b>acceptance with and without the component</div>
+    <div class="arrow">→</div>
+    <div class="step c-teal"><b>Resample</b>twelve tasks with replacement, 2,000 times</div>
+    <div class="arrow">→</div>
+    <div class="step c-coral"><b>Interval</b>2.5th and 97.5th percentile of the mean difference</div>
+  </div>
+  <div class="callout warn small mt"><b>Trials of one task move together.</b> Treating 60 runs as independent misstates the uncertainty, and the question is about tasks like these.</div>
+  <aside class="notes"><p>Keeping both variants of a task together also cancels its difficulty out of the difference. The stretch resamples runs instead: for the reset the interval over runs, −0.35 to +0.02, includes zero, while the paired interval over tasks, −0.27 to −0.08, does not. Same data, different question answered.</p></aside>
+</section>
+
+<section class="slide" data-label="Lab 4.2 effects" id="effects" data-lo="LO5">
+  <div class="kicker">Lab 4.2 · removing each component, stand-in A</div>
+  <h2>On stand-in A, every component pays, and the criteria file most</h2>
+  <table class="t small">
+    <tr><th>Removed</th><th class="num">Change in acceptance</th><th class="num">95% interval</th><th class="num">Tokens per accepted</th></tr>
+    <tr><td>none (full)</td><td class="num">·</td><td class="num">·</td><td class="num">7,191</td></tr>
+    <tr><td>criteria</td><td class="num">−0.47</td><td class="num">−0.52 to −0.42</td><td class="num">26,924</td></tr>
+    <tr><td>evaluator</td><td class="num">−0.32</td><td class="num">−0.40 to −0.23</td><td class="num">12,141</td></tr>
+    <tr><td>memory</td><td class="num">−0.18</td><td class="num">−0.28 to −0.08</td><td class="num">8,176</td></tr>
+    <tr><td>reset</td><td class="num">−0.17</td><td class="num">−0.27 to −0.08</td><td class="num">12,988</td></tr>
+  </table>
+  <aside class="notes"><p>Intervals over tasks, 2,000 resamples, seed 0. All four intervals are below zero: keep all four, on this model. Removing the memory saves tokens per run (3,543 against 4,435) and still costs more per accepted task. Compare with the room's guesses from the start of the session.</p></aside>
+</section>
+
+<section class="slide" data-label="Decide" id="decision-rule" data-lo="LO5">
+  <div class="kicker">Keep, simplify or remove</div>
+  <h2>Write the rule down before you look at the numbers</h2>
+  <div class="cols cols-3">
+    <div class="card c-teal"><h4>Keep</h4><p class="small mb0">Removing it lowers acceptance, and the whole interval is below zero.</p></div>
+    <div class="card c-amber"><h4>Simplify</h4><p class="small mb0">The interval includes zero, but it carries a duty no metric here measures, or a cheaper form keeps its benefit.</p></div>
+    <div class="card c-coral"><h4>Remove</h4><p class="small mb0">The interval includes zero and the component costs tokens, time or upkeep.</p></div>
+  </div>
+  <aside class="notes"><p>A rule written after seeing the numbers tends to fit the numbers. An approval pause is the clearest "duty no metric measures": it may not change acceptance and still stays. An interval that includes zero is not proof of no effect: with more tasks it might exclude zero. Say what was run, and decide.</p></aside>
+</section>
+
+<section class="slide" id="checkpoint-2" data-lo="LO5">
+  <div class="kicker">Checkpoint</div>
+  <h2>An interval across zero</h2>
+  <div class="quiz" data-type="single" data-lo="LO5">
+    <p class="lead">Removing a component changes acceptance by −0.04, with an interval from −0.12 to +0.05 over twelve tasks. It costs 20% more tokens per run. What do you report?</p>
+    <div class="opts">
+      <div class="opt" data-why="The interval includes no effect; −0.04 alone is not evidence that it pays">Keep it: acceptance falls without it</div>
+      <div class="opt" data-why="Not shown to have no effect either; only that this study cannot tell">Remove it: it has been shown to do nothing</div>
+      <div class="opt" data-why="More trials of the same twelve tasks narrow little; the interval is over tasks">Run five more trials of the same tasks before deciding</div>
+      <div class="opt" data-ok>No measured benefit at a measured cost: remove or simplify it, and say what was run</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> The data allow no effect and the cost is certain; the report states the interval and the decision rule.</div>
+  </div>
+  <aside class="notes"><p>Answer: D. If the component carries a duty, such as an approval, the rule says simplify, not remove.</p></aside>
+</section>
+
+<section class="slide lab" id="lab-4-2" data-auto="lab" data-lab="4.2">
+  <aside class="notes"><p>Walk the room. Usual problems: computing pass^k as the mean to the power k (it ignores that tasks differ); resampling runs; dividing tokens by runs instead of accepted runs. The reference functions in nassakh.py let participants check their own.</p></aside>
+</section>
+
+<!-- ======================= SESSION 3 ======================= -->
+<section class="slide section" id="s3" data-auto="section" data-session="3"></section>
+
+<section class="slide" data-label="Assumptions" id="assumptions" data-lo="LO5">
+  <div class="kicker">Components encode assumptions</div>
+  <h2>Every component was added for a weakness of the model it was built with</h2>
+  <div class="cols cols-2">
+    <table class="t small">
+      <tr><th>Component</th><th>Assumes the model…</th></tr>
+      <tr><td>criteria</td><td>declares done too early</td></tr>
+      <tr><td>evaluator</td><td>praises its own work</td></tr>
+      <tr><td>reset</td><td>wraps up as its window fills</td></tr>
+      <tr><td>memory</td><td>forgets lessons between sessions</td></tr>
+    </table>
+    <div class="callout note small"><b>Reported in practice.</b> Context resets that a harness needed with one model became dead weight with a later one.</div>
+  </div>
+  <aside class="notes"><p>Sources: Anthropic, "Harness design for long-running application development" (resets for context anxiety with Sonnet 4.5, no longer needed with Opus 4.5), and "Scaling Managed Agents", which describes such resets as having become dead weight with a newer model. A new model is a new experiment: the components stay until the numbers say otherwise.</p></aside>
+</section>
+
+<section class="slide" data-label="Lab 4.3 result" id="retest" data-lo="LO5">
+  <div class="kicker">Lab 4.3 · full, no-reset and no-memory, 12 tasks × 5 trials per model</div>
+  <h2>On stand-in B the memory notes no longer pay, and the reset only saves tokens</h2>
+  <table class="t small">
+    <tr><th>Model</th><th>Removed</th><th class="num">Change in acceptance</th><th class="num">95% interval</th><th class="num">Tokens per accepted, with</th><th class="num">without</th></tr>
+    <tr><td>A (window 3,000)</td><td>reset</td><td class="num">−0.12</td><td class="num">−0.18 to −0.05</td><td class="num">7,091</td><td class="num">11,548</td></tr>
+    <tr><td>A</td><td>memory</td><td class="num">−0.17</td><td class="num">−0.27 to −0.07</td><td class="num">7,091</td><td class="num">7,726</td></tr>
+    <tr><td>B (window 60,000)</td><td>reset</td><td class="num">0.00</td><td class="num">0.00 to 0.00</td><td class="num">5,475</td><td class="num">6,462</td></tr>
+    <tr class="hl"><td>B</td><td>memory</td><td class="num">−0.02</td><td class="num">−0.05 to 0.00</td><td class="num">5,475</td><td class="num">4,469</td></tr>
+  </table>
+  <p class="small mt">By the rule of Session 2: on B, remove the memory notes; simplify the reset to what still saves tokens.</p>
+  <aside class="notes"><p>From the course's run of Lab 4.3 (seed 2407, stand-ins). On A both intervals are below zero: keep both. On B the memory notes' interval includes zero and an accepted task costs about a fifth more with them: no measured gain at a measured cost, so they go. The reset is a different case: B never wrapped up early, so the reset never rescued a run, but it still keeps each prompt short, about 15% fewer tokens per accepted task. It no longer buys acceptance and still saves cost: simplify it to a plain trim. The stretch checks the evaluator on B: −0.47 (−0.62 to −0.32), still the component that pays most.</p></aside>
+</section>
+
+<section class="slide" data-label="Retest note" id="retest-note" data-lo="LO5">
+  <div class="kicker">Lab 4.3 · step 5</div>
+  <h2>A retest ends in a dated note, not in a memory of a meeting</h2>
+  <pre class="code s" data-file="CHANGELOG.md"><code class="language-markdown">Retest 2026-11, reset and memory components.
+Models: A stand-in-A, B stand-in-B.
+Ran full, no-reset and no-memory, 12 suite tasks x 5 trials
+per model, seed 2407.
+Removing the reset: A -0.12 (-0.18 to -0.05); B +0.00 (+0.00 to +0.00).
+Removing the memory notes: A -0.17 (-0.27 to -0.07); B -0.02 (-0.05 to +0.00).
+Decision on B: remove the memory notes; simplify the reset to a
+plain context trim. Keep both on A. Revisit when the suite gains
+tasks that repeat the lessons in the notes.</code></pre>
+  <aside class="notes"><p>The note names the models, the matrix, the seed, the interval, the decision and the condition to revisit. The capstone design record carries notes of this kind; the follow-up assignment repeats the ablation on a second model.</p></aside>
+</section>
+
+<section class="slide" id="checkpoint-3" data-lo="LO5">
+  <div class="kicker">Checkpoint</div>
+  <h2>A component that stopped paying</h2>
+  <div class="quiz" data-type="single" data-lo="LO5">
+    <p class="lead">After a model change, removing the evaluator no longer changes acceptance on the suite (interval −0.03 to +0.02). What should the harness engineer do?</p>
+    <div class="opts">
+      <div class="opt" data-why="The interval says the old reason is gone on this suite; keeping it unexamined keeps its cost">Keep it, since it paid on the old model</div>
+      <div class="opt" data-ok>Record the retest and decide on its cost, keeping a way to switch it back on</div>
+      <div class="opt" data-why="Removing it everywhere ignores models and tasks where it may still pay">Remove it from every harness in the unit</div>
+      <div class="opt" data-why="The old model's numbers do not describe the new model">Average the old and new results and decide on that</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> The evidence is about this model and these tasks; a dated note and a switch keep the decision reversible.</div>
+  </div>
+  <aside class="notes"><p>Answer: B.</p></aside>
+</section>
+
+<section class="slide lab" id="lab-4-3" data-auto="lab" data-lab="4.3">
+  <aside class="notes"><p>Walk the room. Usual problems: comparing A's full with B's no-reset (change one thing at a time: the component within a model, the model within a variant); reading B's interval of exactly zero as an error (every task gave the same result with and without the reset); calling the reset on B "remove" without looking at what it still saves. With hosted models the lab cuts itself to two tasks and two trials, about 200 calls, and its intervals are then too wide to decide anything: say so, and let those tables report what they saw. The whole matrix on hosted models is a night's job.</p></aside>
+</section>
+
+<!-- ======================= SESSION 4 ======================= -->
+<section class="slide section" id="s4" data-auto="section" data-session="4"></section>
+
+<section class="slide" data-label="Design record" id="design-record" data-lo="LO6">
+  <div class="kicker">Harness design review</div>
+  <h2>A design record states claims that measurements can check</h2>
+  <div class="cols cols-2">
+    <ul class="bullets small">
+      <li>The task, the candidate designs, the decision requested</li>
+      <li>Each claim stated so a number can support it, refute it, or show it was not measured</li>
+      <li>The measurements attached: designs, tasks, trials, one model</li>
+    </ul>
+    <div class="card c-cyan flat"><h4>Lab 4.4</h4><p class="small mb0">The cataloguing lead proposes five peer agents for subject headings on a batch of 40 periodical records, against one agent with two mapping subagents.</p></div>
+  </div>
+  <aside class="notes"><p>data/design/record.md and comparison.csv: synthetic, prepared for the exercise. The reviewer's three verdicts: supported, not supported, not measured. "Not measured" is the one most reviews forget.</p></aside>
+</section>
+
+<section class="slide" data-label="Lab 4.4 numbers" id="design-numbers" data-lo="LO6">
+  <div class="kicker">Lab 4.4 · ten batches × five trials</div>
+  <h2>Five agents spent three times the tokens per accepted batch for no measured gain</h2>
+  <table class="t small">
+    <tr><th></th><th class="num">Accepted</th><th class="num">Tokens per accepted</th><th class="num">Coordination share</th><th class="num">Minutes</th></tr>
+    <tr class="hl"><td>A · one agent, two subagents</td><td class="num">0.74</td><td class="num">13,160</td><td class="num">6%</td><td class="num">18.9</td></tr>
+    <tr><td>B · five peer agents</td><td class="num">0.70</td><td class="num">40,785</td><td class="num">35%</td><td class="num">15.1</td></tr>
+    <tr><td>B without its checker</td><td class="num">0.34</td><td class="num">72,874</td><td class="num">33%</td><td class="num">14.1</td></tr>
+  </table>
+  <p class="small mt">B minus A: −0.04 (−0.16 to +0.08). Removing B's checker: −0.36 (−0.48 to −0.22).</p>
+  <aside class="notes"><p>Claim by claim: more accurate, not supported; small overhead, not supported (35% of tokens); the checker is essential, supported; faster, supported; shared memory prevents duplicated work, not measured (no variant without it). The recommendation: design A with B's checker as its evaluator.</p></aside>
+</section>
+
+<section class="slide" data-label="Single or many" id="single-or-many" data-lo="LO6">
+  <div class="kicker">Single agent with subagents, or multi-agent</div>
+  <h2>Choose many agents when the measured gain pays for the coordination</h2>
+  <div class="cols cols-2">
+    <div class="card c-teal flat"><h4>Weigh</h4><p class="small mb0">Acceptance difference with its interval; tokens and minutes per accepted task; coordination tokens as a share.</p></div>
+    <div class="card c-coral flat"><h4>Separate the parts</h4><p class="small mb0">A good component inside a costly design, like B's checker, moves to the cheaper design.</p></div>
+  </div>
+  <div class="callout note small mt"><b>Failure taxonomies of multi-agent systems</b> list many failures that come from the agents' arrangement itself: misaligned roles, ignored inputs, lost information between agents.</div>
+  <aside class="notes"><p>Source: Cemri et al., MAST: 14 failure modes in three categories, from over 1,600 annotated traces across seven frameworks; system design and inter-agent misalignment are two of the three categories. Day 3's pipeline lost chains in exactly this way.</p></aside>
+</section>
+
+<section class="slide" id="checkpoint-4" data-lo="LO6">
+  <div class="kicker">Checkpoint</div>
+  <h2>A claim with no measurement</h2>
+  <div class="quiz" data-type="single" data-lo="LO6">
+    <p class="lead">The cataloguing lead's record says the shared memory prevents duplicated work. Her runs include no variant without the shared memory. What is your verdict on the claim?</p>
+    <div class="opts">
+      <div class="opt" data-why="Nothing measured supports it; plausibility is not evidence">Supported, since it sounds right</div>
+      <div class="opt" data-why="Nothing measured refutes it either">Not supported</div>
+      <div class="opt" data-ok>Not measured, with the variant that would test it</div>
+      <div class="opt" data-why="B's overall result mixes every part; it says nothing about the memory alone">Judged by design B's overall acceptance</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> Only an ablation that removes the memory can show what it does; the review names that run.</div>
+  </div>
+  <aside class="notes"><p>Answer: C.</p></aside>
+</section>
+
+<section class="slide lab" id="lab-4-4" data-auto="lab" data-lab="4.4">
+  <aside class="notes"><p>Walk the room. Usual problems: judging "faster" as decisive (batches run overnight); dropping the checker together with design B; writing a review without the intervals. Pair participants for the two-minute defence: one defends, one asks the panel's question.</p></aside>
+</section>
+
+<section class="slide" id="capstone-brief" data-label="Capstone">
+  <div class="kicker">Tomorrow</div>
+  <h2>The capstone: your harness, measured, defended</h2>
+  <div class="cols cols-2">
+    <ul class="bullets small">
+      <li>A harness for a long build task from the case, in a public GitHub repository</li>
+      <li>An ablation of at least four variants over at least three trials</li>
+      <li>A README with success, cost and time per accepted task, with intervals</li>
+      <li>A design record with the decision per component</li>
+    </ul>
+    <div class="card c-purple flat"><h4>The defence</h4><p class="small mb0">Ten minutes and five of questions. The panel removes one component: predict the effect, then rerun three tasks.</p></div>
+  </div>
+  <aside class="notes"><p>Point to labs/capstone/README.md for the brief and TEMPLATE_README.md for the report. The live prediction is graded on the reasoning, not on being right: a prediction that cites the Lab 4.2 interval and misses is better than a lucky guess.</p></aside>
+</section>
+
+<section class="slide" id="wrap-up">
+  <div class="kicker">Day 4 · wrap-up</div>
+  <h2>Three things to keep</h2>
+  <div class="cols cols-3">
+    <div class="card c-teal"><h4>One component at a time</h4><p class="small mb0">Model fixed, a matrix that fits the budget, tasks before trials.</p></div>
+    <div class="card c-coral"><h4>Intervals over tasks</h4><p class="small mb0">pass^k for reliability, a decision rule written first, cost per accepted task.</p></div>
+    <div class="card c-purple"><h4>Retest on every model change</h4><p class="small mb0">Components encode assumptions; a dated note records what still pays.</p></div>
+  </div>
+  <aside class="notes"><p>Ask each participant which component of their capstone harness they expect the panel to remove, and what they predict.</p></aside>
+</section>
+
+<section class="slide dark" id="next" data-label="Next">
+  <div class="kicker">Next</div>
+  <h2>Capstone day</h2>
+  <p class="lead">Push your repository tonight. Tomorrow: ten minutes, five of questions, one component removed live.</p>
+  <aside class="notes"><p>Remind them to run their ablation before tomorrow; the stand-in runs in seconds, hosted models take hours.</p></aside>
+</section>

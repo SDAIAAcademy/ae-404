@@ -1,0 +1,6 @@
+{
+ "summary": "Summary of the work so far.\n10 functions done: strip_diacritics, normalise_letters, drop_article, sort_key, clean_isbn, is_valid_isbn10, is_valid_isbn13, to_isbn13, to_western_digits, parse_year.\nDECISION: the transliteration prefix Al- is not an article for sort keys (cataloguing lead)\nDECISION: an invalid ISBN is reported, never corrected silently (cataloguing lead)\nDECISION: error messages are in English with the Arabic term in brackets (cataloguing lead)\nDECISION: service code makes no network calls (data protection officer)\nDECISION: the module uses the Python standard library only (harness engineer)",
+ "history_tokens": 2952,
+ "summary_tokens": 153,
+ "decisions_kept": 5
+}

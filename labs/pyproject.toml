@@ -1,0 +1,14 @@
+[project]
+name = "harness-engineering-labs"
+version = "2027.1.0"
+description = "Lab notebooks for the SDAIA Academy course AE-404 Harness Engineering for Long-Running and Multi-Agent Systems"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "pandas>=2.2",
+    "jupyterlab>=4.4",
+    "nbclient>=0.10",
+    "ipykernel>=6.29",
+]
+
+[tool.uv]
+package = false

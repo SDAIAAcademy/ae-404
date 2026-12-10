@@ -1,0 +1,1 @@
+# Colab already ships pandas; the labs need nothing else.

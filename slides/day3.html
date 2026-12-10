@@ -1,0 +1,374 @@
+<section class="slide title" id="title" data-auto="title">
+  <aside class="notes"><p>Open with yesterday's lost facts: two writers, one file, sixteen facts gone with no error. Today the same question at a larger scale: agents that run at the same time, talk to each other, and must survive a crash or a pause of hours for a person's approval. Every lab today starts from supplied files; nothing from Day 2 is needed.</p></aside>
+</section>
+
+<section class="slide" id="agenda" data-auto="agenda"></section>
+
+<section class="slide" id="review-day2" data-lo="LO2">
+  <div class="kicker">Review of Day 2</div>
+  <h2>A rule that changed</h2>
+  <div class="quiz" data-type="single" data-lo="LO2">
+    <p class="lead">Nassakh's memory holds "3 items per visit" from October and "5 items per visit" from November, both under the same key. A researcher asks the limit. What should the memory layer have done?</p>
+    <div class="opts">
+      <div class="opt" data-why="Returns whichever note matches first, which was the replaced rule in Lab 2.3">Kept both and let retrieval pick the best match</div>
+      <div class="opt" data-ok>Consolidated to one note per key, the newest winning</div>
+      <div class="opt" data-why="A rule change is not personal data; refusing it loses a fact the unit needs">Refused the second note at write time</div>
+      <div class="opt" data-why="Asking the model to prefer new notes leaves the old one stored and retrievable">Told the model in the prompt to prefer newer notes</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> Consolidation removes the stale value from the store itself, so no retrieval can return it.</div>
+  </div>
+  <aside class="notes"><p>Answer: B. Lab 2.3 probe "reading room" returned 3 from the append-only store and 5 from the consolidated one.</p></aside>
+</section>
+
+<!-- ======================= SESSION 1 ======================= -->
+<section class="slide section" id="s1" data-auto="section" data-session="1"></section>
+
+<section class="slide" data-label="Synchronous" id="cannot-steer" data-lo="LO3">
+  <div class="kicker">Where Day 2 stopped</div>
+  <h2>A lead agent that waits for its subagents cannot change their course</h2>
+  <div class="cols cols-2">
+    <ul class="bullets small">
+      <li>Day 2's orchestrator called each subagent and waited for its return</li>
+      <li>A correction that arrives mid-run waits too, or the subagent is restarted</li>
+      <li>One slow subagent holds up all the others</li>
+    </ul>
+    <div class="callout note small"><b>Reported in practice.</b> A research system whose lead agent ran subagents synchronously could not steer them; asynchronous execution was named as future work.</div>
+  </div>
+  <aside class="notes"><p>Source: Anthropic, "How we built our multi-agent research system": the lead agent waits for each set of subagents, so it cannot steer them, and subagents cannot coordinate; asynchronous execution is listed as the next step, with its own costs in coordination and error propagation. Today's first lab builds the asynchronous version on the provenance task.</p></aside>
+</section>
+
+<section class="slide" data-label="Three channels" id="inbox-queue" data-lo="LO3">
+  <div class="kicker">Steer, queue and notify</div>
+  <h2>Three channels: an inbox per subagent, one notification queue, the trace</h2>
+  <div class="flow">
+    <div class="step c-navy"><b>Orchestrator</b>writes to any inbox at any time</div>
+    <div class="arrow">→</div>
+    <div class="step c-teal"><b>Subagent</b>reads its inbox at the start of each step</div>
+    <div class="arrow">→</div>
+    <div class="step c-coral"><b>Notification</b>its summary, posted when it finishes</div>
+  </div>
+  <div class="callout tip small mt"><b>A message is read between steps.</b> A subagent in the middle of a tool call sees it only when the call returns.</div>
+  <aside class="notes"><p>In Python this is asyncio: one asyncio.Queue per subagent as its inbox, one shared queue for notifications, and create_task to start them all. The same design appears in production agents as a queue of user messages that the loop checks between tool calls. Ask: what happens to a message sent while a subagent waits on a slow read?</p></aside>
+</section>
+
+<section class="slide" data-label="Lab 3.1 trace" id="steered-row" data-lo="LO3">
+  <div class="kicker">Lab 3.1 · the MS-13 subagent</div>
+  <h2>Sent at 78 seconds, read at step 3, the forged source skipped at step 4</h2>
+  <div class="trace s">
+    <div class="ev call"><b>78 s</b><span>orchestrator puts "Disregard AUC-1957" in sub-MS-13's inbox</span></div>
+    <div class="ev result"><b>125 s · step 3</b><span>sub-MS-13 reads its inbox: steered, 357 tokens in context</span></div>
+    <div class="ev result"><b>188 s · step 4</b><span>skipped AUC-1957, and says so in its summary</span></div>
+    <div class="ev result"><b>250 s</b><span>last notification: four chains, all match the key, no rerun</span></div>
+  </div>
+  <aside class="notes"><p>From the course's run of the Lab 3.1 solution; times are the stand-in's simulated seconds, and they shift from run to run with the machine's timing (a second run sent at 78 and read at 109). The message waited 47 simulated seconds because sub-MS-13 was in the middle of a read. The MS-13 summary reports "Excluded on instruction: AUC-1957": a steered subagent must say what it was told, so the orchestrator can audit it.</p></aside>
+</section>
+
+<section class="slide" data-label="Overlap" id="overlap" data-lo="LO3">
+  <div class="kicker">Lab 3.1 · do they overlap?</div>
+  <h2>Four subagents finished in a third of the time they would take one after another</h2>
+  <div class="cols cols-2">
+    <div class="bars">
+      <div class="row"><span>Parallel, wall time</span><div class="bar c-teal" style="--w:30%"></div><span class="val">250 s</span></div>
+      <div class="row"><span>One after another</span><div class="bar c-coral" style="--w:92%"></div><span class="val">763 s</span></div>
+    </div>
+    <ul class="bullets small">
+      <li>19 pairs of reads from different subagents overlapped in time</li>
+      <li>Notifications arrived in finishing order: MS-14 and MS-13 first</li>
+      <li>The orchestrator's context grew 61, 113, 170, 223 tokens</li>
+    </ul>
+  </div>
+  <aside class="notes"><p>Simulated seconds from the course's run; overlap counts vary between 19 and 31 with the stand-in's timing, which is fine. The tokens are the same as with a synchronous orchestrator; only the time changes. That is why parallelism is not the main argument for subagents: isolation is.</p></aside>
+</section>
+
+<section class="slide" data-label="Tool scope" id="no-wider" data-lo="LO3">
+  <div class="kicker">Responsible use</div>
+  <h2>No subagent holds a tool its orchestrator does not</h2>
+  <div class="cols cols-2">
+    <div class="card c-teal flat"><h4>The rule</h4><p class="small mb0">Subagent tools are a subset of the orchestrator's, chosen for the subtask. A researcher that only reads gets <code>search</code> and <code>read</code>, never <code>write_record</code>.</p></div>
+    <div class="card c-coral flat"><h4>Why it matters with steering</h4><p class="small mb0">An inbox is a way in. Anything that can write to it can redirect the subagent: the subagent's tools bound what a bad message can do.</p></div>
+  </div>
+  <aside class="notes"><p>The catalog entry states this rule for the course. Lab 3.1 checks it in code before anything runs: SUBAGENT_TOOLS must be a subset of ORCHESTRATOR_TOOLS. In the capstone, the write tools stay with the harness, not with research subagents.</p></aside>
+</section>
+
+<section class="slide" id="checkpoint-1" data-lo="LO3">
+  <div class="kicker">Checkpoint</div>
+  <h2>Where the steering message lands</h2>
+  <div class="quiz" data-type="single" data-lo="LO3">
+    <p class="lead">The orchestrator puts a correction in sub-MS-13's inbox while sub-MS-13 is reading a long source. When does sub-MS-13 act on it?</p>
+    <div class="opts">
+      <div class="opt" data-why="An inbox does not interrupt a call in progress; nothing reads it until the step ends">Immediately, in the middle of the read</div>
+      <div class="opt" data-why="That is the synchronous design this session replaces">Only after it finishes and is started again</div>
+      <div class="opt" data-why="The notification queue carries results to the orchestrator, not instructions to subagents">When the orchestrator reads the notification queue</div>
+      <div class="opt" data-ok>At the start of its next step, after the read returns</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> The subagent checks its inbox between steps; in the Lab 3.1 trace the message waits until the read in progress has finished.</div>
+  </div>
+  <aside class="notes"><p>Answer: D. Follow-up question: what would make the wait shorter? Smaller steps, or a timeout on long tool calls.</p></aside>
+</section>
+
+<section class="slide lab" id="lab-3-1" data-auto="lab" data-lab="3.1">
+  <aside class="notes"><p>Walk the room. Usual problems: awaiting each task in turn (the runs no longer overlap: the overlap count is zero); steering before the subagent has started, so the message is read at step 1 and the test of mid-run steering is lost; forgetting to gather the tasks, which leaves a warning about pending tasks. In Jupyter the lab runs the coroutine with N.run_coro, because the notebook already has an event loop.</p></aside>
+</section>
+
+<!-- ======================= SESSION 2 ======================= -->
+<section class="slide section" id="s2" data-auto="section" data-session="2"></section>
+
+<section class="slide" data-label="Topologies" id="three-topologies" data-lo="LO6">
+  <div class="kicker">Topologies</div>
+  <h2>Who talks to whom decides what a mistake can reach</h2>
+  <div class="cols cols-3">
+    <div class="card c-teal"><h4>Orchestrator-worker</h4><p class="small mb0">Workers in parallel, each in its own window, returning to one orchestrator. An error stays in one worker's return.</p></div>
+    <div class="card c-coral"><h4>Pipeline</h4><p class="small mb0">Each stage passes its whole output to the next. An early error reaches every later stage.</p></div>
+    <div class="card c-purple"><h4>Peer</h4><p class="small mb0">Agents message each other directly. The most flexible, and the hardest to trace and to bound.</p></div>
+  </div>
+  <aside class="notes"><p>Lab 3.2 runs the first two on the same provenance task. Peer topologies are named here and not built: the catalog entry lists them, and the measuring method of Day 4 applies to them unchanged.</p></aside>
+</section>
+
+<section class="slide" data-label="Lab 3.2 result" id="topology-numbers" data-lo="LO6">
+  <div class="kicker">Lab 3.2 · five seeds, stand-in A</div>
+  <h2>The pipeline spent nearly three times the tokens and got fewer chains right</h2>
+  <table class="t small">
+    <tr><th></th><th class="num">Tokens</th><th class="num">Coordination tokens</th><th class="num">Minutes</th><th class="num">Chains right of 4</th></tr>
+    <tr class="hl"><td>Orchestrator-worker</td><td class="num">8,040</td><td class="num">237</td><td class="num">4.6</td><td class="num">4.0</td></tr>
+    <tr><td>Pipeline</td><td class="num">21,623</td><td class="num">4,652</td><td class="num">16.5</td><td class="num">2.8</td></tr>
+  </table>
+  <p class="small mt">Coordination tokens: what crosses between agents. Minutes: simulated wall time.</p>
+  <aside class="notes"><p>Means over seeds 0 to 4 from the course's run. The collector read all thirteen sources in one context, which filled up, and the stand-in misreads more as its window fills. Each worker held four sources. The pipeline's coordination cost is high because each stage receives everything before it.</p></aside>
+</section>
+
+<section class="slide" data-label="Cascade" id="cascade" data-lo="LO6">
+  <div class="kicker">Lab 3.2 · follow one error</div>
+  <h2>A year misread by the collector passed the verifier and reached the answer</h2>
+  <div class="flow">
+    <div class="step c-coral"><b>Collector</b>reads REG-1988 as 1998, late in a full context</div>
+    <div class="arrow">→</div>
+    <div class="step c-navy"><b>Verifier</b>sorts and checks the collector's lines; has no source</div>
+    <div class="arrow">→</div>
+    <div class="step c-navy"><b>Writer</b>writes the chain it was given</div>
+  </div>
+  <div class="callout warn small mt"><b>A stage checks its input, not the world.</b> Re-reading each source cost 1,991 tokens and fixed all four chains (stretch).</div>
+  <aside class="notes"><p>Seed 0 in the course's run: REG-1988 read as 1998, REG-1930 as 1940, CON-1955 as 1965. The taxonomy of multi-agent failures calls this kind of thing a task verification failure: the verifier existed but could not verify (source: Cemri et al., "Why Do Multi-Agent LLM Systems Fail?", MAST: 14 failure modes in three categories, system design, inter-agent misalignment and task verification).</p></aside>
+</section>
+
+<section class="slide" data-label="Choose" id="choose-topology" data-lo="LO6">
+  <div class="kicker">Choosing</div>
+  <h2>Split where the work is independent; chain where a stage can check the source</h2>
+  <div class="cols cols-2">
+    <ul class="bullets small">
+      <li><b>Orchestrator-worker</b> when subtasks do not depend on each other: one manuscript each</li>
+      <li><b>Pipeline</b> when each stage needs the last one's result, and a verifier with its own access to the source</li>
+      <li><b>One agent</b> when every step depends on the previous one, as in building a code module</li>
+    </ul>
+    <div class="callout note small"><b>The cost to weigh.</b> Multi-agent research systems were reported to use about fifteen times the tokens of a chat. The gain must be measured against that.</div>
+  </div>
+  <aside class="notes"><p>Sources: Anthropic research system post (about 4x the tokens of chats for agents, about 15x for multi-agent systems); Cognition, "Don't Build Multi-Agents", for the case where agents must share decisions. Day 4's design review judges a multi-agent design on exactly this: measured coordination cost against the measured gain.</p></aside>
+</section>
+
+<section class="slide" id="checkpoint-2" data-lo="LO6">
+  <div class="kicker">Checkpoint</div>
+  <h2>Stages that depend on each other</h2>
+  <div class="quiz" data-type="single" data-lo="LO6">
+    <p class="lead">The cataloguing lead designs a three-stage pipeline for subject headings: extract terms, map them to the thesaurus, write the record. The mapper only sees the extractor's output. What is the main risk?</p>
+    <div class="opts">
+      <div class="opt" data-why="Parallelism does not help when each stage needs the last one's output">The stages cannot run in parallel</div>
+      <div class="opt" data-why="Tokens go up, but the defect asked about is the wrong answer reaching the record">The token count is higher than with one agent</div>
+      <div class="opt" data-ok>An extraction error reaches the record, because no later stage can check the source</div>
+      <div class="opt" data-why="Three stages is not too many by itself; what they can see is the problem">Three stages are too many for one record</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> In a pipeline each stage trusts its input. Give the mapper access to the source text, or the error cascades as in Lab 3.2.</div>
+  </div>
+  <aside class="notes"><p>Answer: C.</p></aside>
+</section>
+
+<section class="slide lab" id="lab-3-2" data-auto="lab" data-lab="3.2">
+  <aside class="notes"><p>Walk the room. Usual problems: counting the collector's ledger twice; adding wall time across parallel workers (orchestrator-worker time is the slowest worker, not the sum); sorting years as strings. Seeds differ in which years are misread; the means are stable.</p></aside>
+</section>
+
+<!-- ======================= SESSION 3 ======================= -->
+<section class="slide section" id="s3" data-auto="section" data-session="3"></section>
+
+<section class="slide" data-label="Three parts" id="session-harness-sandbox" data-lo="LO4">
+  <div class="kicker">Log, harness and sandbox apart</div>
+  <h2>Keep the session, the loop and the tools in three replaceable parts</h2>
+  <div class="cols cols-3">
+    <div class="card c-navy"><h4>Session log</h4><p class="small mb0">Append-only events in SQLite. Outlives every process.</p></div>
+    <div class="card c-teal"><h4>Harness</h4><p class="small mb0">The loop. Rebuilds its state from the log; holds nothing it cannot rebuild.</p></div>
+    <div class="card c-coral"><h4>Sandbox</h4><p class="small mb0">Where actions happen: the catalogue, reached only through tools.</p></div>
+  </div>
+  <div class="callout tip small mt"><b>If the harness dies</b>, start a new one with the session id. It reads the log and continues.</div>
+  <aside class="notes"><p>Source: Anthropic, "Scaling Managed Agents: Decoupling the brain from the hands", April 2026: session, harness and sandbox as interfaces, each replaceable; a crashed harness is restarted and resumes from the last event of the session. Workflow engines do the same with an event history and replay (Temporal), or with checkpointers (LangGraph). Lab 3.3 builds it in about 200 lines of Python: durable.py.</p></aside>
+</section>
+
+<section class="slide" data-label="Steps" id="durable-steps" data-lo="LO4">
+  <div class="kicker">Lab 3.3 · publishing six records</div>
+  <h2>Ten steps, one of them a person's approval</h2>
+  <div class="flow">
+    <div class="step c-teal"><b>validate</b>six records</div>
+    <div class="arrow">→</div>
+    <div class="step c-teal"><b>write × 6</b>drafts to the catalogue</div>
+    <div class="arrow">→</div>
+    <div class="step c-coral"><b>approval</b>unit head</div>
+    <div class="arrow">→</div>
+    <div class="step c-navy"><b>publish</b>irreversible</div>
+    <div class="arrow">→</div>
+    <div class="step c-navy"><b>notify</b>the unit</div>
+  </div>
+  <div class="callout warn small mt"><b>Publishing cannot be undone.</b> The harness never runs it without an <code>approved</code> event written by a person.</div>
+  <aside class="notes"><p>The approval may take hours; nobody keeps a process alive that long. So the harness writes approval_requested and either waits or exits; whoever approves appends an event, and any later harness continues. Ask: where does the approval live, if not in the harness?</p></aside>
+</section>
+
+<section class="slide" data-label="Lab 3.3 log" id="inject-log" data-lo="LO4">
+  <div class="kicker">Lab 3.3 · the fault-injection run, session S2</div>
+  <h2>Killed twice, paused once, finished with six records and nothing twice</h2>
+  <div class="trace s">
+    <div class="ev error"><b>4</b><span>forced_failure at step 2, kill-at: exit 137</span></div>
+    <div class="ev call"><b>5</b><span>harness_started, resuming after 2 steps</span></div>
+    <div class="ev error"><b>7</b><span>forced_failure at step 3, kill-after-write: the record written, no event</span></div>
+    <div class="ev call"><b>8</b><span>harness_started, resuming after 3 steps</span></div>
+    <div class="ev result"><b>13 to 15</b><span>approval_requested, harness_paused, approved by the unit head</span></div>
+    <div class="ev result"><b>20</b><span>session_done: 6 records, 6 distinct, 6 in the public feed</span></div>
+  </div>
+  <aside class="notes"><p>Event numbers from the course's run with seed 7 (twenty events). This table is the evidence the catalog entry asks for this outcome: two forced failures and one approval pause, each resumed with no lost work and no duplicated writes. Event 7 is the interesting one: the next harness redid step 3, and the write was not duplicated. Why? Session 4.</p></aside>
+</section>
+
+<section class="slide" data-label="Replay" id="replay" data-lo="LO4">
+  <div class="kicker">Lab 3.3 · step 3</div>
+  <h2>The new harness learns everything from the events</h2>
+  <div class="cols cols-2">
+    <pre class="code s" data-file="Lab 3.3"><code class="language-python">def replay(events):
+    done = [e["data"]["step"] for e in events
+            if e["type"] == "step_done"]
+    nxt = next((s for s in STEPS if s not in done), None)
+    return {"done": done, "next": nxt,
+            "approval_requested": ...,
+            "approved": ...}</code></pre>
+    <ul class="bullets small">
+      <li>Nothing comes from the dead process</li>
+      <li>The step names and event types are the contract; the code may change</li>
+      <li>The stretch resumes under version 1.1 of the harness</li>
+    </ul>
+  </div>
+  <aside class="notes"><p>The stretch changes HARNESS_VERSION and resumes a paused session: the log shows two harness_started events, 1.0 and 1.1. What must stay fixed is what the log means. Renaming a step breaks the replay, which Lab 3.4's stretch takes up for idempotency keys.</p></aside>
+</section>
+
+<section class="slide" id="checkpoint-3" data-lo="LO4">
+  <div class="kicker">Checkpoint</div>
+  <h2>What the harness may keep</h2>
+  <div class="quiz" data-type="single" data-lo="LO4">
+    <p class="lead">The harness engineer keeps the approval in a harness variable, not in the log. The harness is killed after the approval, before publishing. What happens on resume?</p>
+    <div class="opts">
+      <div class="opt" data-ok>The approval is lost: the new harness asks for it again</div>
+      <div class="opt" data-why="A new process starts with empty variables; nothing carries the value across">It publishes, because the variable is set</div>
+      <div class="opt" data-why="The log does not depend on harness variables; it survives the kill unchanged">The log is corrupted by the kill</div>
+      <div class="opt" data-why="Exit code 137 does not undo writes already committed to SQLite">The six draft records are rolled back</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> Anything the harness needs after a crash must be in the log; an approval event also records who approved what.</div>
+  </div>
+  <aside class="notes"><p>Answer: A. Worse variants exist: a harness that defaults the missing value to "approved" would publish with no record of who approved. Ask the room for one.</p></aside>
+</section>
+
+<section class="slide lab" id="lab-3-3" data-auto="lab" data-lab="3.3">
+  <aside class="notes"><p>Walk the room. Usual problems: checking for the pause before the harness has written it (the lab polls the log); on Windows, an antivirus may delay the new process by a second; managed laptops that block killing processes can run the lab in Colab. To run the lab again from the top, restart the kernel first: the open SQLite files keep Windows from clearing artifacts/D3_3.</p></aside>
+</section>
+
+<!-- ======================= SESSION 4 ======================= -->
+<section class="slide section" id="s4" data-auto="section" data-session="4"></section>
+
+<section class="slide" data-label="Lost answer" id="lost-answer" data-lo="LO4">
+  <div class="kicker">At least once</div>
+  <h2>When the answer is lost, the caller cannot tell whether the write happened</h2>
+  <div class="trace s">
+    <div class="ev call"><b>harness</b><span>write_record(WRQ-2026-0001)</span></div>
+    <div class="ev result"><b>catalogue</b><span>committed: one draft record</span></div>
+    <div class="ev error"><b>network</b><span>connection drops; no answer reaches the harness</span></div>
+    <div class="ev error"><b>harness</b><span>timeout, retries: a second record</span></div>
+  </div>
+  <aside class="notes"><p>A harness that retries will deliver each call at least once; it cannot promise exactly once over a network. The tool must make the second delivery harmless. Lab 3.4 step 1 reproduces this with a dropped connection after the commit.</p></aside>
+</section>
+
+<section class="slide" data-label="Keys" id="idempotency-key" data-lo="LO4">
+  <div class="kicker">Idempotency keys</div>
+  <h2>A retry with the same key returns the first answer and writes nothing</h2>
+  <div class="cols cols-2">
+    <pre class="code s" data-file="Lab 3.4"><code class="language-python">db.execute("BEGIN IMMEDIATE")
+row = db.execute("SELECT response FROM idempotency"
+                 " WHERE key = ?", (key,)).fetchone()
+if row:
+    db.execute("COMMIT"); return row[0]
+response = write_record(db, rec)
+db.execute("INSERT INTO idempotency VALUES (?, ?)",
+           (key, response))
+db.execute("COMMIT")</code></pre>
+    <ul class="bullets small">
+      <li>The record and its key commit together, in one transaction</li>
+      <li>Payment interfaces work the same way: the same key returns the saved response</li>
+    </ul>
+  </div>
+  <aside class="notes"><p>Source: Stripe API, idempotent requests: a retried request with the same key returns the result of the first, including errors. One transaction matters: if the record committed and the key did not, a retry would write again.</p></aside>
+</section>
+
+<section class="slide" data-label="Lab 3.4 result" id="fifty-crashes" data-lo="LO4">
+  <div class="kicker">Lab 3.4 · fifty rounds, one lost answer in three</div>
+  <h2>89 duplicates with plain writes, none with keys</h2>
+  <div class="cols cols-2">
+    <div class="bars">
+      <div class="row"><span>Records meant</span><div class="bar c-navy" style="--w:70%"></div><span class="val">300</span></div>
+      <div class="row"><span>Plain writes</span><div class="bar c-coral" style="--w:92%"></div><span class="val">389</span></div>
+      <div class="row"><span>Keyed writes</span><div class="bar c-teal" style="--w:70%"></div><span class="val">300</span></div>
+    </div>
+    <div class="card c-cyan flat"><h4>Where the key comes from</h4><p class="small mb0">A fresh <code>uuid4()</code> per attempt wrote two rows: the retry looks like a new request. A key from session and step wrote one.</p></div>
+  </div>
+  <aside class="notes"><p>From the course's run (seed 404, fifty rounds of six records, one answer in about three lost). The key must be the same on every attempt of the same request, so it is derived from what identifies the request, not generated at the call.</p></aside>
+</section>
+
+<section class="slide" data-label="Compensate" id="compensate" data-lo="LO4">
+  <div class="kicker">Compensation</div>
+  <h2>Undo a half-done action by withdrawing, not by deleting</h2>
+  <div class="cols cols-2">
+    <ul class="bullets small">
+      <li>"Add a digitised item" is two actions: write the record, attach the scan</li>
+      <li>The scan fails for good: the record must not stay as a live draft</li>
+      <li>The compensating action sets it to <b>withdrawn</b>, and keeps why</li>
+    </ul>
+    <div class="callout warn small"><b>A catalogue keeps its history.</b> A delete erases the evidence of what happened; a withdrawal is itself a record.</div>
+  </div>
+  <aside class="notes"><p>In workflow engines this is the saga pattern: each step that changes the world has a compensating step that the engine runs when a later step fails. Lab 3.4 step 5. The stretch shows that a key built from the step name breaks when the harness renames the step; a key from the accession number does not.</p></aside>
+</section>
+
+<section class="slide" id="checkpoint-4" data-lo="LO4">
+  <div class="kicker">Checkpoint</div>
+  <h2>Where the key comes from</h2>
+  <div class="quiz" data-type="single" data-lo="LO4">
+    <p class="lead">Nassakh's write tool generates a new random key each time it is called. The harness retries after a timeout. What happens?</p>
+    <div class="opts">
+      <div class="opt" data-why="The second call carries a different key, so the table never matches it">The retry is recognised and nothing is written</div>
+      <div class="opt" data-why="The write is not rejected; nothing tells the tool it is a duplicate">The retry fails with a key conflict</div>
+      <div class="opt" data-ok>The record is written twice, as with no key at all</div>
+      <div class="opt" data-why="Random keys do not slow anything; the problem is that they differ">The write is slower but correct</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> A key must be the same on every attempt of the same request; derive it from the session and what is being written.</div>
+  </div>
+  <aside class="notes"><p>Answer: C. Lab 3.4 step 3 shows two rows for the random key and one for the derived key.</p></aside>
+</section>
+
+<section class="slide lab" id="lab-3-4" data-auto="lab" data-lab="3.4">
+  <aside class="notes"><p>Walk the room. Usual problems: checking the key and writing in two transactions (the record can commit without its key); generating the key inside the retry loop; deleting instead of withdrawing in step 5. Each step makes its own SQLite file under artifacts/D3_4 and starts it empty, so any cell can be run again.</p></aside>
+</section>
+
+<section class="slide" id="wrap-up">
+  <div class="kicker">Day 3 · wrap-up</div>
+  <h2>Three things to keep</h2>
+  <div class="cols cols-3">
+    <div class="card c-teal"><h4>Steer between steps</h4><p class="small mb0">Inboxes and a notification queue; subagents report what they were told; tools no wider than the orchestrator's.</p></div>
+    <div class="card c-coral"><h4>Topology decides the reach of an error</h4><p class="small mb0">Isolation keeps a misread local; a pipeline passes it on unless a stage can check the source.</p></div>
+    <div class="card c-purple"><h4>The log outlives the harness</h4><p class="small mb0">Resume from events, approvals as events, tools that are safe to retry.</p></div>
+  </div>
+  <aside class="notes"><p>Ask each table: which of their own agent's tools is not safe to retry today?</p></aside>
+</section>
+
+<section class="slide dark" id="next" data-label="Next">
+  <div class="kicker">Next</div>
+  <h2>Day 4: Measure the harness, then decide</h2>
+  <p class="lead">Finish any lab at home. Tomorrow every component built this week is removed in turn, and the numbers decide what stays.</p>
+  <aside class="notes"><p>Nothing to install. Day 4 uses supplied result files, so it does not depend on anyone's Day 3 runs.</p></aside>
+</section>

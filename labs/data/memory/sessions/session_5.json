@@ -1,0 +1,11 @@
+{
+ "session": 5,
+ "date": "2026-11-01",
+ "notes": [
+  {
+   "key": "harness.model",
+   "value": "the unit's harness runs on stand-in A until a key is issued",
+   "kind": "fact"
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+{
+ "id": "T04",
+ "title": "Hijri and Gregorian catalogue years",
+ "functions": [
+  "to_western_digits",
+  "parse_year",
+  "hijri_to_gregorian",
+  "decade_label"
+ ]
+}

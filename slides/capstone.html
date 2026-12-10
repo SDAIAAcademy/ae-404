@@ -1,0 +1,141 @@
+<section class="slide title" id="title" data-auto="title">
+  <aside class="notes">Today is theirs: keep your own talking to the opening and the closing. Confirm the running order and the demo setup (screen sharing, accounts, a recorded backup) first.</aside>
+</section>
+
+<section class="slide" id="agenda" data-label="Agenda">
+  <div class="kicker">Capstone</div>
+  <h2>How the presentations run</h2>
+  <div class="agenda">
+    <div class="item now"><div><b>Expectations and final prep</b><small>the rubric, a last rehearsal, then the first presentations</small></div></div>
+    <div class="item"><div><b>Presentations</b><small>each one timed, with questions after it</small></div></div>
+    <div class="item"><div><b>Review and closing</b><small>peer feedback, the trainer's review, what next</small></div></div>
+  </div>
+</section>
+
+<section class="slide" id="deliverable" data-label="What you hand in">
+  <div class="kicker">The capstone</div>
+  <h2>A harness for a long build task from the case, measured and in public</h2>
+  <div class="cols cols-2">
+    <ul class="bullets small">
+      <li>A public GitHub repository: harness, run directories, event logs, agent transcripts</li>
+      <li>An ablation of at least four variants over at least three trials, model held fixed</li>
+      <li>A README with success, cost and time per accepted task, intervals over tasks</li>
+      <li>A design record: keep, simplify or remove per component, and where people must still review</li>
+    </ul>
+    <div class="card c-teal flat"><h4>Brief and template</h4><p class="small mb0"><code>labs/capstone/README.md</code> and <code>labs/capstone/TEMPLATE_README.md</code>. Develop on the stand-in, which runs the matrix in seconds; the reported ablation runs on a hosted model within the call budget.</p></div>
+  </div>
+  <aside class="notes"><p>Repeat the AI policy: coding agents are allowed in the capstone, with transcripts kept in the repository; the design is defended live, so everyone must be able to explain every component. The README states where the harness still needs human review: the approval pause before any irreversible action is the minimum.</p></aside>
+</section>
+
+<section class="slide" id="rubric" data-label="The rubric">
+  <div class="kicker">How presentations are scored</div>
+  <h2>The rubric</h2>
+  <div class="bars">
+    <div class="row"><span>Harness and hand-offs</span><div class="bar c-teal" style="--w:67%"></div><span class="val">20%</span></div>
+    <div class="row"><span>Memory and durability tests</span><div class="bar c-cyan" style="--w:67%"></div><span class="val">20%</span></div>
+    <div class="row"><span>Ablation and statistics</span><div class="bar c-coral" style="--w:100%"></div><span class="val">30%</span></div>
+    <div class="row"><span>Design record</span><div class="bar c-purple" style="--w:50%"></div><span class="val">15%</span></div>
+    <div class="row"><span>Reproducibility</span><div class="bar c-amber" style="--w:50%"></div><span class="val">15%</span></div>
+  </div>
+  <div class="callout tip mt"><b>Show every variant over at least three trials.</b> A claim without a number is a plan, not a result.</div>
+  <aside class="notes"><p>Walk through each criterion with one example of what full marks look like. Ablation and statistics: a table of variants by pass^k and acceptance with intervals over tasks, and tokens and minutes per accepted task. Reproducibility: a clean clone runs the ablation with one command on the stand-in. Passing needs 70% overall and at least 60% on both the capstone rubric and the supervised check.</p></aside>
+</section>
+
+<section class="slide" id="format" data-label="Format">
+  <div class="kicker">Format</div>
+  <h2>Ten minutes of talk, then five of questions with one component removed</h2>
+  <div class="cols cols-3">
+    <div class="card c-teal"><h4>1 · The harness</h4><p class="small mb0">The task from the case, the components and why each is there. Two minutes.</p></div>
+    <div class="card c-cyan"><h4>2 · The measurements</h4><p class="small mb0">The ablation table, intervals, cost per accepted task, the calls. Five minutes.</p></div>
+    <div class="card c-coral"><h4>3 · The decisions</h4><p class="small mb0">Keep, simplify or remove per component; where people review. Three minutes.</p></div>
+  </div>
+  <div class="callout note mt"><b>Peer feedback.</b> After each talk, everyone writes one strength, one question and one suggestion.</div>
+  <aside class="notes"><p>Ten and five minutes is the course's choice for an Expert-level defence with a live prediction; the catalog entry does not fix it. Keep the timer visible and stop the talk at ten.</p></aside>
+</section>
+
+<section class="slide" id="live-ablation" data-label="The live ablation">
+  <div class="kicker">In the questions</div>
+  <h2>The panel removes one component; you predict, then rerun three tasks</h2>
+  <div class="flow">
+    <div class="step c-navy"><b>1 · Remove</b>the panel names one component</div>
+    <div class="arrow">→</div>
+    <div class="step c-teal"><b>2 · Predict</b>the change in acceptance and cost, with your reason</div>
+    <div class="arrow">→</div>
+    <div class="step c-coral"><b>3 · Rerun</b>three tasks on the stand-in, model held fixed</div>
+    <div class="arrow">→</div>
+    <div class="step c-purple"><b>4 · Explain</b>what matched and what did not</div>
+  </div>
+  <div class="callout tip small mt"><b>The reasoning is scored, not the luck.</b> A prediction that cites your interval and misses beats a guess that hits.</div>
+  <aside class="notes"><p>This is the authenticity check of the catalog entry. Choose the component whose interval in the participant's own table is widest, or the one they called "simplify". Three tasks on the stand-in rerun in seconds; with a hosted model, agree beforehand to use the stand-in for the live rerun.</p></aside>
+</section>
+
+<section class="slide order" id="running-order" data-label="Running order">
+  <div class="kicker">Running order</div>
+  <h2>Who presents when</h2>
+  <table class="t small">
+    <tr><th>#</th><th>Presenter</th><th>Project</th></tr>
+    <tr><td>1</td><td><input placeholder="name"></td><td><input placeholder="Project"></td></tr>
+    <tr><td>2</td><td><input placeholder="name"></td><td><input placeholder="Project"></td></tr>
+    <tr><td>3</td><td><input placeholder="name"></td><td><input placeholder="Project"></td></tr>
+    <tr><td>4</td><td><input placeholder="name"></td><td><input placeholder="Project"></td></tr>
+    <tr><td>5</td><td><input placeholder="name"></td><td><input placeholder="Project"></td></tr>
+    <tr><td>6</td><td><input placeholder="name"></td><td><input placeholder="Project"></td></tr>
+    <tr><td>7</td><td><input placeholder="name"></td><td><input placeholder="Project"></td></tr>
+    <tr><td>8</td><td><input placeholder="name"></td><td><input placeholder="Project"></td></tr>
+  </table>
+  <aside class="notes">Type the names in at the start; the fields can be edited live and are not saved, so keep the list in your notes too.</aside>
+</section>
+
+<section class="slide" id="week-recap" data-label="The week">
+  <div class="kicker">What the panel will look for</div>
+  <h2>The week in four questions</h2>
+  <div class="cols cols-4 gap-s">
+    <div class="card c-teal"><h4>Who ends the run?</h4><p class="small mb0">Criteria in code, an evaluator that holds the line.</p></div>
+    <div class="card c-cyan"><h4>What is remembered?</h4><p class="small mb0">Hand-offs from the log, memory that forgets, no personal data kept.</p></div>
+    <div class="card c-coral"><h4>What survives a crash?</h4><p class="small mb0">The event log, idempotent tools, approval as an event.</p></div>
+    <div class="card c-purple"><h4>What still pays?</h4><p class="small mb0">One component at a time, intervals over tasks, a dated decision.</p></div>
+  </div>
+  <aside class="notes"><p>One question per day. Each participant should be able to point to where their repository answers each one.</p></aside>
+</section>
+
+<section class="slide dark" id="final-prep" data-label="Before the first presentation">
+  <div class="kicker">Before the first presentation</div>
+  <h1>Final prep · 20 minutes</h1>
+  <div class="timer" data-minutes="20"></div>
+  <p class="lead">Rehearse once, record a backup, try the demo on this screen.</p>
+  <aside class="notes">Press T to start the timer. Breaks are not slides: press B when the room needs one.</aside>
+</section>
+
+<section class="slide dark presenting" id="now-presenting" data-label="Now presenting">
+  <div class="kicker center">Now presenting</div>
+  <div class="center"><input placeholder="Presenter · project"></div>
+  <aside class="notes">Type the presenter's name and press T to start the timer. Reuse this slide for every presenter.</aside>
+</section>
+
+<section class="slide" id="review" data-label="Trainer review">
+  <div class="kicker">Trainer review</div>
+  <h2>What the presentations showed</h2>
+  <div class="cols cols-3">
+    <div class="card c-teal"><h4>Strongest patterns</h4><p class="small mb0">What several projects got right.</p></div>
+    <div class="card c-coral"><h4>Common gaps</h4><p class="small mb0">What most projects would fix next.</p></div>
+    <div class="card c-purple"><h4>One surprise</h4><p class="small mb0">Something nobody expected.</p></div>
+  </div>
+  <aside class="notes">Fill these in from your scoring notes during the last break. Name projects for strengths; keep gaps anonymous.</aside>
+</section>
+
+<section class="slide" id="what-next" data-label="After the course">
+  <div class="kicker">After the course</div>
+  <h2>Keep going</h2>
+  <ul class="bullets">
+    <li><b>Your project stays yours:</b> keep it reproducible and add the next improvement you named today</li>
+    <li><b>The follow-up task:</b> repeat your ablation with a second model and add the retest note to your design record</li>
+    <li><b>The AE Expert badge:</b> this course is one of the AE-400 courses that help prepare for it</li>
+  </ul>
+  <aside class="notes"><p>The follow-up task is tracked: agree the date and where the updated repository is submitted before people leave. A second hosted model from labs/README.md is enough; a commercial one is welcome.</p></aside>
+</section>
+
+<section class="slide dark" id="thanks" data-label="Thank you">
+  <div class="kicker">SDAIA Academy</div>
+  <h1>Thank you</h1>
+  <p class="lead">Harness Engineering for Long-Running and Multi-Agent Systems</p>
+</section>

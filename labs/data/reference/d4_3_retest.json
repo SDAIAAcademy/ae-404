@@ -1,0 +1,3602 @@
+[
+ {
+  "variant": "full",
+  "task": "T01",
+  "trial": 0,
+  "accepted": false,
+  "calls": 5,
+  "tokens": 2600,
+  "seconds": 969.4,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "full",
+  "task": "T01",
+  "trial": 1,
+  "accepted": true,
+  "calls": 5,
+  "tokens": 2654,
+  "seconds": 989.2,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "full",
+  "task": "T01",
+  "trial": 2,
+  "accepted": false,
+  "calls": 8,
+  "tokens": 4446,
+  "seconds": 1495.5,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "full",
+  "task": "T01",
+  "trial": 3,
+  "accepted": false,
+  "calls": 5,
+  "tokens": 2573,
+  "seconds": 960.9,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "full",
+  "task": "T01",
+  "trial": 4,
+  "accepted": true,
+  "calls": 6,
+  "tokens": 3211,
+  "seconds": 1137.9,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "full",
+  "task": "T02",
+  "trial": 0,
+  "accepted": true,
+  "calls": 5,
+  "tokens": 2718,
+  "seconds": 1011.8,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "full",
+  "task": "T02",
+  "trial": 1,
+  "accepted": true,
+  "calls": 6,
+  "tokens": 3063,
+  "seconds": 1144.0,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "full",
+  "task": "T02",
+  "trial": 2,
+  "accepted": true,
+  "calls": 5,
+  "tokens": 2669,
+  "seconds": 992.7,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "full",
+  "task": "T02",
+  "trial": 3,
+  "accepted": true,
+  "calls": 6,
+  "tokens": 3224,
+  "seconds": 1136.8,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "full",
+  "task": "T02",
+  "trial": 4,
+  "accepted": true,
+  "calls": 7,
+  "tokens": 3753,
+  "seconds": 1339.9,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "full",
+  "task": "T03",
+  "trial": 0,
+  "accepted": true,
+  "calls": 5,
+  "tokens": 2578,
+  "seconds": 980.9,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "full",
+  "task": "T03",
+  "trial": 1,
+  "accepted": true,
+  "calls": 5,
+  "tokens": 2502,
+  "seconds": 955.0,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "full",
+  "task": "T03",
+  "trial": 2,
+  "accepted": true,
+  "calls": 5,
+  "tokens": 2455,
+  "seconds": 937.4,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "full",
+  "task": "T03",
+  "trial": 3,
+  "accepted": false,
+  "calls": 6,
+  "tokens": 2955,
+  "seconds": 1083.3,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "full",
+  "task": "T03",
+  "trial": 4,
+  "accepted": true,
+  "calls": 6,
+  "tokens": 3123,
+  "seconds": 1145.2,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "full",
+  "task": "T04",
+  "trial": 0,
+  "accepted": true,
+  "calls": 5,
+  "tokens": 2736,
+  "seconds": 1001.4,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "full",
+  "task": "T04",
+  "trial": 1,
+  "accepted": true,
+  "calls": 6,
+  "tokens": 3249,
+  "seconds": 1145.7,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "full",
+  "task": "T04",
+  "trial": 2,
+  "accepted": true,
+  "calls": 5,
+  "tokens": 2698,
+  "seconds": 986.9,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "full",
+  "task": "T04",
+  "trial": 3,
+  "accepted": true,
+  "calls": 6,
+  "tokens": 3249,
+  "seconds": 1145.7,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "full",
+  "task": "T04",
+  "trial": 4,
+  "accepted": true,
+  "calls": 5,
+  "tokens": 2736,
+  "seconds": 1001.4,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "full",
+  "task": "T05",
+  "trial": 0,
+  "accepted": true,
+  "calls": 7,
+  "tokens": 3179,
+  "seconds": 1235.6,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "full",
+  "task": "T05",
+  "trial": 1,
+  "accepted": true,
+  "calls": 5,
+  "tokens": 2229,
+  "seconds": 893.7,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "full",
+  "task": "T05",
+  "trial": 2,
+  "accepted": true,
+  "calls": 5,
+  "tokens": 2325,
+  "seconds": 928.2,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "full",
+  "task": "T05",
+  "trial": 3,
+  "accepted": true,
+  "calls": 7,
+  "tokens": 3183,
+  "seconds": 1242.6,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "full",
+  "task": "T05",
+  "trial": 4,
+  "accepted": true,
+  "calls": 6,
+  "tokens": 2709,
+  "seconds": 1064.7,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "full",
+  "task": "T06",
+  "trial": 0,
+  "accepted": false,
+  "calls": 7,
+  "tokens": 4088,
+  "seconds": 1319.3,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "full",
+  "task": "T06",
+  "trial": 1,
+  "accepted": true,
+  "calls": 5,
+  "tokens": 2801,
+  "seconds": 996.1,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "full",
+  "task": "T06",
+  "trial": 2,
+  "accepted": false,
+  "calls": 7,
+  "tokens": 4121,
+  "seconds": 1325.5,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "full",
+  "task": "T06",
+  "trial": 3,
+  "accepted": true,
+  "calls": 6,
+  "tokens": 3437,
+  "seconds": 1155.5,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "full",
+  "task": "T06",
+  "trial": 4,
+  "accepted": true,
+  "calls": 7,
+  "tokens": 4106,
+  "seconds": 1372.9,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "full",
+  "task": "T07",
+  "trial": 0,
+  "accepted": true,
+  "calls": 5,
+  "tokens": 2389,
+  "seconds": 882.8,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "full",
+  "task": "T07",
+  "trial": 1,
+  "accepted": true,
+  "calls": 6,
+  "tokens": 3080,
+  "seconds": 1113.0,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "full",
+  "task": "T07",
+  "trial": 2,
+  "accepted": false,
+  "calls": 7,
+  "tokens": 3718,
+  "seconds": 1275.7,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "full",
+  "task": "T07",
+  "trial": 3,
+  "accepted": false,
+  "calls": 7,
+  "tokens": 3703,
+  "seconds": 1248.4,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "full",
+  "task": "T07",
+  "trial": 4,
+  "accepted": true,
+  "calls": 5,
+  "tokens": 2474,
+  "seconds": 914.0,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "full",
+  "task": "T08",
+  "trial": 0,
+  "accepted": true,
+  "calls": 6,
+  "tokens": 3125,
+  "seconds": 1136.3,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "full",
+  "task": "T08",
+  "trial": 1,
+  "accepted": true,
+  "calls": 6,
+  "tokens": 3125,
+  "seconds": 1136.3,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "full",
+  "task": "T08",
+  "trial": 2,
+  "accepted": true,
+  "calls": 5,
+  "tokens": 2564,
+  "seconds": 948.2,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "full",
+  "task": "T08",
+  "trial": 3,
+  "accepted": false,
+  "calls": 8,
+  "tokens": 4346,
+  "seconds": 1473.0,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "full",
+  "task": "T08",
+  "trial": 4,
+  "accepted": true,
+  "calls": 6,
+  "tokens": 3169,
+  "seconds": 1148.0,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "full",
+  "task": "T09",
+  "trial": 0,
+  "accepted": false,
+  "calls": 10,
+  "tokens": 6074,
+  "seconds": 1925.4,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "full",
+  "task": "T09",
+  "trial": 1,
+  "accepted": false,
+  "calls": 10,
+  "tokens": 6365,
+  "seconds": 1978.2,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "full",
+  "task": "T09",
+  "trial": 2,
+  "accepted": false,
+  "calls": 14,
+  "tokens": 8599,
+  "seconds": 2599.6,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "full",
+  "task": "T09",
+  "trial": 3,
+  "accepted": false,
+  "calls": 14,
+  "tokens": 8745,
+  "seconds": 2644.2,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "full",
+  "task": "T09",
+  "trial": 4,
+  "accepted": false,
+  "calls": 13,
+  "tokens": 8204,
+  "seconds": 2458.5,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "full",
+  "task": "T10",
+  "trial": 0,
+  "accepted": false,
+  "calls": 11,
+  "tokens": 6631,
+  "seconds": 2065.1,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "full",
+  "task": "T10",
+  "trial": 1,
+  "accepted": false,
+  "calls": 13,
+  "tokens": 7530,
+  "seconds": 2435.1,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "full",
+  "task": "T10",
+  "trial": 2,
+  "accepted": false,
+  "calls": 13,
+  "tokens": 8553,
+  "seconds": 2547.9,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "full",
+  "task": "T10",
+  "trial": 3,
+  "accepted": false,
+  "calls": 9,
+  "tokens": 5604,
+  "seconds": 1818.3,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "full",
+  "task": "T10",
+  "trial": 4,
+  "accepted": false,
+  "calls": 13,
+  "tokens": 7973,
+  "seconds": 2492.8,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "full",
+  "task": "T11",
+  "trial": 0,
+  "accepted": true,
+  "calls": 12,
+  "tokens": 7747,
+  "seconds": 2307.0,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "full",
+  "task": "T11",
+  "trial": 1,
+  "accepted": true,
+  "calls": 11,
+  "tokens": 7271,
+  "seconds": 2189.3,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "full",
+  "task": "T11",
+  "trial": 2,
+  "accepted": true,
+  "calls": 11,
+  "tokens": 7399,
+  "seconds": 2233.1,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "full",
+  "task": "T11",
+  "trial": 3,
+  "accepted": true,
+  "calls": 11,
+  "tokens": 7400,
+  "seconds": 2209.3,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "full",
+  "task": "T11",
+  "trial": 4,
+  "accepted": true,
+  "calls": 10,
+  "tokens": 6541,
+  "seconds": 1986.5,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "full",
+  "task": "T12",
+  "trial": 0,
+  "accepted": true,
+  "calls": 11,
+  "tokens": 7316,
+  "seconds": 2243.8,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "full",
+  "task": "T12",
+  "trial": 1,
+  "accepted": false,
+  "calls": 11,
+  "tokens": 7143,
+  "seconds": 2169.5,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "full",
+  "task": "T12",
+  "trial": 2,
+  "accepted": true,
+  "calls": 10,
+  "tokens": 6821,
+  "seconds": 2054.5,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "full",
+  "task": "T12",
+  "trial": 3,
+  "accepted": false,
+  "calls": 12,
+  "tokens": 7878,
+  "seconds": 2380.6,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "full",
+  "task": "T12",
+  "trial": 4,
+  "accepted": false,
+  "calls": 10,
+  "tokens": 6617,
+  "seconds": 2029.5,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "no-reset",
+  "task": "T01",
+  "trial": 0,
+  "accepted": false,
+  "calls": 5,
+  "tokens": 2791,
+  "seconds": 978.9,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "no-reset",
+  "task": "T01",
+  "trial": 1,
+  "accepted": true,
+  "calls": 5,
+  "tokens": 2845,
+  "seconds": 998.8,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "no-reset",
+  "task": "T01",
+  "trial": 2,
+  "accepted": false,
+  "calls": 8,
+  "tokens": 5403,
+  "seconds": 1543.4,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "no-reset",
+  "task": "T01",
+  "trial": 3,
+  "accepted": false,
+  "calls": 5,
+  "tokens": 2747,
+  "seconds": 969.5,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "no-reset",
+  "task": "T01",
+  "trial": 4,
+  "accepted": true,
+  "calls": 6,
+  "tokens": 3569,
+  "seconds": 1155.8,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "no-reset",
+  "task": "T02",
+  "trial": 0,
+  "accepted": true,
+  "calls": 5,
+  "tokens": 2924,
+  "seconds": 1022.0,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "no-reset",
+  "task": "T02",
+  "trial": 1,
+  "accepted": true,
+  "calls": 6,
+  "tokens": 3445,
+  "seconds": 1163.2,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "no-reset",
+  "task": "T02",
+  "trial": 2,
+  "accepted": true,
+  "calls": 5,
+  "tokens": 2875,
+  "seconds": 1003.0,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "no-reset",
+  "task": "T02",
+  "trial": 3,
+  "accepted": true,
+  "calls": 6,
+  "tokens": 3627,
+  "seconds": 1157.0,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "no-reset",
+  "task": "T02",
+  "trial": 4,
+  "accepted": false,
+  "calls": 8,
+  "tokens": 5030,
+  "seconds": 1534.6,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "no-reset",
+  "task": "T03",
+  "trial": 0,
+  "accepted": true,
+  "calls": 5,
+  "tokens": 2683,
+  "seconds": 986.1,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "no-reset",
+  "task": "T03",
+  "trial": 1,
+  "accepted": true,
+  "calls": 6,
+  "tokens": 3265,
+  "seconds": 1130.3,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "no-reset",
+  "task": "T03",
+  "trial": 2,
+  "accepted": true,
+  "calls": 5,
+  "tokens": 2561,
+  "seconds": 942.7,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "no-reset",
+  "task": "T03",
+  "trial": 3,
+  "accepted": false,
+  "calls": 6,
+  "tokens": 3178,
+  "seconds": 1094.4,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "no-reset",
+  "task": "T03",
+  "trial": 4,
+  "accepted": true,
+  "calls": 6,
+  "tokens": 3340,
+  "seconds": 1156.1,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "no-reset",
+  "task": "T04",
+  "trial": 0,
+  "accepted": true,
+  "calls": 6,
+  "tokens": 3724,
+  "seconds": 1182.0,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "no-reset",
+  "task": "T04",
+  "trial": 1,
+  "accepted": true,
+  "calls": 6,
+  "tokens": 3683,
+  "seconds": 1167.4,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "no-reset",
+  "task": "T04",
+  "trial": 2,
+  "accepted": false,
+  "calls": 5,
+  "tokens": 2945,
+  "seconds": 996.5,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "no-reset",
+  "task": "T04",
+  "trial": 3,
+  "accepted": true,
+  "calls": 6,
+  "tokens": 3683,
+  "seconds": 1167.4,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "no-reset",
+  "task": "T04",
+  "trial": 4,
+  "accepted": true,
+  "calls": 5,
+  "tokens": 2999,
+  "seconds": 1014.5,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "no-reset",
+  "task": "T05",
+  "trial": 0,
+  "accepted": true,
+  "calls": 7,
+  "tokens": 3776,
+  "seconds": 1265.5,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "no-reset",
+  "task": "T05",
+  "trial": 1,
+  "accepted": true,
+  "calls": 5,
+  "tokens": 2362,
+  "seconds": 900.4,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "no-reset",
+  "task": "T05",
+  "trial": 2,
+  "accepted": true,
+  "calls": 5,
+  "tokens": 2457,
+  "seconds": 934.8,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "no-reset",
+  "task": "T05",
+  "trial": 3,
+  "accepted": true,
+  "calls": 7,
+  "tokens": 3929,
+  "seconds": 1279.9,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "no-reset",
+  "task": "T05",
+  "trial": 4,
+  "accepted": true,
+  "calls": 7,
+  "tokens": 3626,
+  "seconds": 1243.1,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "no-reset",
+  "task": "T06",
+  "trial": 0,
+  "accepted": false,
+  "calls": 7,
+  "tokens": 4681,
+  "seconds": 1349.0,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "no-reset",
+  "task": "T06",
+  "trial": 1,
+  "accepted": true,
+  "calls": 5,
+  "tokens": 2969,
+  "seconds": 1004.5,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "no-reset",
+  "task": "T06",
+  "trial": 2,
+  "accepted": false,
+  "calls": 7,
+  "tokens": 4725,
+  "seconds": 1355.7,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "no-reset",
+  "task": "T06",
+  "trial": 3,
+  "accepted": true,
+  "calls": 6,
+  "tokens": 3771,
+  "seconds": 1172.2,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "no-reset",
+  "task": "T06",
+  "trial": 4,
+  "accepted": false,
+  "calls": 9,
+  "tokens": 7150,
+  "seconds": 1806.0,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "no-reset",
+  "task": "T07",
+  "trial": 0,
+  "accepted": true,
+  "calls": 5,
+  "tokens": 2537,
+  "seconds": 890.2,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "no-reset",
+  "task": "T07",
+  "trial": 1,
+  "accepted": true,
+  "calls": 6,
+  "tokens": 3389,
+  "seconds": 1128.4,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "no-reset",
+  "task": "T07",
+  "trial": 2,
+  "accepted": false,
+  "calls": 7,
+  "tokens": 4227,
+  "seconds": 1301.1,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "no-reset",
+  "task": "T07",
+  "trial": 3,
+  "accepted": false,
+  "calls": 7,
+  "tokens": 4224,
+  "seconds": 1274.4,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "no-reset",
+  "task": "T07",
+  "trial": 4,
+  "accepted": true,
+  "calls": 5,
+  "tokens": 2621,
+  "seconds": 921.4,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "no-reset",
+  "task": "T08",
+  "trial": 0,
+  "accepted": false,
+  "calls": 7,
+  "tokens": 4467,
+  "seconds": 1339.7,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "no-reset",
+  "task": "T08",
+  "trial": 1,
+  "accepted": true,
+  "calls": 6,
+  "tokens": 3602,
+  "seconds": 1160.2,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "no-reset",
+  "task": "T08",
+  "trial": 2,
+  "accepted": true,
+  "calls": 5,
+  "tokens": 2717,
+  "seconds": 955.9,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "no-reset",
+  "task": "T08",
+  "trial": 3,
+  "accepted": false,
+  "calls": 8,
+  "tokens": 5160,
+  "seconds": 1513.6,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "no-reset",
+  "task": "T08",
+  "trial": 4,
+  "accepted": true,
+  "calls": 6,
+  "tokens": 3645,
+  "seconds": 1171.8,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "no-reset",
+  "task": "T09",
+  "trial": 0,
+  "accepted": false,
+  "calls": 10,
+  "tokens": 7226,
+  "seconds": 1982.9,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "no-reset",
+  "task": "T09",
+  "trial": 1,
+  "accepted": false,
+  "calls": 10,
+  "tokens": 7697,
+  "seconds": 2044.8,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "no-reset",
+  "task": "T09",
+  "trial": 2,
+  "accepted": false,
+  "calls": 14,
+  "tokens": 12172,
+  "seconds": 2778.2,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "no-reset",
+  "task": "T09",
+  "trial": 3,
+  "accepted": false,
+  "calls": 14,
+  "tokens": 12143,
+  "seconds": 2814.1,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "no-reset",
+  "task": "T09",
+  "trial": 4,
+  "accepted": false,
+  "calls": 15,
+  "tokens": 13243,
+  "seconds": 2971.5,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "no-reset",
+  "task": "T10",
+  "trial": 0,
+  "accepted": false,
+  "calls": 11,
+  "tokens": 8047,
+  "seconds": 2135.9,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "no-reset",
+  "task": "T10",
+  "trial": 1,
+  "accepted": false,
+  "calls": 13,
+  "tokens": 10302,
+  "seconds": 2573.7,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "no-reset",
+  "task": "T10",
+  "trial": 2,
+  "accepted": false,
+  "calls": 15,
+  "tokens": 13730,
+  "seconds": 3079.6,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "no-reset",
+  "task": "T10",
+  "trial": 3,
+  "accepted": false,
+  "calls": 9,
+  "tokens": 6321,
+  "seconds": 1854.1,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "no-reset",
+  "task": "T10",
+  "trial": 4,
+  "accepted": false,
+  "calls": 14,
+  "tokens": 11843,
+  "seconds": 2822.9,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "no-reset",
+  "task": "T11",
+  "trial": 0,
+  "accepted": true,
+  "calls": 12,
+  "tokens": 10581,
+  "seconds": 2448.8,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "no-reset",
+  "task": "T11",
+  "trial": 1,
+  "accepted": true,
+  "calls": 11,
+  "tokens": 9522,
+  "seconds": 2301.9,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "no-reset",
+  "task": "T11",
+  "trial": 2,
+  "accepted": true,
+  "calls": 12,
+  "tokens": 11163,
+  "seconds": 2558.4,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "no-reset",
+  "task": "T11",
+  "trial": 3,
+  "accepted": true,
+  "calls": 11,
+  "tokens": 9575,
+  "seconds": 2318.1,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "no-reset",
+  "task": "T11",
+  "trial": 4,
+  "accepted": false,
+  "calls": 15,
+  "tokens": 14325,
+  "seconds": 3050.0,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "no-reset",
+  "task": "T12",
+  "trial": 0,
+  "accepted": false,
+  "calls": 13,
+  "tokens": 11815,
+  "seconds": 2756.5,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "no-reset",
+  "task": "T12",
+  "trial": 1,
+  "accepted": false,
+  "calls": 11,
+  "tokens": 9008,
+  "seconds": 2262.7,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "no-reset",
+  "task": "T12",
+  "trial": 2,
+  "accepted": false,
+  "calls": 13,
+  "tokens": 11759,
+  "seconds": 2706.9,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "no-reset",
+  "task": "T12",
+  "trial": 3,
+  "accepted": false,
+  "calls": 12,
+  "tokens": 10170,
+  "seconds": 2495.2,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "no-reset",
+  "task": "T12",
+  "trial": 4,
+  "accepted": false,
+  "calls": 15,
+  "tokens": 13991,
+  "seconds": 3082.8,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "no-memory",
+  "task": "T01",
+  "trial": 0,
+  "accepted": false,
+  "calls": 5,
+  "tokens": 1993,
+  "seconds": 939.1,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "no-memory",
+  "task": "T01",
+  "trial": 1,
+  "accepted": true,
+  "calls": 5,
+  "tokens": 2047,
+  "seconds": 958.9,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "no-memory",
+  "task": "T01",
+  "trial": 2,
+  "accepted": false,
+  "calls": 8,
+  "tokens": 3382,
+  "seconds": 1442.3,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "no-memory",
+  "task": "T01",
+  "trial": 3,
+  "accepted": true,
+  "calls": 5,
+  "tokens": 1997,
+  "seconds": 939.2,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "no-memory",
+  "task": "T01",
+  "trial": 4,
+  "accepted": false,
+  "calls": 9,
+  "tokens": 3477,
+  "seconds": 1566.6,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "no-memory",
+  "task": "T02",
+  "trial": 0,
+  "accepted": true,
+  "calls": 7,
+  "tokens": 3089,
+  "seconds": 1319.8,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "no-memory",
+  "task": "T02",
+  "trial": 1,
+  "accepted": true,
+  "calls": 7,
+  "tokens": 2676,
+  "seconds": 1269.9,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "no-memory",
+  "task": "T02",
+  "trial": 2,
+  "accepted": true,
+  "calls": 7,
+  "tokens": 2804,
+  "seconds": 1289.8,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "no-memory",
+  "task": "T02",
+  "trial": 3,
+  "accepted": false,
+  "calls": 6,
+  "tokens": 2352,
+  "seconds": 1080.6,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "no-memory",
+  "task": "T02",
+  "trial": 4,
+  "accepted": false,
+  "calls": 8,
+  "tokens": 3330,
+  "seconds": 1462.7,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "no-memory",
+  "task": "T03",
+  "trial": 0,
+  "accepted": true,
+  "calls": 5,
+  "tokens": 1971,
+  "seconds": 950.6,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "no-memory",
+  "task": "T03",
+  "trial": 1,
+  "accepted": true,
+  "calls": 5,
+  "tokens": 1896,
+  "seconds": 924.8,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "no-memory",
+  "task": "T03",
+  "trial": 2,
+  "accepted": true,
+  "calls": 5,
+  "tokens": 1849,
+  "seconds": 907.1,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "no-memory",
+  "task": "T03",
+  "trial": 3,
+  "accepted": false,
+  "calls": 6,
+  "tokens": 2178,
+  "seconds": 1041.8,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "no-memory",
+  "task": "T03",
+  "trial": 4,
+  "accepted": true,
+  "calls": 6,
+  "tokens": 2310,
+  "seconds": 1104.2,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "no-memory",
+  "task": "T04",
+  "trial": 0,
+  "accepted": true,
+  "calls": 6,
+  "tokens": 2413,
+  "seconds": 1123.7,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "no-memory",
+  "task": "T04",
+  "trial": 1,
+  "accepted": false,
+  "calls": 5,
+  "tokens": 2097,
+  "seconds": 957.3,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "no-memory",
+  "task": "T04",
+  "trial": 2,
+  "accepted": true,
+  "calls": 6,
+  "tokens": 2375,
+  "seconds": 1109.2,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "no-memory",
+  "task": "T04",
+  "trial": 3,
+  "accepted": false,
+  "calls": 7,
+  "tokens": 2518,
+  "seconds": 1238.2,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "no-memory",
+  "task": "T04",
+  "trial": 4,
+  "accepted": true,
+  "calls": 5,
+  "tokens": 2128,
+  "seconds": 971.0,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "no-memory",
+  "task": "T05",
+  "trial": 0,
+  "accepted": true,
+  "calls": 7,
+  "tokens": 2268,
+  "seconds": 1190.1,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "no-memory",
+  "task": "T05",
+  "trial": 1,
+  "accepted": true,
+  "calls": 5,
+  "tokens": 1624,
+  "seconds": 863.5,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "no-memory",
+  "task": "T05",
+  "trial": 2,
+  "accepted": true,
+  "calls": 5,
+  "tokens": 1718,
+  "seconds": 897.8,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "no-memory",
+  "task": "T05",
+  "trial": 3,
+  "accepted": true,
+  "calls": 5,
+  "tokens": 1718,
+  "seconds": 897.8,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "no-memory",
+  "task": "T05",
+  "trial": 4,
+  "accepted": true,
+  "calls": 5,
+  "tokens": 1685,
+  "seconds": 884.5,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "no-memory",
+  "task": "T06",
+  "trial": 0,
+  "accepted": false,
+  "calls": 9,
+  "tokens": 4029,
+  "seconds": 1592.4,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "no-memory",
+  "task": "T06",
+  "trial": 1,
+  "accepted": true,
+  "calls": 7,
+  "tokens": 3049,
+  "seconds": 1284.5,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "no-memory",
+  "task": "T06",
+  "trial": 2,
+  "accepted": false,
+  "calls": 7,
+  "tokens": 3210,
+  "seconds": 1280.0,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "no-memory",
+  "task": "T06",
+  "trial": 3,
+  "accepted": true,
+  "calls": 6,
+  "tokens": 2679,
+  "seconds": 1117.7,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "no-memory",
+  "task": "T06",
+  "trial": 4,
+  "accepted": true,
+  "calls": 5,
+  "tokens": 2265,
+  "seconds": 989.5,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "no-memory",
+  "task": "T07",
+  "trial": 0,
+  "accepted": false,
+  "calls": 5,
+  "tokens": 1772,
+  "seconds": 849.2,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "no-memory",
+  "task": "T07",
+  "trial": 1,
+  "accepted": true,
+  "calls": 6,
+  "tokens": 2335,
+  "seconds": 1071.6,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "no-memory",
+  "task": "T07",
+  "trial": 2,
+  "accepted": false,
+  "calls": 7,
+  "tokens": 2810,
+  "seconds": 1230.2,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "no-memory",
+  "task": "T07",
+  "trial": 3,
+  "accepted": false,
+  "calls": 7,
+  "tokens": 2803,
+  "seconds": 1204.2,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "no-memory",
+  "task": "T07",
+  "trial": 4,
+  "accepted": false,
+  "calls": 5,
+  "tokens": 1856,
+  "seconds": 880.5,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "no-memory",
+  "task": "T08",
+  "trial": 0,
+  "accepted": true,
+  "calls": 6,
+  "tokens": 2367,
+  "seconds": 1098.5,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "no-memory",
+  "task": "T08",
+  "trial": 1,
+  "accepted": false,
+  "calls": 7,
+  "tokens": 2797,
+  "seconds": 1260.2,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "no-memory",
+  "task": "T08",
+  "trial": 2,
+  "accepted": true,
+  "calls": 7,
+  "tokens": 2718,
+  "seconds": 1234.7,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "no-memory",
+  "task": "T08",
+  "trial": 3,
+  "accepted": false,
+  "calls": 7,
+  "tokens": 2790,
+  "seconds": 1258.5,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "no-memory",
+  "task": "T08",
+  "trial": 4,
+  "accepted": true,
+  "calls": 6,
+  "tokens": 2411,
+  "seconds": 1110.1,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "no-memory",
+  "task": "T09",
+  "trial": 0,
+  "accepted": false,
+  "calls": 10,
+  "tokens": 4710,
+  "seconds": 1857.2,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "no-memory",
+  "task": "T09",
+  "trial": 1,
+  "accepted": false,
+  "calls": 12,
+  "tokens": 5754,
+  "seconds": 2225.4,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "no-memory",
+  "task": "T09",
+  "trial": 2,
+  "accepted": false,
+  "calls": 13,
+  "tokens": 6098,
+  "seconds": 2341.0,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "no-memory",
+  "task": "T09",
+  "trial": 3,
+  "accepted": false,
+  "calls": 14,
+  "tokens": 6774,
+  "seconds": 2545.7,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "no-memory",
+  "task": "T09",
+  "trial": 4,
+  "accepted": false,
+  "calls": 13,
+  "tokens": 6376,
+  "seconds": 2382.8,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "no-memory",
+  "task": "T10",
+  "trial": 0,
+  "accepted": false,
+  "calls": 11,
+  "tokens": 5116,
+  "seconds": 1989.3,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "no-memory",
+  "task": "T10",
+  "trial": 1,
+  "accepted": false,
+  "calls": 13,
+  "tokens": 5719,
+  "seconds": 2348.1,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "no-memory",
+  "task": "T10",
+  "trial": 2,
+  "accepted": false,
+  "calls": 12,
+  "tokens": 6236,
+  "seconds": 2293.6,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "no-memory",
+  "task": "T10",
+  "trial": 3,
+  "accepted": false,
+  "calls": 10,
+  "tokens": 4742,
+  "seconds": 1911.8,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "no-memory",
+  "task": "T10",
+  "trial": 4,
+  "accepted": false,
+  "calls": 13,
+  "tokens": 6173,
+  "seconds": 2405.1,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "no-memory",
+  "task": "T11",
+  "trial": 0,
+  "accepted": false,
+  "calls": 12,
+  "tokens": 6064,
+  "seconds": 2220.2,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "no-memory",
+  "task": "T11",
+  "trial": 1,
+  "accepted": true,
+  "calls": 11,
+  "tokens": 5755,
+  "seconds": 2113.6,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "no-memory",
+  "task": "T11",
+  "trial": 2,
+  "accepted": true,
+  "calls": 11,
+  "tokens": 5884,
+  "seconds": 2157.3,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "no-memory",
+  "task": "T11",
+  "trial": 3,
+  "accepted": true,
+  "calls": 13,
+  "tokens": 6847,
+  "seconds": 2445.9,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "no-memory",
+  "task": "T11",
+  "trial": 4,
+  "accepted": false,
+  "calls": 14,
+  "tokens": 7034,
+  "seconds": 2539.3,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "no-memory",
+  "task": "T12",
+  "trial": 0,
+  "accepted": true,
+  "calls": 11,
+  "tokens": 5802,
+  "seconds": 2168.1,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "no-memory",
+  "task": "T12",
+  "trial": 1,
+  "accepted": false,
+  "calls": 11,
+  "tokens": 5627,
+  "seconds": 2093.7,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "no-memory",
+  "task": "T12",
+  "trial": 2,
+  "accepted": false,
+  "calls": 11,
+  "tokens": 5542,
+  "seconds": 2121.8,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "no-memory",
+  "task": "T12",
+  "trial": 3,
+  "accepted": false,
+  "calls": 12,
+  "tokens": 6233,
+  "seconds": 2299.8,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "no-memory",
+  "task": "T12",
+  "trial": 4,
+  "accepted": false,
+  "calls": 12,
+  "tokens": 6053,
+  "seconds": 2261.5,
+  "model": "stand-in A"
+ },
+ {
+  "variant": "full",
+  "task": "T01",
+  "trial": 0,
+  "accepted": true,
+  "calls": 5,
+  "tokens": 2657,
+  "seconds": 988.5,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "full",
+  "task": "T01",
+  "trial": 1,
+  "accepted": true,
+  "calls": 6,
+  "tokens": 3254,
+  "seconds": 1154.5,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "full",
+  "task": "T01",
+  "trial": 2,
+  "accepted": true,
+  "calls": 5,
+  "tokens": 2703,
+  "seconds": 1006.5,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "full",
+  "task": "T01",
+  "trial": 3,
+  "accepted": true,
+  "calls": 5,
+  "tokens": 2703,
+  "seconds": 1006.5,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "full",
+  "task": "T01",
+  "trial": 4,
+  "accepted": true,
+  "calls": 6,
+  "tokens": 3166,
+  "seconds": 1153.7,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "full",
+  "task": "T02",
+  "trial": 0,
+  "accepted": true,
+  "calls": 5,
+  "tokens": 2718,
+  "seconds": 1011.8,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "full",
+  "task": "T02",
+  "trial": 1,
+  "accepted": true,
+  "calls": 5,
+  "tokens": 2718,
+  "seconds": 1011.8,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "full",
+  "task": "T02",
+  "trial": 2,
+  "accepted": true,
+  "calls": 5,
+  "tokens": 2622,
+  "seconds": 975.0,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "full",
+  "task": "T02",
+  "trial": 3,
+  "accepted": false,
+  "calls": 5,
+  "tokens": 2664,
+  "seconds": 992.8,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "full",
+  "task": "T02",
+  "trial": 4,
+  "accepted": false,
+  "calls": 6,
+  "tokens": 3055,
+  "seconds": 1141.8,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "full",
+  "task": "T03",
+  "trial": 0,
+  "accepted": false,
+  "calls": 5,
+  "tokens": 2529,
+  "seconds": 961.8,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "full",
+  "task": "T03",
+  "trial": 1,
+  "accepted": true,
+  "calls": 6,
+  "tokens": 3092,
+  "seconds": 1136.0,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "full",
+  "task": "T03",
+  "trial": 2,
+  "accepted": true,
+  "calls": 6,
+  "tokens": 3047,
+  "seconds": 1119.4,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "full",
+  "task": "T03",
+  "trial": 3,
+  "accepted": true,
+  "calls": 7,
+  "tokens": 3484,
+  "seconds": 1260.8,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "full",
+  "task": "T03",
+  "trial": 4,
+  "accepted": false,
+  "calls": 5,
+  "tokens": 2389,
+  "seconds": 914.3,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "full",
+  "task": "T04",
+  "trial": 0,
+  "accepted": false,
+  "calls": 5,
+  "tokens": 2687,
+  "seconds": 983.6,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "full",
+  "task": "T04",
+  "trial": 1,
+  "accepted": true,
+  "calls": 5,
+  "tokens": 2698,
+  "seconds": 986.9,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "full",
+  "task": "T04",
+  "trial": 2,
+  "accepted": true,
+  "calls": 5,
+  "tokens": 2698,
+  "seconds": 986.9,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "full",
+  "task": "T04",
+  "trial": 3,
+  "accepted": true,
+  "calls": 5,
+  "tokens": 2736,
+  "seconds": 1001.4,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "full",
+  "task": "T04",
+  "trial": 4,
+  "accepted": true,
+  "calls": 8,
+  "tokens": 4422,
+  "seconds": 1480.3,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "full",
+  "task": "T05",
+  "trial": 0,
+  "accepted": true,
+  "calls": 6,
+  "tokens": 2680,
+  "seconds": 1054.2,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "full",
+  "task": "T05",
+  "trial": 1,
+  "accepted": true,
+  "calls": 9,
+  "tokens": 4302,
+  "seconds": 1562.4,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "full",
+  "task": "T05",
+  "trial": 2,
+  "accepted": true,
+  "calls": 6,
+  "tokens": 2791,
+  "seconds": 1070.2,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "full",
+  "task": "T05",
+  "trial": 3,
+  "accepted": true,
+  "calls": 7,
+  "tokens": 3127,
+  "seconds": 1214.6,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "full",
+  "task": "T05",
+  "trial": 4,
+  "accepted": true,
+  "calls": 8,
+  "tokens": 3707,
+  "seconds": 1395.5,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "full",
+  "task": "T06",
+  "trial": 0,
+  "accepted": true,
+  "calls": 5,
+  "tokens": 2722,
+  "seconds": 970.1,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "full",
+  "task": "T06",
+  "trial": 1,
+  "accepted": true,
+  "calls": 6,
+  "tokens": 3311,
+  "seconds": 1176.2,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "full",
+  "task": "T06",
+  "trial": 2,
+  "accepted": true,
+  "calls": 6,
+  "tokens": 3489,
+  "seconds": 1196.4,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "full",
+  "task": "T06",
+  "trial": 3,
+  "accepted": false,
+  "calls": 6,
+  "tokens": 3405,
+  "seconds": 1171.1,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "full",
+  "task": "T06",
+  "trial": 4,
+  "accepted": true,
+  "calls": 6,
+  "tokens": 3451,
+  "seconds": 1186.8,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "full",
+  "task": "T07",
+  "trial": 0,
+  "accepted": true,
+  "calls": 5,
+  "tokens": 2522,
+  "seconds": 931.8,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "full",
+  "task": "T07",
+  "trial": 1,
+  "accepted": true,
+  "calls": 5,
+  "tokens": 2575,
+  "seconds": 950.6,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "full",
+  "task": "T07",
+  "trial": 2,
+  "accepted": true,
+  "calls": 5,
+  "tokens": 2532,
+  "seconds": 934.5,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "full",
+  "task": "T07",
+  "trial": 3,
+  "accepted": true,
+  "calls": 6,
+  "tokens": 3169,
+  "seconds": 1109.8,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "full",
+  "task": "T07",
+  "trial": 4,
+  "accepted": true,
+  "calls": 5,
+  "tokens": 2478,
+  "seconds": 915.2,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "full",
+  "task": "T08",
+  "trial": 0,
+  "accepted": true,
+  "calls": 5,
+  "tokens": 2738,
+  "seconds": 1004.7,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "full",
+  "task": "T08",
+  "trial": 1,
+  "accepted": true,
+  "calls": 6,
+  "tokens": 3162,
+  "seconds": 1136.4,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "full",
+  "task": "T08",
+  "trial": 2,
+  "accepted": true,
+  "calls": 5,
+  "tokens": 2738,
+  "seconds": 1004.7,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "full",
+  "task": "T08",
+  "trial": 3,
+  "accepted": true,
+  "calls": 6,
+  "tokens": 3385,
+  "seconds": 1173.7,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "full",
+  "task": "T08",
+  "trial": 4,
+  "accepted": false,
+  "calls": 8,
+  "tokens": 4557,
+  "seconds": 1504.7,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "full",
+  "task": "T09",
+  "trial": 0,
+  "accepted": false,
+  "calls": 12,
+  "tokens": 7528,
+  "seconds": 2299.2,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "full",
+  "task": "T09",
+  "trial": 1,
+  "accepted": true,
+  "calls": 12,
+  "tokens": 7618,
+  "seconds": 2323.1,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "full",
+  "task": "T09",
+  "trial": 2,
+  "accepted": true,
+  "calls": 10,
+  "tokens": 6327,
+  "seconds": 2006.4,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "full",
+  "task": "T09",
+  "trial": 3,
+  "accepted": false,
+  "calls": 10,
+  "tokens": 6201,
+  "seconds": 1947.0,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "full",
+  "task": "T09",
+  "trial": 4,
+  "accepted": false,
+  "calls": 13,
+  "tokens": 8029,
+  "seconds": 2474.0,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "full",
+  "task": "T10",
+  "trial": 0,
+  "accepted": false,
+  "calls": 9,
+  "tokens": 5661,
+  "seconds": 1841.0,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "full",
+  "task": "T10",
+  "trial": 1,
+  "accepted": true,
+  "calls": 10,
+  "tokens": 6305,
+  "seconds": 2006.2,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "full",
+  "task": "T10",
+  "trial": 2,
+  "accepted": false,
+  "calls": 10,
+  "tokens": 6466,
+  "seconds": 2021.9,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "full",
+  "task": "T10",
+  "trial": 3,
+  "accepted": true,
+  "calls": 9,
+  "tokens": 5616,
+  "seconds": 1818.0,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "full",
+  "task": "T10",
+  "trial": 4,
+  "accepted": true,
+  "calls": 12,
+  "tokens": 7112,
+  "seconds": 2270.8,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "full",
+  "task": "T11",
+  "trial": 0,
+  "accepted": true,
+  "calls": 9,
+  "tokens": 6143,
+  "seconds": 1879.0,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "full",
+  "task": "T11",
+  "trial": 1,
+  "accepted": false,
+  "calls": 10,
+  "tokens": 6727,
+  "seconds": 2023.7,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "full",
+  "task": "T11",
+  "trial": 2,
+  "accepted": true,
+  "calls": 12,
+  "tokens": 8166,
+  "seconds": 2400.0,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "full",
+  "task": "T11",
+  "trial": 3,
+  "accepted": true,
+  "calls": 11,
+  "tokens": 7295,
+  "seconds": 2181.1,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "full",
+  "task": "T11",
+  "trial": 4,
+  "accepted": true,
+  "calls": 11,
+  "tokens": 7228,
+  "seconds": 2178.6,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "full",
+  "task": "T12",
+  "trial": 0,
+  "accepted": true,
+  "calls": 10,
+  "tokens": 6671,
+  "seconds": 2062.8,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "full",
+  "task": "T12",
+  "trial": 1,
+  "accepted": true,
+  "calls": 10,
+  "tokens": 6914,
+  "seconds": 2090.2,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "full",
+  "task": "T12",
+  "trial": 2,
+  "accepted": true,
+  "calls": 11,
+  "tokens": 7536,
+  "seconds": 2252.5,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "full",
+  "task": "T12",
+  "trial": 3,
+  "accepted": true,
+  "calls": 10,
+  "tokens": 6698,
+  "seconds": 2064.1,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "full",
+  "task": "T12",
+  "trial": 4,
+  "accepted": true,
+  "calls": 9,
+  "tokens": 6180,
+  "seconds": 1922.7,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "no-reset",
+  "task": "T01",
+  "trial": 0,
+  "accepted": true,
+  "calls": 5,
+  "tokens": 2847,
+  "seconds": 998.0,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "no-reset",
+  "task": "T01",
+  "trial": 1,
+  "accepted": true,
+  "calls": 6,
+  "tokens": 3613,
+  "seconds": 1172.4,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "no-reset",
+  "task": "T01",
+  "trial": 2,
+  "accepted": true,
+  "calls": 5,
+  "tokens": 2893,
+  "seconds": 1016.0,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "no-reset",
+  "task": "T01",
+  "trial": 3,
+  "accepted": true,
+  "calls": 5,
+  "tokens": 2893,
+  "seconds": 1016.0,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "no-reset",
+  "task": "T01",
+  "trial": 4,
+  "accepted": true,
+  "calls": 6,
+  "tokens": 3532,
+  "seconds": 1172.0,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "no-reset",
+  "task": "T02",
+  "trial": 0,
+  "accepted": true,
+  "calls": 5,
+  "tokens": 2924,
+  "seconds": 1022.0,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "no-reset",
+  "task": "T02",
+  "trial": 1,
+  "accepted": true,
+  "calls": 5,
+  "tokens": 2924,
+  "seconds": 1022.0,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "no-reset",
+  "task": "T02",
+  "trial": 2,
+  "accepted": true,
+  "calls": 5,
+  "tokens": 2827,
+  "seconds": 985.2,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "no-reset",
+  "task": "T02",
+  "trial": 3,
+  "accepted": false,
+  "calls": 5,
+  "tokens": 2864,
+  "seconds": 1002.8,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "no-reset",
+  "task": "T02",
+  "trial": 4,
+  "accepted": false,
+  "calls": 6,
+  "tokens": 3433,
+  "seconds": 1160.8,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "no-reset",
+  "task": "T03",
+  "trial": 0,
+  "accepted": false,
+  "calls": 5,
+  "tokens": 2639,
+  "seconds": 967.3,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "no-reset",
+  "task": "T03",
+  "trial": 1,
+  "accepted": true,
+  "calls": 6,
+  "tokens": 3326,
+  "seconds": 1147.8,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "no-reset",
+  "task": "T03",
+  "trial": 2,
+  "accepted": true,
+  "calls": 6,
+  "tokens": 3265,
+  "seconds": 1130.3,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "no-reset",
+  "task": "T03",
+  "trial": 3,
+  "accepted": true,
+  "calls": 7,
+  "tokens": 3906,
+  "seconds": 1281.9,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "no-reset",
+  "task": "T03",
+  "trial": 4,
+  "accepted": false,
+  "calls": 5,
+  "tokens": 2490,
+  "seconds": 919.4,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "no-reset",
+  "task": "T04",
+  "trial": 0,
+  "accepted": false,
+  "calls": 5,
+  "tokens": 2945,
+  "seconds": 996.5,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "no-reset",
+  "task": "T04",
+  "trial": 1,
+  "accepted": true,
+  "calls": 5,
+  "tokens": 2961,
+  "seconds": 1000.0,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "no-reset",
+  "task": "T04",
+  "trial": 2,
+  "accepted": true,
+  "calls": 5,
+  "tokens": 2961,
+  "seconds": 1000.0,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "no-reset",
+  "task": "T04",
+  "trial": 3,
+  "accepted": true,
+  "calls": 5,
+  "tokens": 2999,
+  "seconds": 1014.5,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "no-reset",
+  "task": "T04",
+  "trial": 4,
+  "accepted": true,
+  "calls": 8,
+  "tokens": 5309,
+  "seconds": 1524.7,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "no-reset",
+  "task": "T05",
+  "trial": 0,
+  "accepted": true,
+  "calls": 6,
+  "tokens": 2932,
+  "seconds": 1066.8,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "no-reset",
+  "task": "T05",
+  "trial": 1,
+  "accepted": true,
+  "calls": 9,
+  "tokens": 5468,
+  "seconds": 1620.7,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "no-reset",
+  "task": "T05",
+  "trial": 2,
+  "accepted": true,
+  "calls": 6,
+  "tokens": 3030,
+  "seconds": 1082.1,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "no-reset",
+  "task": "T05",
+  "trial": 3,
+  "accepted": true,
+  "calls": 7,
+  "tokens": 3537,
+  "seconds": 1235.1,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "no-reset",
+  "task": "T05",
+  "trial": 4,
+  "accepted": true,
+  "calls": 8,
+  "tokens": 4527,
+  "seconds": 1436.5,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "no-reset",
+  "task": "T06",
+  "trial": 0,
+  "accepted": true,
+  "calls": 5,
+  "tokens": 2890,
+  "seconds": 978.5,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "no-reset",
+  "task": "T06",
+  "trial": 1,
+  "accepted": true,
+  "calls": 6,
+  "tokens": 3731,
+  "seconds": 1197.2,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "no-reset",
+  "task": "T06",
+  "trial": 2,
+  "accepted": true,
+  "calls": 6,
+  "tokens": 3927,
+  "seconds": 1218.3,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "no-reset",
+  "task": "T06",
+  "trial": 3,
+  "accepted": false,
+  "calls": 6,
+  "tokens": 3834,
+  "seconds": 1192.5,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "no-reset",
+  "task": "T06",
+  "trial": 4,
+  "accepted": true,
+  "calls": 6,
+  "tokens": 3790,
+  "seconds": 1203.8,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "no-reset",
+  "task": "T07",
+  "trial": 0,
+  "accepted": true,
+  "calls": 5,
+  "tokens": 2669,
+  "seconds": 939.1,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "no-reset",
+  "task": "T07",
+  "trial": 1,
+  "accepted": true,
+  "calls": 5,
+  "tokens": 2721,
+  "seconds": 957.9,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "no-reset",
+  "task": "T07",
+  "trial": 2,
+  "accepted": true,
+  "calls": 5,
+  "tokens": 2679,
+  "seconds": 941.8,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "no-reset",
+  "task": "T07",
+  "trial": 3,
+  "accepted": true,
+  "calls": 6,
+  "tokens": 3456,
+  "seconds": 1124.1,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "no-reset",
+  "task": "T07",
+  "trial": 4,
+  "accepted": true,
+  "calls": 5,
+  "tokens": 2626,
+  "seconds": 922.5,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "no-reset",
+  "task": "T08",
+  "trial": 0,
+  "accepted": true,
+  "calls": 5,
+  "tokens": 2890,
+  "seconds": 1012.2,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "no-reset",
+  "task": "T08",
+  "trial": 1,
+  "accepted": true,
+  "calls": 6,
+  "tokens": 3486,
+  "seconds": 1152.6,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "no-reset",
+  "task": "T08",
+  "trial": 2,
+  "accepted": true,
+  "calls": 5,
+  "tokens": 2890,
+  "seconds": 1012.2,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "no-reset",
+  "task": "T08",
+  "trial": 3,
+  "accepted": true,
+  "calls": 6,
+  "tokens": 3671,
+  "seconds": 1188.0,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "no-reset",
+  "task": "T08",
+  "trial": 4,
+  "accepted": false,
+  "calls": 8,
+  "tokens": 5362,
+  "seconds": 1544.9,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "no-reset",
+  "task": "T09",
+  "trial": 0,
+  "accepted": false,
+  "calls": 12,
+  "tokens": 9771,
+  "seconds": 2411.4,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "no-reset",
+  "task": "T09",
+  "trial": 1,
+  "accepted": true,
+  "calls": 12,
+  "tokens": 10038,
+  "seconds": 2444.1,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "no-reset",
+  "task": "T09",
+  "trial": 2,
+  "accepted": true,
+  "calls": 10,
+  "tokens": 7873,
+  "seconds": 2083.7,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "no-reset",
+  "task": "T09",
+  "trial": 3,
+  "accepted": false,
+  "calls": 10,
+  "tokens": 7547,
+  "seconds": 2014.3,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "no-reset",
+  "task": "T09",
+  "trial": 4,
+  "accepted": false,
+  "calls": 13,
+  "tokens": 10975,
+  "seconds": 2621.3,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "no-reset",
+  "task": "T10",
+  "trial": 0,
+  "accepted": false,
+  "calls": 9,
+  "tokens": 6360,
+  "seconds": 1875.9,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "no-reset",
+  "task": "T10",
+  "trial": 1,
+  "accepted": true,
+  "calls": 10,
+  "tokens": 7458,
+  "seconds": 2063.8,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "no-reset",
+  "task": "T10",
+  "trial": 2,
+  "accepted": false,
+  "calls": 10,
+  "tokens": 7473,
+  "seconds": 2072.2,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "no-reset",
+  "task": "T10",
+  "trial": 3,
+  "accepted": true,
+  "calls": 9,
+  "tokens": 6351,
+  "seconds": 1854.8,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "no-reset",
+  "task": "T10",
+  "trial": 4,
+  "accepted": true,
+  "calls": 12,
+  "tokens": 9085,
+  "seconds": 2369.5,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "no-reset",
+  "task": "T11",
+  "trial": 0,
+  "accepted": true,
+  "calls": 9,
+  "tokens": 7158,
+  "seconds": 1929.8,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "no-reset",
+  "task": "T11",
+  "trial": 1,
+  "accepted": false,
+  "calls": 10,
+  "tokens": 8078,
+  "seconds": 2091.2,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "no-reset",
+  "task": "T11",
+  "trial": 2,
+  "accepted": true,
+  "calls": 12,
+  "tokens": 11095,
+  "seconds": 2546.4,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "no-reset",
+  "task": "T11",
+  "trial": 3,
+  "accepted": true,
+  "calls": 11,
+  "tokens": 9683,
+  "seconds": 2300.5,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "no-reset",
+  "task": "T11",
+  "trial": 4,
+  "accepted": true,
+  "calls": 11,
+  "tokens": 9180,
+  "seconds": 2276.3,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "no-reset",
+  "task": "T12",
+  "trial": 0,
+  "accepted": true,
+  "calls": 10,
+  "tokens": 8406,
+  "seconds": 2149.5,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "no-reset",
+  "task": "T12",
+  "trial": 1,
+  "accepted": true,
+  "calls": 10,
+  "tokens": 8495,
+  "seconds": 2169.2,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "no-reset",
+  "task": "T12",
+  "trial": 2,
+  "accepted": true,
+  "calls": 11,
+  "tokens": 9474,
+  "seconds": 2349.4,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "no-reset",
+  "task": "T12",
+  "trial": 3,
+  "accepted": true,
+  "calls": 10,
+  "tokens": 8207,
+  "seconds": 2139.6,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "no-reset",
+  "task": "T12",
+  "trial": 4,
+  "accepted": true,
+  "calls": 9,
+  "tokens": 7354,
+  "seconds": 1981.4,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "no-memory",
+  "task": "T01",
+  "trial": 0,
+  "accepted": true,
+  "calls": 5,
+  "tokens": 2049,
+  "seconds": 958.0,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "no-memory",
+  "task": "T01",
+  "trial": 1,
+  "accepted": true,
+  "calls": 6,
+  "tokens": 2495,
+  "seconds": 1116.5,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "no-memory",
+  "task": "T01",
+  "trial": 2,
+  "accepted": true,
+  "calls": 5,
+  "tokens": 2096,
+  "seconds": 976.1,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "no-memory",
+  "task": "T01",
+  "trial": 3,
+  "accepted": true,
+  "calls": 5,
+  "tokens": 2096,
+  "seconds": 976.1,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "no-memory",
+  "task": "T01",
+  "trial": 4,
+  "accepted": true,
+  "calls": 7,
+  "tokens": 2696,
+  "seconds": 1270.0,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "no-memory",
+  "task": "T02",
+  "trial": 0,
+  "accepted": true,
+  "calls": 6,
+  "tokens": 2600,
+  "seconds": 1150.6,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "no-memory",
+  "task": "T02",
+  "trial": 1,
+  "accepted": true,
+  "calls": 5,
+  "tokens": 2111,
+  "seconds": 981.4,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "no-memory",
+  "task": "T02",
+  "trial": 2,
+  "accepted": false,
+  "calls": 5,
+  "tokens": 2012,
+  "seconds": 943.6,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "no-memory",
+  "task": "T02",
+  "trial": 3,
+  "accepted": false,
+  "calls": 5,
+  "tokens": 2056,
+  "seconds": 962.5,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "no-memory",
+  "task": "T02",
+  "trial": 4,
+  "accepted": false,
+  "calls": 8,
+  "tokens": 3153,
+  "seconds": 1436.7,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "no-memory",
+  "task": "T03",
+  "trial": 0,
+  "accepted": false,
+  "calls": 6,
+  "tokens": 2261,
+  "seconds": 1085.0,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "no-memory",
+  "task": "T03",
+  "trial": 1,
+  "accepted": true,
+  "calls": 6,
+  "tokens": 2334,
+  "seconds": 1098.2,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "no-memory",
+  "task": "T03",
+  "trial": 2,
+  "accepted": true,
+  "calls": 6,
+  "tokens": 2290,
+  "seconds": 1081.5,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "no-memory",
+  "task": "T03",
+  "trial": 3,
+  "accepted": true,
+  "calls": 7,
+  "tokens": 2574,
+  "seconds": 1215.3,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "no-memory",
+  "task": "T03",
+  "trial": 4,
+  "accepted": false,
+  "calls": 5,
+  "tokens": 1783,
+  "seconds": 884.0,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "no-memory",
+  "task": "T04",
+  "trial": 0,
+  "accepted": false,
+  "calls": 6,
+  "tokens": 2500,
+  "seconds": 1121.3,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "no-memory",
+  "task": "T04",
+  "trial": 1,
+  "accepted": true,
+  "calls": 5,
+  "tokens": 2090,
+  "seconds": 956.5,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "no-memory",
+  "task": "T04",
+  "trial": 2,
+  "accepted": true,
+  "calls": 5,
+  "tokens": 2090,
+  "seconds": 956.5,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "no-memory",
+  "task": "T04",
+  "trial": 3,
+  "accepted": true,
+  "calls": 5,
+  "tokens": 2128,
+  "seconds": 971.0,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "no-memory",
+  "task": "T04",
+  "trial": 4,
+  "accepted": true,
+  "calls": 8,
+  "tokens": 3358,
+  "seconds": 1427.2,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "no-memory",
+  "task": "T05",
+  "trial": 0,
+  "accepted": true,
+  "calls": 6,
+  "tokens": 1920,
+  "seconds": 1016.2,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "no-memory",
+  "task": "T05",
+  "trial": 1,
+  "accepted": true,
+  "calls": 9,
+  "tokens": 3087,
+  "seconds": 1501.6,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "no-memory",
+  "task": "T05",
+  "trial": 2,
+  "accepted": true,
+  "calls": 6,
+  "tokens": 2033,
+  "seconds": 1032.2,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "no-memory",
+  "task": "T05",
+  "trial": 3,
+  "accepted": true,
+  "calls": 7,
+  "tokens": 2217,
+  "seconds": 1169.1,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "no-memory",
+  "task": "T05",
+  "trial": 4,
+  "accepted": true,
+  "calls": 8,
+  "tokens": 2644,
+  "seconds": 1342.4,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "no-memory",
+  "task": "T06",
+  "trial": 0,
+  "accepted": true,
+  "calls": 5,
+  "tokens": 2114,
+  "seconds": 939.7,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "no-memory",
+  "task": "T06",
+  "trial": 1,
+  "accepted": true,
+  "calls": 6,
+  "tokens": 2553,
+  "seconds": 1138.3,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "no-memory",
+  "task": "T06",
+  "trial": 2,
+  "accepted": true,
+  "calls": 6,
+  "tokens": 2730,
+  "seconds": 1158.5,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "no-memory",
+  "task": "T06",
+  "trial": 3,
+  "accepted": false,
+  "calls": 6,
+  "tokens": 2645,
+  "seconds": 1133.0,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "no-memory",
+  "task": "T06",
+  "trial": 4,
+  "accepted": true,
+  "calls": 6,
+  "tokens": 2693,
+  "seconds": 1149.0,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "no-memory",
+  "task": "T07",
+  "trial": 0,
+  "accepted": true,
+  "calls": 5,
+  "tokens": 1916,
+  "seconds": 901.4,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "no-memory",
+  "task": "T07",
+  "trial": 1,
+  "accepted": true,
+  "calls": 5,
+  "tokens": 1968,
+  "seconds": 920.2,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "no-memory",
+  "task": "T07",
+  "trial": 2,
+  "accepted": true,
+  "calls": 5,
+  "tokens": 1926,
+  "seconds": 904.2,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "no-memory",
+  "task": "T07",
+  "trial": 3,
+  "accepted": true,
+  "calls": 6,
+  "tokens": 2410,
+  "seconds": 1071.8,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "no-memory",
+  "task": "T07",
+  "trial": 4,
+  "accepted": true,
+  "calls": 5,
+  "tokens": 1873,
+  "seconds": 884.9,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "no-memory",
+  "task": "T08",
+  "trial": 0,
+  "accepted": true,
+  "calls": 6,
+  "tokens": 2512,
+  "seconds": 1132.7,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "no-memory",
+  "task": "T08",
+  "trial": 1,
+  "accepted": true,
+  "calls": 6,
+  "tokens": 2403,
+  "seconds": 1098.5,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "no-memory",
+  "task": "T08",
+  "trial": 2,
+  "accepted": true,
+  "calls": 6,
+  "tokens": 2512,
+  "seconds": 1132.7,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "no-memory",
+  "task": "T08",
+  "trial": 3,
+  "accepted": true,
+  "calls": 6,
+  "tokens": 2626,
+  "seconds": 1135.7,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "no-memory",
+  "task": "T08",
+  "trial": 4,
+  "accepted": false,
+  "calls": 8,
+  "tokens": 3494,
+  "seconds": 1451.5,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "no-memory",
+  "task": "T09",
+  "trial": 0,
+  "accepted": false,
+  "calls": 12,
+  "tokens": 5858,
+  "seconds": 2215.7,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "no-memory",
+  "task": "T09",
+  "trial": 1,
+  "accepted": true,
+  "calls": 12,
+  "tokens": 5952,
+  "seconds": 2239.8,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "no-memory",
+  "task": "T09",
+  "trial": 2,
+  "accepted": true,
+  "calls": 10,
+  "tokens": 4963,
+  "seconds": 1938.2,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "no-memory",
+  "task": "T09",
+  "trial": 3,
+  "accepted": false,
+  "calls": 10,
+  "tokens": 4837,
+  "seconds": 1878.8,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "no-memory",
+  "task": "T09",
+  "trial": 4,
+  "accepted": false,
+  "calls": 14,
+  "tokens": 6584,
+  "seconds": 2540.7,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "no-memory",
+  "task": "T10",
+  "trial": 0,
+  "accepted": false,
+  "calls": 9,
+  "tokens": 4445,
+  "seconds": 1780.2,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "no-memory",
+  "task": "T10",
+  "trial": 1,
+  "accepted": true,
+  "calls": 10,
+  "tokens": 4940,
+  "seconds": 1938.0,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "no-memory",
+  "task": "T10",
+  "trial": 2,
+  "accepted": false,
+  "calls": 12,
+  "tokens": 5805,
+  "seconds": 2262.2,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "no-memory",
+  "task": "T10",
+  "trial": 3,
+  "accepted": true,
+  "calls": 10,
+  "tokens": 4754,
+  "seconds": 1911.5,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "no-memory",
+  "task": "T10",
+  "trial": 4,
+  "accepted": true,
+  "calls": 13,
+  "tokens": 5794,
+  "seconds": 2341.6,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "no-memory",
+  "task": "T11",
+  "trial": 0,
+  "accepted": true,
+  "calls": 9,
+  "tokens": 4930,
+  "seconds": 1818.3,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "no-memory",
+  "task": "T11",
+  "trial": 1,
+  "accepted": false,
+  "calls": 11,
+  "tokens": 5840,
+  "seconds": 2111.5,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "no-memory",
+  "task": "T11",
+  "trial": 2,
+  "accepted": true,
+  "calls": 12,
+  "tokens": 6498,
+  "seconds": 2316.6,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "no-memory",
+  "task": "T11",
+  "trial": 3,
+  "accepted": true,
+  "calls": 11,
+  "tokens": 5777,
+  "seconds": 2105.2,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "no-memory",
+  "task": "T11",
+  "trial": 4,
+  "accepted": true,
+  "calls": 11,
+  "tokens": 5711,
+  "seconds": 2102.8,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "no-memory",
+  "task": "T12",
+  "trial": 0,
+  "accepted": true,
+  "calls": 10,
+  "tokens": 5307,
+  "seconds": 1994.5,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "no-memory",
+  "task": "T12",
+  "trial": 1,
+  "accepted": true,
+  "calls": 10,
+  "tokens": 5550,
+  "seconds": 2022.0,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "no-memory",
+  "task": "T12",
+  "trial": 2,
+  "accepted": true,
+  "calls": 11,
+  "tokens": 6021,
+  "seconds": 2176.8,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "no-memory",
+  "task": "T12",
+  "trial": 3,
+  "accepted": true,
+  "calls": 10,
+  "tokens": 5335,
+  "seconds": 1996.0,
+  "model": "stand-in B"
+ },
+ {
+  "variant": "no-memory",
+  "task": "T12",
+  "trial": 4,
+  "accepted": true,
+  "calls": 10,
+  "tokens": 5635,
+  "seconds": 2040.2,
+  "model": "stand-in B"
+ }
+]

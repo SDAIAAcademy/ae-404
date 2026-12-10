@@ -1,0 +1,12 @@
+[
+ "DECISION: sort keys keep hamza on waw and yaa; only the alef forms are normalised (cataloguing lead)",
+ "DECISION: the transliteration prefix Al- is not an article for sort keys (cataloguing lead)",
+ "DECISION: a trailing X is accepted in ISBN-10 only (harness engineer)",
+ "DECISION: an invalid ISBN is reported, never corrected silently (cataloguing lead)",
+ "DECISION: years before 1300 AH are flagged for manual review (cataloguing lead)",
+ "DECISION: the specification's Hijri formula is used even where a table would be exact (harness engineer)",
+ "DECISION: functions return new values and never change their arguments (harness engineer)",
+ "DECISION: error messages are in English with the Arabic term in brackets (cataloguing lead)",
+ "DECISION: service code makes no network calls (data protection officer)",
+ "DECISION: the module uses the Python standard library only (harness engineer)"
+]

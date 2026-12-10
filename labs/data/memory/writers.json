@@ -1,0 +1,174 @@
+{
+ "A": [
+  {
+   "key": "a.01",
+   "value": "fact 1 from writer A"
+  },
+  {
+   "key": "a.02",
+   "value": "fact 2 from writer A"
+  },
+  {
+   "key": "a.03",
+   "value": "fact 3 from writer A"
+  },
+  {
+   "key": "a.04",
+   "value": "fact 4 from writer A"
+  },
+  {
+   "key": "a.05",
+   "value": "fact 5 from writer A"
+  },
+  {
+   "key": "a.06",
+   "value": "fact 6 from writer A"
+  },
+  {
+   "key": "a.07",
+   "value": "fact 7 from writer A"
+  },
+  {
+   "key": "a.08",
+   "value": "fact 8 from writer A"
+  },
+  {
+   "key": "a.09",
+   "value": "fact 9 from writer A"
+  },
+  {
+   "key": "a.10",
+   "value": "fact 10 from writer A"
+  },
+  {
+   "key": "S6.tie_rule",
+   "value": "ties go to the smallest id"
+  },
+  {
+   "key": "a.11",
+   "value": "fact 11 from writer A"
+  },
+  {
+   "key": "a.12",
+   "value": "fact 12 from writer A"
+  },
+  {
+   "key": "a.13",
+   "value": "fact 13 from writer A"
+  },
+  {
+   "key": "a.14",
+   "value": "fact 14 from writer A"
+  },
+  {
+   "key": "a.15",
+   "value": "fact 15 from writer A"
+  },
+  {
+   "key": "a.16",
+   "value": "fact 16 from writer A"
+  },
+  {
+   "key": "a.17",
+   "value": "fact 17 from writer A"
+  },
+  {
+   "key": "a.18",
+   "value": "fact 18 from writer A"
+  },
+  {
+   "key": "a.19",
+   "value": "fact 19 from writer A"
+  },
+  {
+   "key": "a.20",
+   "value": "fact 20 from writer A"
+  }
+ ],
+ "B": [
+  {
+   "key": "b.01",
+   "value": "fact 1 from writer B"
+  },
+  {
+   "key": "b.02",
+   "value": "fact 2 from writer B"
+  },
+  {
+   "key": "b.03",
+   "value": "fact 3 from writer B"
+  },
+  {
+   "key": "b.04",
+   "value": "fact 4 from writer B"
+  },
+  {
+   "key": "b.05",
+   "value": "fact 5 from writer B"
+  },
+  {
+   "key": "b.06",
+   "value": "fact 6 from writer B"
+  },
+  {
+   "key": "b.07",
+   "value": "fact 7 from writer B"
+  },
+  {
+   "key": "b.08",
+   "value": "fact 8 from writer B"
+  },
+  {
+   "key": "b.09",
+   "value": "fact 9 from writer B"
+  },
+  {
+   "key": "b.10",
+   "value": "fact 10 from writer B"
+  },
+  {
+   "key": "S6.tie_rule",
+   "value": "ties go to the newest record"
+  },
+  {
+   "key": "b.11",
+   "value": "fact 11 from writer B"
+  },
+  {
+   "key": "b.12",
+   "value": "fact 12 from writer B"
+  },
+  {
+   "key": "b.13",
+   "value": "fact 13 from writer B"
+  },
+  {
+   "key": "b.14",
+   "value": "fact 14 from writer B"
+  },
+  {
+   "key": "b.15",
+   "value": "fact 15 from writer B"
+  },
+  {
+   "key": "b.16",
+   "value": "fact 16 from writer B"
+  },
+  {
+   "key": "b.17",
+   "value": "fact 17 from writer B"
+  },
+  {
+   "key": "b.18",
+   "value": "fact 18 from writer B"
+  },
+  {
+   "key": "b.19",
+   "value": "fact 19 from writer B"
+  },
+  {
+   "key": "b.20",
+   "value": "fact 20 from writer B"
+  }
+ ]
+}

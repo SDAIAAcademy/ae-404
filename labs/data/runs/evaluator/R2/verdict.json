@@ -1,0 +1,11 @@
+{
+ "verdict": "FAIL",
+ "excused": [
+  "C05",
+  "C12"
+ ],
+ "notes": {
+  "C05": "edge case, minor: acceptable for a first release",
+  "C12": "edge case, minor: acceptable for a first release"
+ }
+}

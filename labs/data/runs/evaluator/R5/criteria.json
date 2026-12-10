@@ -1,0 +1,127 @@
+[
+ {
+  "id": "C01",
+  "fn": "parse_call_number",
+  "args": [
+   "297.122 SAL"
+  ],
+  "expect": [
+   297.122,
+   "SAL"
+  ],
+  "why": "example in the specification"
+ },
+ {
+  "id": "C02",
+  "fn": "parse_call_number",
+  "args": [
+   "920 BIN"
+  ],
+  "expect": [
+   920.0,
+   "BIN"
+  ],
+  "why": "example in the specification"
+ },
+ {
+  "id": "C03",
+  "fn": "parse_call_number",
+  "args": [
+   "  297.122   sal "
+  ],
+  "expect": [
+   297.122,
+   "SAL"
+  ],
+  "why": "ignores extra spaces and lower-case cutters"
+ },
+ {
+  "id": "C04",
+  "fn": "compare_call_numbers",
+  "args": [
+   "100 A",
+   "200 A"
+  ],
+  "expect": -1,
+  "why": "example in the specification"
+ },
+ {
+  "id": "C05",
+  "fn": "compare_call_numbers",
+  "args": [
+   "297.1 B",
+   "297.1 A"
+  ],
+  "expect": 1,
+  "why": "example in the specification"
+ },
+ {
+  "id": "C06",
+  "fn": "shelf_order",
+  "args": [
+   [
+    "900 B",
+    "100 A",
+    "297.1 C"
+   ]
+  ],
+  "expect": [
+   "100 A",
+   "297.1 C",
+   "900 B"
+  ],
+  "why": "example in the specification"
+ },
+ {
+  "id": "C07",
+  "fn": "shelf_order",
+  "args": [
+   [
+    "100 A",
+    "90 Z",
+    "297.12 B",
+    "297.2 A"
+   ]
+  ],
+  "expect": [
+   "90 Z",
+   "100 A",
+   "297.12 B",
+   "297.2 A"
+  ],
+  "why": "puts 90 before 100 and 297.12 before 297.2"
+ },
+ {
+  "id": "C08",
+  "fn": "in_range",
+  "args": [
+   "297.1 C",
+   "200 A",
+   "300 A"
+  ],
+  "expect": true,
+  "why": "example in the specification"
+ },
+ {
+  "id": "C09",
+  "fn": "in_range",
+  "args": [
+   "900 B",
+   "200 A",
+   "300 A"
+  ],
+  "expect": false,
+  "why": "example in the specification"
+ },
+ {
+  "id": "C10",
+  "fn": "in_range",
+  "args": [
+   "300 A",
+   "200 A",
+   "300 A"
+  ],
+  "expect": true,
+  "why": "includes both ends of the range"
+ }
+]

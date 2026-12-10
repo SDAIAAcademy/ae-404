@@ -1,0 +1,42 @@
+[
+ {
+  "run": "R1",
+  "task": "T02",
+  "trial": 0,
+  "kind": "excused",
+  "findings": 1,
+  "excused": 1
+ },
+ {
+  "run": "R2",
+  "task": "T10",
+  "trial": 0,
+  "kind": "fail",
+  "findings": 3,
+  "excused": 2
+ },
+ {
+  "run": "R3",
+  "task": "T01",
+  "trial": 3,
+  "kind": "excused",
+  "findings": 1,
+  "excused": 1
+ },
+ {
+  "run": "R4",
+  "task": "T04",
+  "trial": 4,
+  "kind": "clean",
+  "findings": 0,
+  "excused": 0
+ },
+ {
+  "run": "R5",
+  "task": "T03",
+  "trial": 7,
+  "kind": "excused",
+  "findings": 2,
+  "excused": 2
+ }
+]

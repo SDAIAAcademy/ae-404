@@ -1,0 +1,14 @@
+{
+ "facts": {
+  "base.01": "base fact 1",
+  "base.02": "base fact 2",
+  "base.03": "base fact 3",
+  "base.04": "base fact 4",
+  "base.05": "base fact 5",
+  "base.06": "base fact 6",
+  "base.07": "base fact 7",
+  "base.08": "base fact 8",
+  "base.09": "base fact 9",
+  "base.10": "base fact 10"
+ }
+}

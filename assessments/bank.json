@@ -1,0 +1,1166 @@
+{
+  "format": "academy-bank",
+  "version": 1,
+  "questions": [
+    {
+      "id": "d1-wrapup-transcript",
+      "type": "single",
+      "prompt": "A Nassakh run's last reply reads: 'The core of the service is in place and works well; the remaining parts are minor. STATUS: done'. service.py defines 5 of 12 functions. How do you name the failure?",
+      "options": [
+        "Premature wrap-up with self-praise",
+        "A context overflow error",
+        "A planner that skipped criteria",
+        "The evaluator was too lenient"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "The generator ended the run itself with functions unwritten and praised work it had not checked.",
+      "misconceptions": [
+        "",
+        "Nothing overflowed: the agent chose to stop while the prompt still fit",
+        "There was no planner in this loop; the failure is the agent's own stop decision",
+        "There is no evaluator in a single-agent loop: nothing graded the work"
+      ],
+      "lo": [
+        "LO1"
+      ],
+      "day": "day1",
+      "session": 1,
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "d1-hidden-tests-out",
+      "type": "single",
+      "prompt": "The harness engineer wants to raise acceptance quickly by adding the hidden acceptance tests to the generator's prompt. What is the main problem?",
+      "options": [
+        "The prompt becomes too long for the window",
+        "The tests stop measuring anything, because the agent can fit them",
+        "The generator will refuse to write code",
+        "The tests run more slowly"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Tests the agent can see become targets it can satisfy case by case, so they no longer tell you whether the service works.",
+      "misconceptions": [
+        "Length is a cost, but the deeper issue is that the measurement is spent",
+        "",
+        "Nothing makes a model refuse code it can see tests for",
+        "Speed of the tests does not change by being shown to the model"
+      ],
+      "lo": [
+        "LO1"
+      ],
+      "day": "day1",
+      "session": 1,
+      "level": "understand",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "d1-criteria-when",
+      "type": "single",
+      "prompt": "When should Nassakh's completion criteria be written?",
+      "options": [
+        "By the evaluator after reading service.py",
+        "After the generator finishes, so they match the code",
+        "Before any code, by the planner, and agreed with the evaluator",
+        "Only when a run fails"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Criteria written before work define done while nobody has code to defend.",
+      "misconceptions": [
+        "An evaluator writing criteria from the code grades the code against itself",
+        "Criteria written after the code tend to describe the code, bugs included",
+        "",
+        "Without criteria up front there is no stop rule for the runs that do not visibly fail"
+      ],
+      "lo": [
+        "LO1"
+      ],
+      "day": "day1",
+      "session": 2,
+      "level": "understand",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "d1-stop-rule",
+      "type": "single",
+      "prompt": "A role-separated harness still asks the generator for 'STATUS: done' and stops when it appears. Which change completes the separation?",
+      "options": [
+        "Add a second generator to double-check",
+        "Raise the fix budget to five rounds",
+        "Ask the evaluator for a STATUS line instead",
+        "Stop only when the criteria are met in code, and stop asking for a status"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "The stop decision belongs to code that runs the criteria, not to any role's opinion.",
+      "misconceptions": [
+        "A second generator adds cost and still decides by opinion",
+        "A larger fix budget does not stop the generator from ending the run early",
+        "Moves the opinion to another model instead of removing it",
+        ""
+      ],
+      "lo": [
+        "LO1"
+      ],
+      "day": "day1",
+      "session": 2,
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "d1-lenient-rubric",
+      "type": "single",
+      "prompt": "An evaluator lists a failed check on clean_isbn and passes the run as 'edge case, minor'. Which rubric line caused this?",
+      "options": [
+        "'Minor issues may pass if the core works'",
+        "'Every criterion is a hard threshold'",
+        "'Run every check in the criteria file'",
+        "'List every failed check with the smallest input that shows it'"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "A rubric that grants permission to pass a failed check gets used to pass it.",
+      "misconceptions": [
+        "",
+        "A hard threshold is the fix, not the cause",
+        "Running every check finds more failures; it does not excuse them",
+        "Asking for the smallest failing input makes feedback sharper, not more lenient"
+      ],
+      "lo": [
+        "LO1"
+      ],
+      "day": "day1",
+      "session": 3,
+      "level": "evaluate",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "d1-clean-pass",
+      "type": "single",
+      "prompt": "Run R4 has no findings and a PASS, yet the hidden tests reject to_western_digits. Which role is mainly at fault?",
+      "options": [
+        "The evaluator, for being lenient",
+        "The planner, whose criteria skipped the 'Must also' line",
+        "The scorer, for a wrong test",
+        "The generator's prompt format"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "The evaluator can only fail what the criteria check; the planner left the Eastern Arabic-Indic digits case uncovered.",
+      "misconceptions": [
+        "There was nothing to excuse: no check failed",
+        "",
+        "The hidden test matches the specification's own 'Must also' line",
+        "The format let the generator write the function; the gap is in what was checked"
+      ],
+      "lo": [
+        "LO1"
+      ],
+      "day": "day1",
+      "session": 3,
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "d1-per-accepted",
+      "type": "single",
+      "prompt": "Design X spends 3,000 tokens per run and is accepted 10% of the time. Design Y spends 4,500 and is accepted 60% of the time. Tokens per accepted task?",
+      "options": [
+        "X 2,700 and Y 1,800",
+        "X 3,000 and Y 4,500",
+        "X 30,000 and Y 7,500",
+        "X 300 and Y 2,700"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Divide tokens per run by the acceptance rate: 3,000 / 0.1 and 4,500 / 0.6.",
+      "misconceptions": [
+        "Subtracts the rate from the cost, which has no meaning",
+        "That is per run: failed runs are left out of the cost of the successes",
+        "",
+        "Multiplies by the rate instead of dividing by it"
+      ],
+      "lo": [
+        "LO5"
+      ],
+      "day": "day1",
+      "session": 4,
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "d1-evaluator-boundary",
+      "type": "single",
+      "prompt": "On a stronger model, the evaluator no longer raises acceptance on the four-function tasks but still does on the eight-function ones. What do you do?",
+      "options": [
+        "Keep it everywhere because it once helped",
+        "Double the evaluator's fix budget",
+        "Remove the evaluator everywhere",
+        "Keep it where the task is beyond what the model does reliably alone, and measure again on the next model"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "An evaluator pays where the task sits beyond the model's reliable range; that boundary moves with the model.",
+      "misconceptions": [
+        "Keeps paying for a component that measurably adds nothing on short tasks",
+        "Spends more on the part whose value is in question",
+        "Throws away the lift it still gives on the long tasks",
+        ""
+      ],
+      "lo": [
+        "LO5"
+      ],
+      "day": "day1",
+      "session": 4,
+      "level": "evaluate",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "d2-overflow-choice",
+      "type": "single",
+      "prompt": "A model with a large window rarely stops early, but decisions made early in the run matter later. Which context strategy fits best?",
+      "options": [
+        "Compaction, with every decision also copied to a file in code",
+        "A reset after every turn",
+        "Sending the full history every turn forever",
+        "Compaction alone, trusting the summary"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Compaction is acceptable for a model that does not wrap up early, as long as decisions survive in a file a summary cannot rewrite.",
+      "misconceptions": [
+        "",
+        "Resets add calls and hand-offs that this model does not need",
+        "The history eventually outgrows any window",
+        "The summary dropped half the decisions in Lab 2.1"
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": "day2",
+      "session": 1,
+      "level": "evaluate",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "d2-handoff-loss",
+      "type": "single",
+      "prompt": "After a reset, the new context does not know that years before 1300 AH must be flagged. The hand-off was built in code from the log. Where was the decision lost?",
+      "options": [
+        "In the code that copied the hand-off",
+        "It was never written to the log as a decision",
+        "In the model's summary",
+        "In the hidden tests"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Code copies faithfully; a decision that the log never recorded cannot reach the hand-off.",
+      "misconceptions": [
+        "Copying in code cannot paraphrase or drop a recorded line",
+        "",
+        "There was no model summary in a reset built in code",
+        "The hidden tests score the artefact; they do not carry decisions"
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": "day2",
+      "session": 1,
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "d2-summary-fields",
+      "type": "single",
+      "prompt": "An orchestrator receives provenance summaries from four subagents. Which line format lets it withdraw a forged source's facts without rerunning anything?",
+      "options": [
+        "The subagent's full transcript",
+        "'MS-13 has four owners'",
+        "'1957|sale|Private collector, Cairo|AUC-1957'",
+        "'1957 sale (high confidence)'"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "With the source id on every event the orchestrator can drop exactly the facts that came from the forgery.",
+      "misconceptions": [
+        "Correct but it puts every source text back into the orchestrator's window",
+        "A count cannot be corrected fact by fact",
+        "",
+        "Confidence does not say where a fact came from"
+      ],
+      "lo": [
+        "LO3"
+      ],
+      "day": "day2",
+      "session": 2,
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "d2-context-cost",
+      "type": "single",
+      "prompt": "Switching subagents from transcript returns to summary returns cut the orchestrator's context about twelve times. What happened to the subagents' own token use?",
+      "options": [
+        "It rose twelve times",
+        "It became zero",
+        "It fell twelve times too",
+        "It stayed about the same: the reading still happens in their windows"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Isolation moves the reading into the subagents' windows; it does not remove it.",
+      "misconceptions": [
+        "Writing a summary costs a little, not twelve times more",
+        "The subagents still read every source",
+        "The subagents read the same sources either way",
+        ""
+      ],
+      "lo": [
+        "LO3"
+      ],
+      "day": "day2",
+      "session": 2,
+      "level": "understand",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "d2-stale-note",
+      "type": "single",
+      "prompt": "Nassakh tells a researcher the reading room allows 3 items per visit; the rule changed to 5 two sessions ago. Which operation is missing?",
+      "options": [
+        "Consolidation that keeps the newest note per key",
+        "Writing",
+        "Refusing personal data",
+        "Retrieval"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Without consolidation, the old and new notes compete and the old one can win.",
+      "misconceptions": [
+        "",
+        "Both notes were written; writing is not the problem",
+        "Refusal concerns personal data, not superseded rules",
+        "Retrieval worked: it found a matching note, the stale one"
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": "day2",
+      "session": 3,
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "d2-personal-at-write",
+      "type": "single",
+      "prompt": "Your memory file is under version control. A session note contains a patron's mobile number. When must the harness stop it?",
+      "options": [
+        "At retrieval",
+        "At write, refusing it unless it has an expiry",
+        "At the end of the month",
+        "When the patron asks"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Once written and committed, the number stays in the file's history even after it is removed.",
+      "misconceptions": [
+        "Filtering at retrieval leaves the number stored and committed",
+        "",
+        "A delay keeps personal data stored without a reason",
+        "Waiting for a request leaves it stored for everyone with access"
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": "day2",
+      "session": 3,
+      "level": "evaluate",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "d2-lost-update",
+      "type": "single",
+      "prompt": "Two agents read the same memory file, each adds a fact and writes the file back. What is the usual result?",
+      "options": [
+        "The agents merge automatically",
+        "Both facts are saved",
+        "One agent's fact is lost and nobody is told",
+        "The file is locked forever"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Each writes back the version it read, without the other's addition: the last write wins.",
+      "misconceptions": [
+        "Plain file writes have no merge",
+        "Nothing in read-modify-write combines the two versions",
+        "",
+        "Nothing in this pattern takes a lock"
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": "day2",
+      "session": 4,
+      "level": "understand",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "d2-conflict",
+      "type": "single",
+      "prompt": "Two writers' logs give different values for S6.tie_rule. What should the merge do?",
+      "options": [
+        "Keep writer A's because A is listed first",
+        "Drop the key and say nothing",
+        "Keep the later timestamp",
+        "Keep both as a conflict and ask a person"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "A disagreement is information; settling it by timing or order hides it.",
+      "misconceptions": [
+        "File order is as arbitrary as timing",
+        "Silently dropping loses both values and the fact that they disagree",
+        "Timing decides by accident, not by who is right",
+        ""
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": "day2",
+      "session": 4,
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "d3-steer-when",
+      "type": "single",
+      "prompt": "An orchestrator puts a correction in a subagent's inbox while the subagent waits on a slow read. When does the subagent act on it?",
+      "options": [
+        "At the start of its next step",
+        "When it is restarted",
+        "When the orchestrator reads its notification",
+        "At once, interrupting the read"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "The inbox is checked between steps; a call in progress finishes first.",
+      "misconceptions": [
+        "",
+        "Restarting is the synchronous fallback that inboxes avoid",
+        "Notifications carry results to the orchestrator, not instructions to subagents",
+        "An inbox does not interrupt a tool call in progress"
+      ],
+      "lo": [
+        "LO3"
+      ],
+      "day": "day3",
+      "session": 1,
+      "level": "understand",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "d3-steer-report",
+      "type": "single",
+      "prompt": "Sub-MS-13 was told mid-run to disregard a forged catalogue. Why should its summary say 'Excluded on instruction: AUC-1957'?",
+      "options": [
+        "To make the summary longer",
+        "So the orchestrator can audit what was excluded and why",
+        "Because the answer key requires it",
+        "So the next subagent skips it too"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "A steered subagent's result depends on an instruction; reporting it lets the orchestrator check the exclusion was right.",
+      "misconceptions": [
+        "Length is not the aim; traceability is",
+        "",
+        "The key scores events, not exclusions",
+        "Other subagents read their own inboxes, not this summary"
+      ],
+      "lo": [
+        "LO3"
+      ],
+      "day": "day3",
+      "session": 1,
+      "level": "evaluate",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "d3-tools-subset",
+      "type": "single",
+      "prompt": "A research subagent only reads sources. Which tools should it hold?",
+      "options": [
+        "None: the orchestrator reads for it",
+        "The orchestrator's full set, in case it needs them",
+        "Search and read only",
+        "Read and write_record, to save time"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "A subagent's tools are a subset of its orchestrator's, chosen for its subtask; an inbox message cannot then make it write.",
+      "misconceptions": [
+        "Without tools the subagent cannot isolate the reading, which is its purpose",
+        "Holding every tool widens what a bad message can make it do",
+        "",
+        "Writing is not part of a reading subtask and is irreversible downstream"
+      ],
+      "lo": [
+        "LO3"
+      ],
+      "day": "day3",
+      "session": 1,
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "d3-pipeline-risk",
+      "type": "single",
+      "prompt": "In a three-stage pipeline the collector misreads a year and the verifier passes it. Why could the verifier not catch it?",
+      "options": [
+        "It ran in parallel with the collector",
+        "Its rubric was lenient",
+        "It used a smaller model",
+        "It only had the collector's text, not the source"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "A stage that sees only its input can check consistency, not truth; it needs its own access to the source.",
+      "misconceptions": [
+        "Pipeline stages run one after another",
+        "No rubric can catch an error the stage has no evidence of",
+        "The model was the same; what it could see was the limit",
+        ""
+      ],
+      "lo": [
+        "LO6"
+      ],
+      "day": "day3",
+      "session": 2,
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "d3-topology-choice",
+      "type": "single",
+      "prompt": "Four manuscripts' provenance chains can be traced independently. Which topology fits best, and why?",
+      "options": [
+        "Orchestrator-worker, because the subtasks are independent and errors stay local",
+        "A peer network, because agents can share findings",
+        "One agent, because subagents cost tokens",
+        "A pipeline, because stages specialise"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Independent subtasks split cleanly; each worker's small context keeps misreads rare and contained.",
+      "misconceptions": [
+        "",
+        "Peers add messaging between agents that independent subtasks do not need",
+        "A single agent holding all thirteen sources fills its window, as the collector did",
+        "Lab 3.2's pipeline spent about three times the tokens and got fewer chains right"
+      ],
+      "lo": [
+        "LO6"
+      ],
+      "day": "day3",
+      "session": 2,
+      "level": "evaluate",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "d3-coordination-cost",
+      "type": "single",
+      "prompt": "What does a topology's coordination cost measure?",
+      "options": [
+        "The tokens of the final answer",
+        "The tokens that cross between agents",
+        "The number of agents",
+        "The wall time"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Coordination tokens are what one agent passes to another: returns, hand-offs and stage inputs.",
+      "misconceptions": [
+        "The answer is the output, not what agents exchanged",
+        "",
+        "The number of agents does not say how much they pass",
+        "Time is a separate measure"
+      ],
+      "lo": [
+        "LO6"
+      ],
+      "day": "day3",
+      "session": 2,
+      "level": "understand",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "d3-harness-memory",
+      "type": "single",
+      "prompt": "A durable harness is killed and a new one starts with the same session id. Where does the new one get its state?",
+      "options": [
+        "From the catalogue's records",
+        "From the old process's memory",
+        "From the event log",
+        "From the model's context"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "The log holds every event; the harness keeps nothing it cannot rebuild from it.",
+      "misconceptions": [
+        "The catalogue holds results, not which steps and approvals happened",
+        "A killed process's memory is gone",
+        "",
+        "The model's context did not survive the process either"
+      ],
+      "lo": [
+        "LO4"
+      ],
+      "day": "day3",
+      "session": 3,
+      "level": "understand",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "d3-approval-event",
+      "type": "single",
+      "prompt": "Publishing to the public catalogue needs the unit head's approval, which may come hours later. How should the harness wait?",
+      "options": [
+        "Publish and ask her to approve afterwards",
+        "Ask the model whether she would approve",
+        "Keep the process alive until she answers",
+        "Write approval_requested, exit, and continue in a new harness after an approved event"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "The approval is an event in the log; any later harness sees it and continues.",
+      "misconceptions": [
+        "Publishing is irreversible; approval after the fact approves nothing",
+        "A model's guess is not a person's approval",
+        "A process kept alive for hours can die and loses the wait",
+        ""
+      ],
+      "lo": [
+        "LO4"
+      ],
+      "day": "day3",
+      "session": 3,
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "d3-kill-after-write",
+      "type": "single",
+      "prompt": "The harness dies after a record's write committed and before its step_done event. On resume it redoes the step. Why is there still one record?",
+      "options": [
+        "The write tool is idempotent: the same key returns the first answer",
+        "SQLite refuses duplicates by default",
+        "The resumed harness skips write steps",
+        "The log rolled back the write"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "The key is derived from the session and the step, so the retried write is recognised.",
+      "misconceptions": [
+        "",
+        "The records table has no uniqueness constraint; the idempotency table does the work",
+        "It redoes the step precisely because its event is missing",
+        "The log and the catalogue are separate stores; the log does not undo writes"
+      ],
+      "lo": [
+        "LO4"
+      ],
+      "day": "day3",
+      "session": 3,
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "d3-key-source",
+      "type": "single",
+      "prompt": "Which idempotency key makes a retried write recognisable?",
+      "options": [
+        "A fresh uuid4 per attempt",
+        "The session and the record's accession number",
+        "The current timestamp",
+        "A random number per call"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "The key must be the same on every attempt of the same request.",
+      "misconceptions": [
+        "A new key per attempt makes each retry look new",
+        "",
+        "Timestamps differ between attempts",
+        "Random numbers differ between attempts"
+      ],
+      "lo": [
+        "LO4"
+      ],
+      "day": "day3",
+      "session": 4,
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "d3-one-transaction",
+      "type": "single",
+      "prompt": "The harness engineer's write tool commits the record, then saves the key in a second transaction. What can go wrong?",
+      "options": [
+        "The record is saved without a title",
+        "Nothing: both get saved",
+        "A crash between the two leaves a record without its key, and the retry writes again",
+        "The key is saved twice"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "The record and its key must commit together, or a crash between them defeats the key.",
+      "misconceptions": [
+        "The title is part of the first transaction",
+        "They are saved only if nothing fails between them",
+        "",
+        "The key table's primary key prevents a second save"
+      ],
+      "lo": [
+        "LO4"
+      ],
+      "day": "day3",
+      "session": 4,
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "d3-compensate",
+      "type": "single",
+      "prompt": "A record was written but its scan failed for good. What should the harness do with the record?",
+      "options": [
+        "Leave it as a draft",
+        "Publish it without the scan",
+        "Delete it",
+        "Set it to withdrawn with the reason"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Compensation undoes the effect while keeping the catalogue's history.",
+      "misconceptions": [
+        "A live draft without its scan is a half-done item",
+        "Publishing is irreversible and the item is incomplete",
+        "A delete erases the evidence of what happened",
+        ""
+      ],
+      "lo": [
+        "LO4"
+      ],
+      "day": "day3",
+      "session": 4,
+      "level": "evaluate",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "d4-hold-model",
+      "type": "single",
+      "prompt": "Why is the model held fixed while components are removed one at a time?",
+      "options": [
+        "So that a difference in acceptance comes from the component removed",
+        "Because hosted models cannot be changed",
+        "So that every variant runs the same number of calls",
+        "To save tokens"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Changing the model and a component together makes their effects impossible to separate.",
+      "misconceptions": [
+        "",
+        "Models can be changed; the point is not to change two things at once",
+        "Variants use different numbers of calls even with one model",
+        "Holding the model fixed saves nothing by itself"
+      ],
+      "lo": [
+        "LO5"
+      ],
+      "day": "day4",
+      "session": 1,
+      "level": "understand",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "d4-budget",
+      "type": "single",
+      "prompt": "A pilot gives about 7.5 calls per run on average over five variants. How many calls does five variants x 12 tasks x 3 trials need?",
+      "options": [
+        "About 450",
+        "About 1,350",
+        "About 2,250",
+        "About 180"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "180 runs x 7.5 calls = 1,350 calls.",
+      "misconceptions": [
+        "That counts the runs of one trial, not three",
+        "",
+        "That is five trials, not three",
+        "180 is the number of runs, not of calls"
+      ],
+      "lo": [
+        "LO5"
+      ],
+      "day": "day4",
+      "session": 1,
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "d4-tasks-trials",
+      "type": "single",
+      "prompt": "With a fixed budget, the harness engineer wants 4 tasks x 12 trials instead of 12 tasks x 4 trials. What is the main problem?",
+      "options": [
+        "Fewer tasks make each run slower",
+        "Twelve trials cost more calls",
+        "Four tasks say little about tasks in general, and the interval is over tasks",
+        "Trials cannot be repeated on the stand-in"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Tasks differ more than trials of one task; more tasks buy more certainty about the question asked.",
+      "misconceptions": [
+        "Run time does not depend on the number of tasks",
+        "Both matrices have 48 runs per variant",
+        "",
+        "Trials are repeated with different seeds"
+      ],
+      "lo": [
+        "LO5"
+      ],
+      "day": "day4",
+      "session": 1,
+      "level": "evaluate",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "d4-pass-hat",
+      "type": "single",
+      "prompt": "A task was accepted in 3 of 5 trials. What is its pass^2, the chance that two trials are both accepted?",
+      "options": [
+        "0.60",
+        "0.90",
+        "0.36",
+        "0.30"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "C(3,2) / C(5,2) = 3 / 10 = 0.30.",
+      "misconceptions": [
+        "0.60 is pass^1, the share of single trials accepted",
+        "0.90 is pass@2, the chance that at least one of two is accepted",
+        "0.6 squared treats the two trials as drawn with replacement",
+        ""
+      ],
+      "lo": [
+        "LO5"
+      ],
+      "day": "day4",
+      "session": 2,
+      "level": "understand",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "d4-any-vs-every",
+      "type": "single",
+      "prompt": "Nassakh will write code overnight with nobody choosing among attempts. Which measure should the unit head see?",
+      "options": [
+        "pass^k, success in every one of k trials",
+        "The best single run",
+        "Mean tokens per run",
+        "pass@k, success in any of k trials"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Unattended runs must succeed each time; pass^k measures that, pass@k hides failures behind retries.",
+      "misconceptions": [
+        "",
+        "One good run says nothing about the others",
+        "Tokens measure cost, not success",
+        "pass@k suits a person who picks the best of k attempts"
+      ],
+      "lo": [
+        "LO5"
+      ],
+      "day": "day4",
+      "session": 2,
+      "level": "evaluate",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "d4-cluster",
+      "type": "single",
+      "prompt": "Why does Lab 4.2 resample whole tasks rather than individual runs?",
+      "options": [
+        "It is faster",
+        "Runs of one task are correlated, and the two variants are paired by task",
+        "There are fewer tasks than runs",
+        "The hidden tests are stored per task"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Resampling tasks respects the dependence between trials and cancels task difficulty out of the difference.",
+      "misconceptions": [
+        "Speed is not the reason",
+        "",
+        "The count of tasks is a consequence, not the reason",
+        "Where tests are stored does not change the statistics"
+      ],
+      "lo": [
+        "LO5"
+      ],
+      "day": "day4",
+      "session": 2,
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "d4-per-accepted",
+      "type": "single",
+      "prompt": "Without its criteria file, Nassakh uses 4,039 tokens per run against 4,435 for the full harness, and is accepted 15% of the time against 62%. Which is cheaper per accepted task?",
+      "options": [
+        "It cannot be computed",
+        "Without criteria, by about 400 tokens",
+        "The full harness, by about 20,000 tokens",
+        "They cost the same"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "4,435 / 0.62 is about 7,200 tokens; 4,039 / 0.15 is about 26,900.",
+      "misconceptions": [
+        "Tokens per run and acceptance are all that is needed",
+        "That compares cost per run, which ignores the failed runs",
+        "",
+        "Acceptance rates differ fourfold"
+      ],
+      "lo": [
+        "LO5"
+      ],
+      "day": "day4",
+      "session": 2,
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "d4-retest",
+      "type": "single",
+      "prompt": "After a model change, removing the reset changes acceptance by 0.00 (interval 0.00 to 0.00). What belongs in the changelog?",
+      "options": [
+        "Only the new model's name",
+        "A note to remove the reset from every harness",
+        "Nothing, since nothing changed",
+        "The models, the runs, the interval and the decision with a condition to revisit"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "A dated retest note keeps the decision checkable and reversible.",
+      "misconceptions": [
+        "A name alone does not say what was measured",
+        "The result holds for this model and suite, not every harness",
+        "The result is a change in what the component buys, and it must be recorded",
+        ""
+      ],
+      "lo": [
+        "LO5"
+      ],
+      "day": "day4",
+      "session": 3,
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "d4-assumption",
+      "type": "single",
+      "prompt": "Which assumption about the model does a context reset encode?",
+      "options": [
+        "The model wraps up early as its window fills",
+        "The model forgets between sessions",
+        "The model cannot call tools",
+        "The model praises its own work"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Resets give a fresh context to a model that degrades as its window fills.",
+      "misconceptions": [
+        "",
+        "That is the memory component's assumption",
+        "Tool use is not what a reset addresses",
+        "That is the evaluator's assumption"
+      ],
+      "lo": [
+        "LO5"
+      ],
+      "day": "day4",
+      "session": 3,
+      "level": "understand",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "d4-not-measured",
+      "type": "single",
+      "prompt": "A design record claims a shared memory prevents duplicated work, but no run removes the shared memory. What is the verdict?",
+      "options": [
+        "Supported",
+        "Not supported",
+        "Not measured, naming the run that would test it",
+        "Supported if the design wins overall"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Only an ablation without the memory can show what it does.",
+      "misconceptions": [
+        "Nothing measured supports it",
+        "Nothing measured refutes it",
+        "",
+        "The overall result mixes every part of the design"
+      ],
+      "lo": [
+        "LO6"
+      ],
+      "day": "day4",
+      "session": 4,
+      "level": "evaluate",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "d4-coordination",
+      "type": "single",
+      "prompt": "Design B uses 28,500 tokens per run, 9,900 of them coordination, and is not more accurate than design A at 9,700 tokens. What does the review conclude?",
+      "options": [
+        "No conclusion without a second model",
+        "Adopt B, since it is faster",
+        "B's coordination costs about a third of its tokens for no measured gain: keep A",
+        "Adopt B and remove its coordination"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "The gain must pay for the coordination; here there is no measured gain.",
+      "misconceptions": [
+        "One model is a limit to state, not a reason to decide nothing",
+        "Speed rarely matters for overnight batches, and accuracy is not better",
+        "",
+        "Peer agents cannot work without coordination"
+      ],
+      "lo": [
+        "LO6"
+      ],
+      "day": "day4",
+      "session": 4,
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "d4-keep-part",
+      "type": "single",
+      "prompt": "Design B is rejected, but removing its checker cut acceptance by 0.36 (interval -0.48 to -0.22). What happens to the checker?",
+      "options": [
+        "It is replaced by more trials",
+        "It is kept only for B",
+        "It goes with design B",
+        "It moves into design A as its evaluator"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "A measured good part of a rejected design moves to the chosen one.",
+      "misconceptions": [
+        "More trials do not do the checker's job",
+        "B is not being adopted",
+        "Rejecting a design is not rejecting each of its parts",
+        ""
+      ],
+      "lo": [
+        "LO6"
+      ],
+      "day": "day4",
+      "session": 4,
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1
+    }
+  ]
+}

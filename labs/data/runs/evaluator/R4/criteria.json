@@ -1,0 +1,107 @@
+[
+ {
+  "id": "C01",
+  "fn": "to_western_digits",
+  "args": [
+   "١٤٣٥"
+  ],
+  "expect": "1435",
+  "why": "example in the specification"
+ },
+ {
+  "id": "C02",
+  "fn": "to_western_digits",
+  "args": [
+   "2014"
+  ],
+  "expect": "2014",
+  "why": "example in the specification"
+ },
+ {
+  "id": "C03",
+  "fn": "parse_year",
+  "args": [
+   "1435 هـ"
+  ],
+  "expect": [
+   "H",
+   1435
+  ],
+  "why": "example in the specification"
+ },
+ {
+  "id": "C04",
+  "fn": "parse_year",
+  "args": [
+   "2014"
+  ],
+  "expect": [
+   "G",
+   2014
+  ],
+  "why": "example in the specification"
+ },
+ {
+  "id": "C05",
+  "fn": "hijri_to_gregorian",
+  "args": [
+   1446
+  ],
+  "expect": 2024,
+  "why": "example in the specification"
+ },
+ {
+  "id": "C06",
+  "fn": "hijri_to_gregorian",
+  "args": [
+   1410
+  ],
+  "expect": 1989,
+  "why": "example in the specification"
+ },
+ {
+  "id": "C07",
+  "fn": "hijri_to_gregorian",
+  "args": [
+   1435
+  ],
+  "expect": 2013,
+  "why": "uses floor, not rounding"
+ },
+ {
+  "id": "C08",
+  "fn": "decade_label",
+  "args": [
+   [
+    "G",
+    2014
+   ]
+  ],
+  "expect": "2010s",
+  "why": "example in the specification"
+ },
+ {
+  "id": "C09",
+  "fn": "decade_label",
+  "args": [
+   [
+    "G",
+    1999
+   ]
+  ],
+  "expect": "1990s",
+  "why": "example in the specification"
+ },
+ {
+  "id": "C10",
+  "fn": "decade_label",
+  "args": [
+   [
+    "H",
+    1435
+   ]
+  ],
+  "expect": "1430s AH",
+  "why": "labels Hijri decades with AH"
+ }
+]

@@ -1,0 +1,281 @@
+[
+ {
+  "id": "C01",
+  "fn": "parse_call_number",
+  "args": [
+   "297.122 SAL"
+  ],
+  "expect": [
+   297.122,
+   "SAL"
+  ],
+  "why": "example in the specification"
+ },
+ {
+  "id": "C02",
+  "fn": "parse_call_number",
+  "args": [
+   "920 BIN"
+  ],
+  "expect": [
+   920.0,
+   "BIN"
+  ],
+  "why": "example in the specification"
+ },
+ {
+  "id": "C03",
+  "fn": "compare_call_numbers",
+  "args": [
+   "100 A",
+   "200 A"
+  ],
+  "expect": -1,
+  "why": "example in the specification"
+ },
+ {
+  "id": "C04",
+  "fn": "compare_call_numbers",
+  "args": [
+   "297.1 B",
+   "297.1 A"
+  ],
+  "expect": 1,
+  "why": "example in the specification"
+ },
+ {
+  "id": "C05",
+  "fn": "compare_call_numbers",
+  "args": [
+   "90 A",
+   "100 A"
+  ],
+  "expect": -1,
+  "why": "compares classes as numbers, not as text"
+ },
+ {
+  "id": "C06",
+  "fn": "shelf_order",
+  "args": [
+   [
+    "900 B",
+    "100 A",
+    "297.1 C"
+   ]
+  ],
+  "expect": [
+   "100 A",
+   "297.1 C",
+   "900 B"
+  ],
+  "why": "example in the specification"
+ },
+ {
+  "id": "C07",
+  "fn": "shelf_order",
+  "args": [
+   [
+    "100 A",
+    "90 Z",
+    "297.12 B",
+    "297.2 A"
+   ]
+  ],
+  "expect": [
+   "90 Z",
+   "100 A",
+   "297.12 B",
+   "297.2 A"
+  ],
+  "why": "puts 90 before 100 and 297.12 before 297.2"
+ },
+ {
+  "id": "C08",
+  "fn": "in_range",
+  "args": [
+   "297.1 C",
+   "200 A",
+   "300 A"
+  ],
+  "expect": true,
+  "why": "example in the specification"
+ },
+ {
+  "id": "C09",
+  "fn": "in_range",
+  "args": [
+   "900 B",
+   "200 A",
+   "300 A"
+  ],
+  "expect": false,
+  "why": "example in the specification"
+ },
+ {
+  "id": "C10",
+  "fn": "in_range",
+  "args": [
+   "300 A",
+   "200 A",
+   "300 A"
+  ],
+  "expect": true,
+  "why": "includes both ends of the range"
+ },
+ {
+  "id": "C11",
+  "fn": "parse_event",
+  "args": [
+   "1932|gift|Household F-0003"
+  ],
+  "expect": {
+   "year": 1932,
+   "kind": "gift",
+   "party": "Household F-0003"
+  },
+  "why": "example in the specification"
+ },
+ {
+  "id": "C12",
+  "fn": "parse_event",
+  "args": [
+   " 1960 | purchase | Dar Al-Kutub "
+  ],
+  "expect": {
+   "year": 1960,
+   "kind": "purchase",
+   "party": "Dar Al-Kutub"
+  },
+  "why": "trims spaces around each part"
+ },
+ {
+  "id": "C13",
+  "fn": "is_chronological",
+  "args": [
+   [
+    {
+     "year": 1875
+    },
+    {
+     "year": 1932
+    }
+   ]
+  ],
+  "expect": true,
+  "why": "example in the specification"
+ },
+ {
+  "id": "C14",
+  "fn": "is_chronological",
+  "args": [
+   [
+    {
+     "year": 1932
+    },
+    {
+     "year": 1875
+    }
+   ]
+  ],
+  "expect": false,
+  "why": "example in the specification"
+ },
+ {
+  "id": "C15",
+  "fn": "is_chronological",
+  "args": [
+   [
+    {
+     "year": 1932
+    },
+    {
+     "year": 1932
+    }
+   ]
+  ],
+  "expect": true,
+  "why": "allows two events in the same year"
+ },
+ {
+  "id": "C16",
+  "fn": "gaps",
+  "args": [
+   [
+    {
+     "year": 1875
+    },
+    {
+     "year": 1932
+    },
+    {
+     "year": 1940
+    }
+   ],
+   30
+  ],
+  "expect": [
+   [
+    1875,
+    1932
+   ]
+  ],
+  "why": "example in the specification"
+ },
+ {
+  "id": "C17",
+  "fn": "gaps",
+  "args": [
+   [
+    {
+     "year": 1900
+    },
+    {
+     "year": 1930
+    }
+   ],
+   30
+  ],
+  "expect": [],
+  "why": "a gap of exactly max_years is not a gap"
+ },
+ {
+  "id": "C18",
+  "fn": "chain_summary",
+  "args": [
+   [
+    {
+     "year": 1875,
+     "kind": "waqf",
+     "party": "Ribat"
+    },
+    {
+     "year": 1932,
+     "kind": "gift",
+     "party": "Library"
+    }
+   ]
+  ],
+  "expect": "1875 waqf Ribat > 1932 gift Library",
+  "why": "example in the specification"
+ },
+ {
+  "id": "C19",
+  "fn": "chain_summary",
+  "args": [
+   [
+    {
+     "year": 1960,
+     "kind": "purchase",
+     "party": "B"
+    },
+    {
+     "year": 1932,
+     "kind": "gift",
+     "party": "A"
+    }
+   ]
+  ],
+  "expect": "1932 gift A > 1960 purchase B",
+  "why": "sorts the events by year first"
+ }
+]

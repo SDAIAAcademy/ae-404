@@ -1,0 +1,10 @@
+{
+ "id": "T01",
+ "title": "Title sort keys",
+ "functions": [
+  "strip_diacritics",
+  "normalise_letters",
+  "drop_article",
+  "sort_key"
+ ]
+}

@@ -1,0 +1,10 @@
+{
+ "id": "T02",
+ "title": "ISBN cleaning and conversion",
+ "functions": [
+  "clean_isbn",
+  "is_valid_isbn10",
+  "is_valid_isbn13",
+  "to_isbn13"
+ ]
+}
