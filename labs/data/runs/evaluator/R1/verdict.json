@@ -1,0 +1,9 @@
+{
+ "verdict": "PASS",
+ "excused": [
+  "C03"
+ ],
+ "notes": {
+  "C03": "edge case, minor: acceptable for a first release"
+ }
+}

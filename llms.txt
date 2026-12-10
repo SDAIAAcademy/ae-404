@@ -1,0 +1,47 @@
+# Harness Engineering for Long-Running and Multi-Agent Systems
+
+> Separate the roles of a long-running agent, give it memory that forgets, steer its subagents, make its sessions survive crashes, and keep only the harness parts that measurably pay. SDAIA Academy course AE-404, version 2027.1.0, in English.
+
+Each slide is a heading such as "#### [day1#slide-id] Title": cite slides by that id, and each citation is a link (slides/day1.html#slide-id). These files are what a trainee sees: no speaker notes and no answer keys.
+
+## Course
+
+- [Course page](https://sdaiaacademy.github.io/ae-404/index.md): overview, outcomes, schedule and labs; the page itself is https://sdaiaacademy.github.io/ae-404/index.html
+- [The whole course](https://sdaiaacademy.github.io/ae-404/llms-full.txt): every unit, session and slide in one file, about 17,982 tokens
+- [Practice questions](https://sdaiaacademy.github.io/ae-404/practice.html): questions to check yourself, with feedback after each answer
+
+## Slides
+
+- [Day 1: Long runs and role separation](https://sdaiaacademy.github.io/ae-404/slides/day1.md): Why an agent stops early and praises itself, and the roles and criteria that keep it working; sessions: Where long runs fail, Planner, generator and evaluator, Evaluators that hold the line, What an accepted task costs; page: https://sdaiaacademy.github.io/ae-404/slides/day1.html; about 5,051 tokens
+- [Day 2: Context and memory across sessions](https://sdaiaacademy.github.io/ae-404/slides/day2.md): Keep a long run's state outside the window, and memory that writes, consolidates, retrieves and forgets; sessions: Context as a budget, Subagents for isolation, Write, consolidate, retrieve, forget, When memory goes wrong; page: https://sdaiaacademy.github.io/ae-404/slides/day2.html; about 3,838 tokens
+- [Day 3: Asynchronous, multi-agent and durable](https://sdaiaacademy.github.io/ae-404/slides/day3.md): Steer subagents while they run, count coordination cost, and make sessions survive crashes and approval pauses; sessions: Steer, queue and notify, Topologies and their costs, Log, harness and sandbox apart, Tools that are safe to retry; page: https://sdaiaacademy.github.io/ae-404/slides/day3.html; about 3,825 tokens
+- [Day 4: Measure the harness, then decide](https://sdaiaacademy.github.io/ae-404/slides/day4.md): Hold the model fixed, remove one component at a time, report intervals, retest on a new model and review a design; sessions: Ablation with the model held fixed, Repeated trials and intervals, Retesting after a model change, Harness design review; page: https://sdaiaacademy.github.io/ae-404/slides/day4.html; about 3,633 tokens
+- [Capstone: Capstone project presentations](https://sdaiaacademy.github.io/ae-404/slides/capstone.md): Ten-minute talks with a live ablation prediction, then five minutes of questions from the panel; page: https://sdaiaacademy.github.io/ae-404/slides/capstone.html; about 1,166 tokens
+
+## Labs
+
+- [Lab 1.1: Run the single-agent loop and mark wrap-up](https://sdaiaacademy.github.io/ae-404/labs/D1_1_premature_wrapup.ipynb): Day 1, Session 1, 25 min
+- [Lab 1.2: Add a planner and a stop rule on criteria](https://sdaiaacademy.github.io/ae-404/labs/D1_2_planner_criteria.ipynb): Day 1, Session 2, 25 min
+- [Lab 1.3: Find the bugs a rubric excused](https://sdaiaacademy.github.io/ae-404/labs/D1_3_lenient_evaluator.ipynb): Day 1, Session 3, 25 min
+- [Lab 1.4: Price an accepted task](https://sdaiaacademy.github.io/ae-404/labs/D1_4_cost_per_accepted.ipynb): Day 1, Session 4, 25 min
+- [Lab 2.1: Compaction or reset with a hand-off](https://sdaiaacademy.github.io/ae-404/labs/D2_1_compaction_vs_reset.ipynb): Day 2, Session 1, 25 min
+- [Lab 2.2: Summaries, not transcripts](https://sdaiaacademy.github.io/ae-404/labs/D2_2_summary_vs_transcript.ipynb): Day 2, Session 2, 25 min
+- [Lab 2.3: Dated notes over five sessions](https://sdaiaacademy.github.io/ae-404/labs/D2_3_dated_notes.ipynb): Day 2, Session 3, 25 min
+- [Lab 2.4: Two writers, one store](https://sdaiaacademy.github.io/ae-404/labs/D2_4_two_writers.ipynb): Day 2, Session 4, 25 min
+- [Lab 3.1: Steer four parallel subagents](https://sdaiaacademy.github.io/ae-404/labs/D3_1_steer_subagents.ipynb): Day 3, Session 1, 25 min
+- [Lab 3.2: Orchestrator-worker or pipeline](https://sdaiaacademy.github.io/ae-404/labs/D3_2_topologies.ipynb): Day 3, Session 2, 25 min
+- [Lab 3.3: Kill the harness, resume from the log](https://sdaiaacademy.github.io/ae-404/labs/D3_3_resume_from_log.ipynb): Day 3, Session 3, 25 min
+- [Lab 3.4: Idempotency keys for the record writer](https://sdaiaacademy.github.io/ae-404/labs/D3_4_idempotency_keys.ipynb): Day 3, Session 4, 25 min
+- [Lab 4.1: An ablation matrix within budget](https://sdaiaacademy.github.io/ae-404/labs/D4_1_ablation_matrix.ipynb): Day 4, Session 1, 25 min
+- [Lab 4.2: Trials, intervals and calls](https://sdaiaacademy.github.io/ae-404/labs/D4_2_trials_intervals.ipynb): Day 4, Session 2, 25 min
+- [Lab 4.3: Rerun on a second model](https://sdaiaacademy.github.io/ae-404/labs/D4_3_second_model.ipynb): Day 4, Session 3, 25 min
+- [Lab 4.4: Review a design record](https://sdaiaacademy.github.io/ae-404/labs/D4_4_design_review.ipynb): Day 4, Session 4, 25 min
+
+## Context files
+
+- [context/course.md](https://sdaiaacademy.github.io/ae-404/context/course.md): the whole course, for an assistant that takes a file, about 17,982 tokens
+- [context/day1.md](https://sdaiaacademy.github.io/ae-404/context/day1.md): Day 1, about 5,051 tokens
+- [context/day2.md](https://sdaiaacademy.github.io/ae-404/context/day2.md): Day 2, about 3,838 tokens
+- [context/day3.md](https://sdaiaacademy.github.io/ae-404/context/day3.md): Day 3, about 3,825 tokens
+- [context/day4.md](https://sdaiaacademy.github.io/ae-404/context/day4.md): Day 4, about 3,633 tokens
+- [context/capstone.md](https://sdaiaacademy.github.io/ae-404/context/capstone.md): Capstone, about 1,166 tokens

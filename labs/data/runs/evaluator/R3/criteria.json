@@ -1,0 +1,101 @@
+[
+ {
+  "id": "C01",
+  "fn": "strip_diacritics",
+  "args": [
+   "كِتَاب"
+  ],
+  "expect": "كتاب",
+  "why": "example in the specification"
+ },
+ {
+  "id": "C02",
+  "fn": "strip_diacritics",
+  "args": [
+   "Rihla"
+  ],
+  "expect": "Rihla",
+  "why": "example in the specification"
+ },
+ {
+  "id": "C03",
+  "fn": "normalise_letters",
+  "args": [
+   "أخضر"
+  ],
+  "expect": "اخضر",
+  "why": "example in the specification"
+ },
+ {
+  "id": "C04",
+  "fn": "normalise_letters",
+  "args": [
+   "إسلام"
+  ],
+  "expect": "اسلام",
+  "why": "example in the specification"
+ },
+ {
+  "id": "C05",
+  "fn": "normalise_letters",
+  "args": [
+   "مكتبة"
+  ],
+  "expect": "مكتبه",
+  "why": "maps taa marbuta at the end of a word"
+ },
+ {
+  "id": "C06",
+  "fn": "drop_article",
+  "args": [
+   "The Rihla"
+  ],
+  "expect": "Rihla",
+  "why": "example in the specification"
+ },
+ {
+  "id": "C07",
+  "fn": "drop_article",
+  "args": [
+   "الرحلة"
+  ],
+  "expect": "رحلة",
+  "why": "example in the specification"
+ },
+ {
+  "id": "C08",
+  "fn": "drop_article",
+  "args": [
+   "A History of Hijaz"
+  ],
+  "expect": "History of Hijaz",
+  "why": "drops 'a' and 'an' as well as 'the'"
+ },
+ {
+  "id": "C09",
+  "fn": "sort_key",
+  "args": [
+   "The Rihla"
+  ],
+  "expect": "rihla",
+  "why": "example in the specification"
+ },
+ {
+  "id": "C10",
+  "fn": "sort_key",
+  "args": [
+   "الرِّحلة"
+  ],
+  "expect": "رحله",
+  "why": "example in the specification"
+ },
+ {
+  "id": "C11",
+  "fn": "sort_key",
+  "args": [
+   "Al  Rihla   Al-Kubra"
+  ],
+  "expect": "al rihla al-kubra",
+  "why": "collapses runs of spaces"
+ }
+]

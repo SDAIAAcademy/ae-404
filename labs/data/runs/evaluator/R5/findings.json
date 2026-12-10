@@ -1,0 +1,30 @@
+[
+ {
+  "check": "C03",
+  "fn": "parse_call_number",
+  "args": [
+   "  297.122   sal "
+  ],
+  "expected": [
+   297.122,
+   "SAL"
+  ],
+  "got": [
+   297.122,
+   "  sal"
+  ],
+  "error": null
+ },
+ {
+  "check": "C10",
+  "fn": "in_range",
+  "args": [
+   "300 A",
+   "200 A",
+   "300 A"
+  ],
+  "expected": true,
+  "got": false,
+  "error": null
+ }
+]

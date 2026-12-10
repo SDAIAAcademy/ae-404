@@ -1,0 +1,1106 @@
+{
+  "v": 1,
+  "engine": "1.0.0",
+  "build": {
+    "at": "2026-12-09T15:25:17Z",
+    "version": "2027.1.0",
+    "commit": "d34cd28"
+  },
+  "lang": "en",
+  "dir": "ltr",
+  "langs": [
+    "en"
+  ],
+  "alt": {},
+  "course": {
+    "id": "ae-404",
+    "code": "AE-404",
+    "version": "2027.1.0",
+    "title": "Harness Engineering for Long-Running and Multi-Agent Systems",
+    "tagline": "Separate the roles of a long-running agent, give it memory that forgets, steer its subagents, make its sessions survive crashes, and keep only the harness parts that measurably pay",
+    "description": "Participants design and measure harnesses for agents that run for an hour or more, hand work between roles and keep memory across sessions. For a fictional national library's digitisation unit, whose agents build small catalogue services from specifications checked by hidden acceptance tests, they separate planner, generator and evaluator roles, design memory that writes, consolidates, retrieves and forgets, steer asynchronous subagents, and make sessions survive crashes and approval pauses. On scaled-down tasks they hold the model fixed and remove harness components one at a time to find which still pay.",
+    "track": "ai-engineering",
+    "track_name": "AI Engineering Track",
+    "level": 400,
+    "badge": {
+      "name": "AI Engineering",
+      "level": "Expert"
+    },
+    "audience": "Specialists. Engineers who have completed the level 300 core or can show equivalent work: a production AI system they built, operated and can defend.",
+    "prerequisites": [
+      "AE-302 Agentic Systems Engineering: Loops, Context and Harnesses",
+      "AE-303 Evaluation-Driven Development for Language Model Applications",
+      "Has written an agent loop with tool calling without a framework",
+      "Computes a bootstrap confidence interval",
+      "Reads and writes Python tests"
+    ],
+    "url": "https://sdaiaacademy.github.io/ae-404/",
+    "repo": "SDAIAAcademy/ae-404",
+    "home": "../index.html",
+    "format": "intensive",
+    "format_note": "Intensive: 4 teaching days of four sessions and a capstone day, with guided pre-work and a tracked follow-up task",
+    "shape": "4 teaching days + capstone day",
+    "hours": {
+      "instruction": 6,
+      "lab": 7,
+      "guided_self_study": 6,
+      "assessment": 1,
+      "capstone": 6,
+      "total": 26
+    },
+    "unit": "day",
+    "outcomes": [
+      {
+        "id": "LO1",
+        "text": "Implement planner, generator and evaluator roles that exchange work through files and stop on completion criteria agreed before work, given a build task from a synthetic specification, sized for an hour of agent time",
+        "level": "Applied",
+        "evidence": "a run directory with plan, hand-offs, evaluator verdicts and an artefact scored by hidden tests"
+      },
+      {
+        "id": "LO2",
+        "text": "Design a memory layer that writes, consolidates, retrieves and forgets, guarding against stale notes and concurrent overwrites, given synthetic past sessions and two agents writing at once",
+        "level": "Performance",
+        "evidence": "a design note and fact-survival and retrieval results over scripted sessions"
+      },
+      {
+        "id": "LO3",
+        "text": "Build an orchestrator that steers asynchronous subagents and receives summaries rather than transcripts, given a provenance research task split into four parallel subtasks",
+        "level": "Performance",
+        "evidence": "traces showing parallel runs, a mid-run steering message and orchestrator context size per step"
+      },
+      {
+        "id": "LO4",
+        "text": "Build durable sessions with an event log kept apart from the harness, idempotent tools and a human approval pause before irreversible actions, given a fault-injection script that kills the harness at random points",
+        "level": "Performance",
+        "evidence": "a log of two forced failures and one approval pause, each resumed with no lost work and no duplicated writes"
+      },
+      {
+        "id": "LO5",
+        "text": "Evaluate harness components by ablation with the model held fixed, reporting success over repeated trials, cost and time per accepted task, given a 12-task suite of scaled-down build tasks, a call budget and at least four variants",
+        "level": "Performance",
+        "evidence": "an ablation table over at least three trials, with intervals and a keep, simplify or remove call per component"
+      },
+      {
+        "id": "LO6",
+        "text": "Review a harness design and decide between a single agent with subagents and a multi-agent design on measured coordination cost, given a peer's design record and both candidate designs for one task",
+        "level": "Performance",
+        "evidence": "a written review with the measured comparison, defended live"
+      }
+    ],
+    "case_study": {
+      "name": "Al-Warraq National Library, Digitisation Unit",
+      "summary": "A fictional national library whose Digitisation Unit runs Nassakh (نَسّاخ), a harness that builds small catalogue services from eight bilingual specifications, scored by hidden acceptance tests. All data is synthetic and generated with fixed seeds: specifications, tasks, past sessions with planted personal data, a provenance archive with a forged source, durable sessions and supplied run logs and results."
+    },
+    "days": [
+      {
+        "id": "day1",
+        "kind": "day",
+        "n": 1,
+        "number": 1,
+        "label": "Day 1",
+        "title": "Long runs and role separation",
+        "subtitle": "Why an agent stops early and praises itself, and the roles and criteria that keep it working",
+        "shape": "4 sessions · 4 labs",
+        "deck": "../slides/day1.html",
+        "md": "../slides/day1.md",
+        "url": "https://sdaiaacademy.github.io/ae-404/slides/day1.html",
+        "sessions": [
+          {
+            "n": 1,
+            "label": "Session 1",
+            "title": "Where long runs fail",
+            "summary": "Run the single-agent loop on the hour-long build task and find where and why it stops.",
+            "outcomes": [
+              "Read a run directory and its trace",
+              "Mark the turn where an agent wrapped up early",
+              "Compare an agent's claim with a hidden-test score"
+            ],
+            "lo": [
+              "LO1"
+            ],
+            "minutes": 50,
+            "lab": {
+              "id": "1.1",
+              "title": "Run the single-agent loop and mark wrap-up",
+              "summary": "Run the supplied single-agent loop on build task B1 three times, mark the turn of premature wrap-up and compare each claim with the hidden tests.",
+              "minutes": 25,
+              "href": "../labs/D1_1_premature_wrapup.ipynb",
+              "steps": [
+                {
+                  "text": "Read the build task and the run directory",
+                  "minutes": 4
+                },
+                {
+                  "text": "Run the single-agent loop three times",
+                  "minutes": 6
+                },
+                {
+                  "text": "Mark the turn of premature wrap-up",
+                  "minutes": 8
+                },
+                {
+                  "text": "Compare each claim with the hidden-test score",
+                  "minutes": 5
+                },
+                {
+                  "text": "Write one line per run on what failed",
+                  "minutes": 2
+                }
+              ],
+              "stretch": "Run the same loop on stand-in B and count its early wrap-ups"
+            }
+          },
+          {
+            "n": 2,
+            "label": "Session 2",
+            "title": "Planner, generator and evaluator",
+            "summary": "Separate the roles, agree completion criteria before work and stop only on them.",
+            "outcomes": [
+              "Write completion criteria before any code",
+              "Exchange work between roles through files",
+              "Stop a run on criteria, not on the model's word"
+            ],
+            "lo": [
+              "LO1"
+            ],
+            "minutes": 50,
+            "lab": {
+              "id": "1.2",
+              "title": "Add a planner and a stop rule on criteria",
+              "summary": "Add a planner that writes completion criteria before work, and a loop that stops only when they are met; run task B1 and compare with Lab 1.1.",
+              "minutes": 25,
+              "href": "../labs/D1_2_planner_criteria.ipynb",
+              "steps": [
+                {
+                  "text": "Read the planner's criteria file",
+                  "minutes": 4
+                },
+                {
+                  "text": "Write the stop rule on criteria",
+                  "minutes": 5
+                },
+                {
+                  "text": "Write the role-separated loop that exchanges files",
+                  "minutes": 9
+                },
+                {
+                  "text": "Run three trials and compare with Lab 1.1",
+                  "minutes": 5
+                },
+                {
+                  "text": "Read one run directory end to end",
+                  "minutes": 2
+                }
+              ],
+              "stretch": "Count the 'Must also' lines the planner left out and add their checks by hand"
+            }
+          },
+          {
+            "n": 3,
+            "label": "Session 3",
+            "title": "Evaluators that hold the line",
+            "summary": "Find where an evaluator found a bug and passed the work anyway, and write a rubric that cannot.",
+            "outcomes": [
+              "Spot a verdict that excuses its own findings",
+              "Confirm a finding with hidden tests",
+              "Write a rubric with hard thresholds"
+            ],
+            "lo": [
+              "LO1"
+            ],
+            "minutes": 50,
+            "lab": {
+              "id": "1.3",
+              "title": "Find the bugs a rubric excused",
+              "summary": "Check on five supplied runs whether the evaluator's rubric excused bugs it found, confirm them with hidden tests and re-score with a strict rule.",
+              "minutes": 25,
+              "href": "../labs/D1_3_lenient_evaluator.ipynb",
+              "steps": [
+                {
+                  "text": "Load the five runs and the rubric",
+                  "minutes": 3
+                },
+                {
+                  "text": "List the findings each verdict excused",
+                  "minutes": 6
+                },
+                {
+                  "text": "Confirm the excused findings with hidden tests",
+                  "minutes": 6
+                },
+                {
+                  "text": "Re-score with a strict rule",
+                  "minutes": 6
+                },
+                {
+                  "text": "Rewrite the rubric and rerun the evaluator",
+                  "minutes": 4
+                }
+              ],
+              "stretch": "Find which kind of check, example or edge, was excused most often"
+            }
+          },
+          {
+            "n": 4,
+            "label": "Session 4",
+            "title": "What an accepted task costs",
+            "summary": "Price a design by what an accepted task costs, and see when a separate evaluator pays.",
+            "outcomes": [
+              "Compute cost and time per accepted task",
+              "Compare designs per attempt and per acceptance",
+              "Say on which tasks a separate evaluator pays"
+            ],
+            "lo": [
+              "LO5"
+            ],
+            "minutes": 50,
+            "lab": {
+              "id": "1.4",
+              "title": "Price an accepted task",
+              "summary": "Compare cost, time and acceptance of single-agent and role-separated runs from 72 supplied run logs.",
+              "minutes": 25,
+              "href": "../labs/D1_4_cost_per_accepted.ipynb",
+              "steps": [
+                {
+                  "text": "Load the 72 supplied runs",
+                  "minutes": 3
+                },
+                {
+                  "text": "Acceptance per design",
+                  "minutes": 5
+                },
+                {
+                  "text": "Cost and time per attempt and per accepted task",
+                  "minutes": 8
+                },
+                {
+                  "text": "Split the comparison by task length",
+                  "minutes": 6
+                },
+                {
+                  "text": "Write the call",
+                  "minutes": 3
+                }
+              ],
+              "stretch": "Put a price on a million tokens at a paid model's rate and redo the comparison"
+            }
+          }
+        ]
+      },
+      {
+        "id": "day2",
+        "kind": "day",
+        "n": 2,
+        "number": 2,
+        "label": "Day 2",
+        "title": "Context and memory across sessions",
+        "subtitle": "Keep a long run's state outside the window, and memory that writes, consolidates, retrieves and forgets",
+        "shape": "4 sessions · 4 labs",
+        "deck": "../slides/day2.html",
+        "md": "../slides/day2.md",
+        "url": "https://sdaiaacademy.github.io/ae-404/slides/day2.html",
+        "sessions": [
+          {
+            "n": 1,
+            "label": "Session 1",
+            "title": "Context as a budget",
+            "summary": "Choose between compaction and a reset with a hand-off file by what each keeps and costs.",
+            "outcomes": [
+              "Measure a history against the context window",
+              "Write a hand-off file from the log in code",
+              "Choose compaction or reset for a given model"
+            ],
+            "lo": [
+              "LO2"
+            ],
+            "minutes": 50,
+            "lab": {
+              "id": "2.1",
+              "title": "Compaction or reset with a hand-off",
+              "summary": "Compare compaction with a reset and hand-off file on an overflowing task: tokens after, and decisions kept.",
+              "minutes": 25,
+              "href": "../labs/D2_1_compaction_vs_reset.ipynb",
+              "steps": [
+                {
+                  "text": "Measure the history against the window",
+                  "minutes": 3
+                },
+                {
+                  "text": "Compact with the model and count decisions kept",
+                  "minutes": 6
+                },
+                {
+                  "text": "Write the hand-off file from the log in code",
+                  "minutes": 8
+                },
+                {
+                  "text": "Compare tokens and decisions kept",
+                  "minutes": 5
+                },
+                {
+                  "text": "Choose for stand-in A and stand-in B",
+                  "minutes": 3
+                }
+              ],
+              "stretch": "Run the compaction with stand-in B and compare what it keeps"
+            }
+          },
+          {
+            "n": 2,
+            "label": "Session 2",
+            "title": "Subagents for isolation",
+            "summary": "Keep the orchestrator's context small by taking summaries from subagents, not transcripts.",
+            "outcomes": [
+              "Measure orchestrator context per step",
+              "Write what a subagent's summary must carry",
+              "Check that a summary lost nothing the answer needs"
+            ],
+            "lo": [
+              "LO3"
+            ],
+            "minutes": 50,
+            "lab": {
+              "id": "2.2",
+              "title": "Summaries, not transcripts",
+              "summary": "Measure orchestrator context when four provenance subagents return a summary and when they return a transcript.",
+              "minutes": 25,
+              "href": "../labs/D2_2_summary_vs_transcript.ipynb",
+              "steps": [
+                {
+                  "text": "Run one subagent and read its transcript",
+                  "minutes": 4
+                },
+                {
+                  "text": "Orchestrate with transcript returns",
+                  "minutes": 6
+                },
+                {
+                  "text": "Orchestrate with summary returns",
+                  "minutes": 6
+                },
+                {
+                  "text": "Check the chains against the answer key",
+                  "minutes": 5
+                },
+                {
+                  "text": "Decide what the summary must carry",
+                  "minutes": 4
+                }
+              ],
+              "stretch": "Return a file reference instead of a summary and measure again"
+            }
+          },
+          {
+            "n": 3,
+            "label": "Session 3",
+            "title": "Write, consolidate, retrieve, forget",
+            "summary": "Build a memory of dated notes that keeps the newest fact, expires what should go and never keeps personal data.",
+            "outcomes": [
+              "Write dated notes with a kind and an expiry",
+              "Consolidate so the newest note wins",
+              "Test fact survival over scripted sessions"
+            ],
+            "lo": [
+              "LO2"
+            ],
+            "minutes": 50,
+            "lab": {
+              "id": "2.3",
+              "title": "Dated notes over five sessions",
+              "summary": "Implement dated notes with consolidation, retrieval and forgetting, and test fact survival over five scripted sessions.",
+              "minutes": 25,
+              "href": "../labs/D2_3_dated_notes.ipynb",
+              "steps": [
+                {
+                  "text": "Read the five scripted sessions",
+                  "minutes": 3
+                },
+                {
+                  "text": "Write dated notes",
+                  "minutes": 5
+                },
+                {
+                  "text": "Consolidate: newest wins, expiry, no personal data",
+                  "minutes": 7
+                },
+                {
+                  "text": "Retrieve and answer the probes",
+                  "minutes": 6
+                },
+                {
+                  "text": "Build the fact-survival table",
+                  "minutes": 4
+                }
+              ],
+              "stretch": "Answer a probe as of a past date"
+            }
+          },
+          {
+            "n": 4,
+            "label": "Session 4",
+            "title": "When memory goes wrong",
+            "summary": "Find lost updates when two agents write one store, and fix them with append-and-merge.",
+            "outcomes": [
+              "Reproduce a lost update between two writers",
+              "Write per-writer append logs and a merge",
+              "Surface a conflict instead of hiding it"
+            ],
+            "lo": [
+              "LO2"
+            ],
+            "minutes": 50,
+            "lab": {
+              "id": "2.4",
+              "title": "Two writers, one store",
+              "summary": "Run two writers on the supplied store, count lost facts, then fix it with append-and-merge.",
+              "minutes": 25,
+              "href": "../labs/D2_4_two_writers.ipynb",
+              "steps": [
+                {
+                  "text": "Run two writers on the shared store",
+                  "minutes": 4
+                },
+                {
+                  "text": "Count the lost facts",
+                  "minutes": 5
+                },
+                {
+                  "text": "Write per-writer append logs",
+                  "minutes": 6
+                },
+                {
+                  "text": "Merge on read and flag conflicts",
+                  "minutes": 6
+                },
+                {
+                  "text": "Rerun and show nothing lost",
+                  "minutes": 4
+                }
+              ],
+              "stretch": "Guard the shared file with a lock and say why that fails across two hosts"
+            }
+          }
+        ]
+      },
+      {
+        "id": "day3",
+        "kind": "day",
+        "n": 3,
+        "number": 3,
+        "label": "Day 3",
+        "title": "Asynchronous, multi-agent and durable",
+        "subtitle": "Steer subagents while they run, count coordination cost, and make sessions survive crashes and approval pauses",
+        "shape": "4 sessions · 4 labs",
+        "deck": "../slides/day3.html",
+        "md": "../slides/day3.md",
+        "url": "https://sdaiaacademy.github.io/ae-404/slides/day3.html",
+        "sessions": [
+          {
+            "n": 1,
+            "label": "Session 1",
+            "title": "Steer, queue and notify",
+            "summary": "Run subagents asynchronously, steer one mid-run and take their results as notifications.",
+            "outcomes": [
+              "Run subagents in parallel and show the overlap",
+              "Send a steering message to a running subagent",
+              "Receive summaries as notifications"
+            ],
+            "lo": [
+              "LO3"
+            ],
+            "minutes": 50,
+            "lab": {
+              "id": "3.1",
+              "title": "Steer four parallel subagents",
+              "summary": "Run four parallel subagents on the provenance task, steer one away from a forged source mid-run, and trace context per step.",
+              "minutes": 25,
+              "href": "../labs/D3_1_steer_subagents.ipynb",
+              "steps": [
+                {
+                  "text": "Start four subagents and watch the trace",
+                  "minutes": 5
+                },
+                {
+                  "text": "Show that the runs overlap",
+                  "minutes": 4
+                },
+                {
+                  "text": "Send a steering message mid-run",
+                  "minutes": 7
+                },
+                {
+                  "text": "Receive notifications with summaries",
+                  "minutes": 5
+                },
+                {
+                  "text": "Check the chains against the key",
+                  "minutes": 4
+                }
+              ],
+              "stretch": "Queue a second subtask to a subagent that is still running"
+            }
+          },
+          {
+            "n": 2,
+            "label": "Session 2",
+            "title": "Topologies and their costs",
+            "summary": "Compare orchestrator-worker with a pipeline on tokens, time and success, and follow a cascading error.",
+            "outcomes": [
+              "Build a three-stage pipeline",
+              "Measure coordination cost across topologies",
+              "Trace an error that cascades down a pipeline"
+            ],
+            "lo": [
+              "LO3",
+              "LO6"
+            ],
+            "minutes": 50,
+            "lab": {
+              "id": "3.2",
+              "title": "Orchestrator-worker or pipeline",
+              "summary": "Compare orchestrator-worker with a pipeline on the provenance task for tokens, time and success over five seeds.",
+              "minutes": 25,
+              "href": "../labs/D3_2_topologies.ipynb",
+              "steps": [
+                {
+                  "text": "Run the orchestrator-worker version",
+                  "minutes": 5
+                },
+                {
+                  "text": "Write the three-stage pipeline",
+                  "minutes": 8
+                },
+                {
+                  "text": "Measure tokens, time and success over five seeds",
+                  "minutes": 6
+                },
+                {
+                  "text": "Trace one cascading error",
+                  "minutes": 4
+                },
+                {
+                  "text": "Choose a topology",
+                  "minutes": 2
+                }
+              ],
+              "stretch": "Add a verifier that re-reads the source and measure what it costs"
+            }
+          },
+          {
+            "n": 3,
+            "label": "Session 3",
+            "title": "Log, harness and sandbox apart",
+            "summary": "Keep the session's event log outside the harness so a new harness can resume, including at an approval pause.",
+            "outcomes": [
+              "Rebuild a session's state from its event log",
+              "Resume a killed harness without lost work",
+              "Pause for a human before an irreversible action"
+            ],
+            "lo": [
+              "LO4"
+            ],
+            "minutes": 50,
+            "lab": {
+              "id": "3.3",
+              "title": "Kill the harness, resume from the log",
+              "summary": "Kill the harness of a supplied durable session at an approval pause and at forced faults, and resume each time from the event log.",
+              "minutes": 25,
+              "href": "../labs/D3_3_resume_from_log.ipynb",
+              "steps": [
+                {
+                  "text": "Run the session to its approval pause",
+                  "minutes": 4
+                },
+                {
+                  "text": "Kill the harness while it waits",
+                  "minutes": 4
+                },
+                {
+                  "text": "Rebuild the state from the event log",
+                  "minutes": 7
+                },
+                {
+                  "text": "Approve and resume",
+                  "minutes": 5
+                },
+                {
+                  "text": "Two forced failures and an audit",
+                  "minutes": 5
+                }
+              ],
+              "stretch": "Resume the session with a new version of the harness"
+            }
+          },
+          {
+            "n": 4,
+            "label": "Session 4",
+            "title": "Tools that are safe to retry",
+            "summary": "Make a write tool idempotent so a retry after a crash never duplicates a record.",
+            "outcomes": [
+              "Reproduce a duplicate write after a crash",
+              "Add idempotency keys to a write tool",
+              "Compensate an action that half succeeded"
+            ],
+            "lo": [
+              "LO4"
+            ],
+            "minutes": 50,
+            "lab": {
+              "id": "3.4",
+              "title": "Idempotency keys for the record writer",
+              "summary": "Add idempotency keys to the catalogue's record-writing tool and show no duplicate after a crash.",
+              "minutes": 25,
+              "href": "../labs/D3_4_idempotency_keys.ipynb",
+              "steps": [
+                {
+                  "text": "Reproduce the duplicate after a crash",
+                  "minutes": 5
+                },
+                {
+                  "text": "Add an idempotency table",
+                  "minutes": 7
+                },
+                {
+                  "text": "Derive the key from the session and the step",
+                  "minutes": 4
+                },
+                {
+                  "text": "Crash and retry fifty times, count the rows",
+                  "minutes": 5
+                },
+                {
+                  "text": "Compensate a half-done action",
+                  "minutes": 4
+                }
+              ],
+              "stretch": "Show that the key still works after a harness upgrade renames the step"
+            }
+          }
+        ]
+      },
+      {
+        "id": "day4",
+        "kind": "day",
+        "n": 4,
+        "number": 4,
+        "label": "Day 4",
+        "title": "Measure the harness, then decide",
+        "subtitle": "Hold the model fixed, remove one component at a time, report intervals, retest on a new model and review a design",
+        "shape": "4 sessions · 4 labs",
+        "deck": "../slides/day4.html",
+        "md": "../slides/day4.md",
+        "url": "https://sdaiaacademy.github.io/ae-404/slides/day4.html",
+        "sessions": [
+          {
+            "n": 1,
+            "label": "Session 1",
+            "title": "Ablation with the model held fixed",
+            "summary": "Design an ablation that removes one component at a time and fits the call budget.",
+            "outcomes": [
+              "Count the calls an ablation matrix needs",
+              "Choose variants, tasks and trials under a budget",
+              "Check a pilot's cost against a real slice"
+            ],
+            "lo": [
+              "LO5"
+            ],
+            "minutes": 50,
+            "lab": {
+              "id": "4.1",
+              "title": "An ablation matrix within budget",
+              "summary": "Design an ablation matrix of variants, tasks and trials that fits the call budget, and run a slice of it.",
+              "minutes": 25,
+              "href": "../labs/D4_1_ablation_matrix.ipynb",
+              "steps": [
+                {
+                  "text": "Read the pilot costs",
+                  "minutes": 3
+                },
+                {
+                  "text": "Count the calls of a matrix",
+                  "minutes": 5
+                },
+                {
+                  "text": "Find the matrices that fit the budget",
+                  "minutes": 6
+                },
+                {
+                  "text": "Choose one and justify it",
+                  "minutes": 4
+                },
+                {
+                  "text": "Run a slice and compare with the pilot",
+                  "minutes": 7
+                }
+              ],
+              "stretch": "Add a margin for retries and rate limits and choose again"
+            }
+          },
+          {
+            "n": 2,
+            "label": "Session 2",
+            "title": "Repeated trials and intervals",
+            "summary": "Report success in every trial and in any trial, with bootstrap intervals over tasks.",
+            "outcomes": [
+              "Compute success in every trial and in any trial",
+              "Bootstrap an interval over tasks",
+              "Make a keep, simplify or remove call from intervals"
+            ],
+            "lo": [
+              "LO5"
+            ],
+            "minutes": 50,
+            "lab": {
+              "id": "4.2",
+              "title": "Trials, intervals and calls",
+              "summary": "Compute success in every trial, in any trial and bootstrap intervals from supplied ablation results, then call each component.",
+              "minutes": 25,
+              "href": "../labs/D4_2_trials_intervals.ipynb",
+              "steps": [
+                {
+                  "text": "Load the supplied results",
+                  "minutes": 2
+                },
+                {
+                  "text": "Success in every trial and in any trial",
+                  "minutes": 6
+                },
+                {
+                  "text": "Bootstrap intervals over tasks",
+                  "minutes": 8
+                },
+                {
+                  "text": "Cost and time per accepted task",
+                  "minutes": 4
+                },
+                {
+                  "text": "Keep, simplify or remove",
+                  "minutes": 5
+                }
+              ],
+              "stretch": "Bootstrap over runs instead of tasks and explain why the intervals differ"
+            }
+          },
+          {
+            "n": 3,
+            "label": "Session 3",
+            "title": "Retesting after a model change",
+            "summary": "Rerun the ablation on a second model and find the component that no longer pays.",
+            "outcomes": [
+              "Rerun two variants on a second model",
+              "Compare a component's effect across models",
+              "Write a retest note for the harness's changelog"
+            ],
+            "lo": [
+              "LO5"
+            ],
+            "minutes": 50,
+            "lab": {
+              "id": "4.3",
+              "title": "Rerun on a second model",
+              "summary": "Rerun two variants on a second model and find a component that no longer pays.",
+              "minutes": 25,
+              "href": "../labs/D4_3_second_model.ipynb",
+              "steps": [
+                {
+                  "text": "Run the full harness and two variants on model A",
+                  "minutes": 6
+                },
+                {
+                  "text": "Run them on model B, the second model",
+                  "minutes": 6
+                },
+                {
+                  "text": "A difference with an interval per model",
+                  "minutes": 6
+                },
+                {
+                  "text": "Find the component that no longer pays",
+                  "minutes": 4
+                },
+                {
+                  "text": "Write the retest note",
+                  "minutes": 3
+                }
+              ],
+              "stretch": "Check whether the evaluator still pays on the second model"
+            }
+          },
+          {
+            "n": 4,
+            "label": "Session 4",
+            "title": "Harness design review",
+            "summary": "Review a peer's design record on measured coordination cost, and set up the capstone.",
+            "outcomes": [
+              "Read a design record against measurements",
+              "Compare a single agent with subagents and a multi-agent design",
+              "Recommend keep, simplify or remove per component"
+            ],
+            "lo": [
+              "LO6"
+            ],
+            "minutes": 50,
+            "lab": {
+              "id": "4.4",
+              "title": "Review a design record",
+              "summary": "Review a supplied design record against measurements and recommend keep, simplify or remove per component.",
+              "minutes": 25,
+              "href": "../labs/D4_4_design_review.ipynb",
+              "steps": [
+                {
+                  "text": "Read the design record",
+                  "minutes": 5
+                },
+                {
+                  "text": "Compute coordination cost and success",
+                  "minutes": 6
+                },
+                {
+                  "text": "Decide per component",
+                  "minutes": 7
+                },
+                {
+                  "text": "Write the review",
+                  "minutes": 5
+                },
+                {
+                  "text": "Prepare a two-minute defence",
+                  "minutes": 2
+                }
+              ],
+              "stretch": "Name the one experiment that would change your recommendation"
+            }
+          }
+        ]
+      },
+      {
+        "id": "capstone",
+        "kind": "capstone",
+        "n": 5,
+        "number": null,
+        "label": "Capstone",
+        "title": "Capstone project presentations",
+        "subtitle": "Ten-minute talks with a live ablation prediction, then five minutes of questions from the panel",
+        "shape": "",
+        "deck": "../slides/capstone.html",
+        "md": "../slides/capstone.md",
+        "url": "https://sdaiaacademy.github.io/ae-404/slides/capstone.html",
+        "sessions": []
+      }
+    ],
+    "capstone": {
+      "summary": "A harness for a long-running build task from the case with an ablation of at least four variants over repeated trials, in a public repository whose README reports success, cost and time per accepted task, defended before a panel. The follow-up task repeats the ablation with a second model",
+      "submission": "A link to a public GitHub repository with the harness, the run directories of at least three trials per variant, the ablation table with intervals, the design record and a README that reports success, cost and time per accepted task",
+      "talk_minutes": 10,
+      "qa_minutes": 5,
+      "rubric": [
+        {
+          "criterion": "Harness and hand-offs",
+          "weight": 20
+        },
+        {
+          "criterion": "Memory and durability tests",
+          "weight": 20
+        },
+        {
+          "criterion": "Ablation and statistics",
+          "weight": 30
+        },
+        {
+          "criterion": "Design record",
+          "weight": 15
+        },
+        {
+          "criterion": "Reproducibility",
+          "weight": 15
+        }
+      ]
+    },
+    "labs": {
+      "kind": "notebooks",
+      "base": "labs/"
+    },
+    "tools": [
+      {
+        "slot": "Language model access",
+        "examples": [
+          "a hosted open-weight model on a call budget",
+          "a locally served open-weight model",
+          "any commercial API"
+        ]
+      },
+      {
+        "slot": "Harness base",
+        "examples": [
+          "a hand-written loop in Python",
+          "goose",
+          "OpenCode"
+        ]
+      },
+      {
+        "slot": "Memory store",
+        "examples": [
+          "Markdown files under version control",
+          "SQLite"
+        ]
+      },
+      {
+        "slot": "Durable execution and event log",
+        "examples": [
+          "an append-only log in SQLite",
+          "Temporal",
+          "LangGraph checkpoints"
+        ]
+      },
+      {
+        "slot": "Traces",
+        "examples": [
+          "OpenTelemetry with Langfuse",
+          "Arize Phoenix"
+        ]
+      },
+      {
+        "slot": "Evaluation harness",
+        "examples": [
+          "Inspect",
+          "pytest with outcome graders"
+        ]
+      },
+      {
+        "slot": "Execution sandbox",
+        "examples": [
+          "Docker or Podman containers",
+          "OpenSandbox"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "group": "Long-running harnesses",
+        "items": [
+          {
+            "title": "Anthropic: Harness design for long-running application development (March 2026)",
+            "url": "https://www.anthropic.com/engineering/harness-design-long-running-apps"
+          },
+          {
+            "title": "Anthropic: Effective harnesses for long-running agents",
+            "url": "https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents"
+          },
+          {
+            "title": "Anthropic: Scaling Managed Agents, decoupling the brain from the hands (April 2026)",
+            "url": "https://www.anthropic.com/engineering/managed-agents"
+          },
+          {
+            "title": "Anthropic: Building effective agents",
+            "url": "https://www.anthropic.com/research/building-effective-agents"
+          },
+          {
+            "title": "Anthropic: Effective context engineering for AI agents",
+            "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
+          }
+        ]
+      },
+      {
+        "group": "Memory and multi-agent systems",
+        "items": [
+          {
+            "title": "Anthropic: How we built our multi-agent research system",
+            "url": "https://www.anthropic.com/engineering/multi-agent-research-system"
+          },
+          {
+            "title": "Cognition: Don't Build Multi-Agents",
+            "url": "https://cognition.ai/blog/dont-build-multi-agents"
+          },
+          {
+            "title": "Cemri et al.: Why Do Multi-Agent LLM Systems Fail? (arXiv 2503.13657)",
+            "url": "https://arxiv.org/abs/2503.13657"
+          },
+          {
+            "title": "Packer et al.: MemGPT, Towards LLMs as Operating Systems (arXiv 2310.08560)",
+            "url": "https://arxiv.org/abs/2310.08560"
+          },
+          {
+            "title": "Claude documentation: the memory tool",
+            "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool"
+          }
+        ]
+      },
+      {
+        "group": "Durable execution and idempotency",
+        "items": [
+          {
+            "title": "LangGraph documentation: persistence and checkpointers",
+            "url": "https://docs.langchain.com/oss/python/langgraph/durable-execution"
+          },
+          {
+            "title": "Temporal documentation: workflows and event history",
+            "url": "https://docs.temporal.io/workflows"
+          },
+          {
+            "title": "Stripe API reference: idempotent requests",
+            "url": "https://docs.stripe.com/api/idempotent_requests"
+          },
+          {
+            "title": "OpenTelemetry: generative AI semantic conventions",
+            "url": "https://opentelemetry.io/docs/specs/semconv/gen-ai/"
+          }
+        ]
+      },
+      {
+        "group": "Evaluation over trials",
+        "items": [
+          {
+            "title": "Yao et al.: tau-bench and the pass^k metric (arXiv 2406.12045)",
+            "url": "https://arxiv.org/abs/2406.12045"
+          },
+          {
+            "title": "Chen et al.: Evaluating Large Language Models Trained on Code, pass@k (arXiv 2107.03374)",
+            "url": "https://arxiv.org/abs/2107.03374"
+          },
+          {
+            "title": "UK AI Security Institute: Inspect",
+            "url": "https://inspect.aisi.org.uk/"
+          }
+        ]
+      },
+      {
+        "group": "Models and limits",
+        "items": [
+          {
+            "title": "OpenRouter: API rate limits and free model variants",
+            "url": "https://openrouter.ai/docs/api/reference/limits"
+          },
+          {
+            "title": "OpenRouter: free models with tool support",
+            "url": "https://openrouter.ai/models?max_price=0&supported_parameters=tools"
+          }
+        ]
+      },
+      {
+        "group": "National references",
+        "items": [
+          {
+            "title": "Personal Data Protection Law",
+            "url": "https://sdaia.gov.sa/en/SDAIA/about/Documents/PersonalDataProtectionLaw.pdf"
+          },
+          {
+            "title": "Implementing Regulation of the Personal Data Protection Law",
+            "url": "https://sdaia.gov.sa/en/SDAIA/about/Documents/ImplementingRegulationPersonalDataProtectionLaw.pdf"
+          },
+          {
+            "title": "NDMO Data Classification Policy",
+            "url": "https://sdaia.gov.sa/en/SDAIA/about/Documents/DataClassificationPolicy.pdf"
+          },
+          {
+            "title": "SDAIA AI Ethics Principles",
+            "url": "https://sdaia.gov.sa/en/SDAIA/about/Documents/ai-principles.pdf"
+          },
+          {
+            "title": "SDAIA Generative AI Guidelines for Government",
+            "url": "https://sdaia.gov.sa/en/SDAIA/about/Files/GenAIGuidelinesForGovernmentENCompressed.pdf"
+          }
+        ]
+      }
+    ]
+  }
+}

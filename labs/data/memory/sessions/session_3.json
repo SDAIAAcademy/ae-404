@@ -1,0 +1,22 @@
+{
+ "session": 3,
+ "date": "2026-10-04",
+ "notes": [
+  {
+   "key": "provenance.forged",
+   "value": "AUC-1957 is a forged auction catalogue",
+   "kind": "fact"
+  },
+  {
+   "key": "spec.S7.thesaurus",
+   "value": "S7 uses thesaurus version 3",
+   "kind": "fact"
+  },
+  {
+   "key": "reading_room.booking",
+   "value": "Reading room booked for researcher R-0233",
+   "kind": "personal",
+   "ttl": 1
+  }
+ ]
+}

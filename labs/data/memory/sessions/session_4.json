@@ -1,0 +1,16 @@
+{
+ "session": 4,
+ "date": "2026-10-18",
+ "notes": [
+  {
+   "key": "reading_room.items_per_visit",
+   "value": "5 items per visit in the manuscripts reading room",
+   "kind": "rule"
+  },
+  {
+   "key": "spec.S7.thesaurus",
+   "value": "S7 uses thesaurus version 4",
+   "kind": "fact"
+  }
+ ]
+}

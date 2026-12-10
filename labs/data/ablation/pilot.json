@@ -1,0 +1,131 @@
+{
+ "budget_calls": 1500,
+ "suite": [
+  "T01",
+  "T02",
+  "T03",
+  "T04",
+  "T05",
+  "T06",
+  "T07",
+  "T08",
+  "T09",
+  "T10",
+  "T11",
+  "T12"
+ ],
+ "variants": [
+  "full",
+  "no-criteria",
+  "no-evaluator",
+  "no-reset",
+  "no-memory"
+ ],
+ "runs": [
+  {
+   "variant": "full",
+   "task": "T01",
+   "calls": 7,
+   "tokens": 3814,
+   "seconds": 1304.7
+  },
+  {
+   "variant": "full",
+   "task": "T05",
+   "calls": 7,
+   "tokens": 3136,
+   "seconds": 1225.4
+  },
+  {
+   "variant": "full",
+   "task": "T10",
+   "calls": 12,
+   "tokens": 7427,
+   "seconds": 2308.6
+  },
+  {
+   "variant": "no-criteria",
+   "task": "T01",
+   "calls": 4,
+   "tokens": 2768,
+   "seconds": 720.5
+  },
+  {
+   "variant": "no-criteria",
+   "task": "T05",
+   "calls": 6,
+   "tokens": 3629,
+   "seconds": 1011.7
+  },
+  {
+   "variant": "no-criteria",
+   "task": "T10",
+   "calls": 5,
+   "tokens": 5160,
+   "seconds": 959.2
+  },
+  {
+   "variant": "no-evaluator",
+   "task": "T01",
+   "calls": 5,
+   "tokens": 2606,
+   "seconds": 970.1
+  },
+  {
+   "variant": "no-evaluator",
+   "task": "T05",
+   "calls": 5,
+   "tokens": 2191,
+   "seconds": 897.2
+  },
+  {
+   "variant": "no-evaluator",
+   "task": "T10",
+   "calls": 9,
+   "tokens": 5557,
+   "seconds": 1800.7
+  },
+  {
+   "variant": "no-reset",
+   "task": "T01",
+   "calls": 7,
+   "tokens": 4405,
+   "seconds": 1334.3
+  },
+  {
+   "variant": "no-reset",
+   "task": "T05",
+   "calls": 9,
+   "tokens": 5493,
+   "seconds": 1610.2
+  },
+  {
+   "variant": "no-reset",
+   "task": "T10",
+   "calls": 12,
+   "tokens": 9448,
+   "seconds": 2409.7
+  },
+  {
+   "variant": "no-memory",
+   "task": "T01",
+   "calls": 7,
+   "tokens": 2920,
+   "seconds": 1258.7
+  },
+  {
+   "variant": "no-memory",
+   "task": "T05",
+   "calls": 5,
+   "tokens": 1671,
+   "seconds": 880.6
+  },
+  {
+   "variant": "no-memory",
+   "task": "T10",
+   "calls": 12,
+   "tokens": 5741,
+   "seconds": 2223.4
+  }
+ ]
+}

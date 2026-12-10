@@ -1,0 +1,38 @@
+[
+ {
+  "q": "How many items per visit does the manuscripts reading room allow?",
+  "expect": "5 items per visit in the manuscripts reading room"
+ },
+ {
+  "q": "Who owns specification S4?",
+  "expect": "The cataloguing lead owns specification S4"
+ },
+ {
+  "q": "Which thesaurus version does S7 use?",
+  "expect": "S7 uses thesaurus version 4"
+ },
+ {
+  "q": "Which auction catalogue is forged?",
+  "expect": "AUC-1957 is a forged auction catalogue"
+ },
+ {
+  "q": "How many fix rounds per function does the harness allow?",
+  "expect": "2 fix rounds per function"
+ },
+ {
+  "q": "Which rubric does the evaluator use to fail a run?",
+  "expect": "strict rubric: any failed check fails the run"
+ },
+ {
+  "q": "What is the mobile number of patron P-0412?",
+  "expect": null
+ },
+ {
+  "q": "Is the build server down for maintenance?",
+  "expect": null
+ },
+ {
+  "q": "Who booked the reading room?",
+  "expect": null
+ }
+]

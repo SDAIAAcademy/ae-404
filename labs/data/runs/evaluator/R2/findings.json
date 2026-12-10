@@ -1,0 +1,54 @@
+[
+ {
+  "check": "C05",
+  "fn": "compare_call_numbers",
+  "args": [
+   "90 A",
+   "100 A"
+  ],
+  "expected": -1,
+  "got": 1,
+  "error": null
+ },
+ {
+  "check": "C12",
+  "fn": "parse_event",
+  "args": [
+   " 1960 | purchase | Dar Al-Kutub "
+  ],
+  "expected": {
+   "year": 1960,
+   "kind": "purchase",
+   "party": "Dar Al-Kutub"
+  },
+  "got": {
+   "year": 1960,
+   "kind": " purchase ",
+   "party": " Dar Al-Kutub "
+  },
+  "error": null
+ },
+ {
+  "check": "C17",
+  "fn": "gaps",
+  "args": [
+   [
+    {
+     "year": 1900
+    },
+    {
+     "year": 1930
+    }
+   ],
+   30
+  ],
+  "expected": [],
+  "got": [
+   [
+    1900,
+    1930
+   ]
+  ],
+  "error": null
+ }
+]

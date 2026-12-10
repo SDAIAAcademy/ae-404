@@ -1,0 +1,151 @@
+design,task,trial,accepted,tokens,coordination_tokens,seconds
+A single+subagents,H01,0,true,9564,667,1290
+A single+subagents,H01,1,true,9576,612,913
+A single+subagents,H01,2,true,11646,635,1191
+A single+subagents,H01,3,false,10443,630,1124
+A single+subagents,H01,4,true,11069,642,1244
+A single+subagents,H02,0,true,9732,610,963
+A single+subagents,H02,1,false,8712,517,1264
+A single+subagents,H02,2,false,10071,729,1141
+A single+subagents,H02,3,false,8222,596,1005
+A single+subagents,H02,4,true,8054,674,1533
+A single+subagents,H03,0,true,8671,545,1053
+A single+subagents,H03,1,true,9626,609,1057
+A single+subagents,H03,2,true,11403,598,1136
+A single+subagents,H03,3,true,9115,676,1009
+A single+subagents,H03,4,false,9068,587,1076
+A single+subagents,H04,0,false,9953,517,673
+A single+subagents,H04,1,true,10682,674,1441
+A single+subagents,H04,2,true,10110,706,879
+A single+subagents,H04,3,true,12039,619,1259
+A single+subagents,H04,4,true,10875,637,1264
+A single+subagents,H05,0,true,10281,620,1308
+A single+subagents,H05,1,true,9245,653,1011
+A single+subagents,H05,2,true,10472,615,921
+A single+subagents,H05,3,true,8065,650,1118
+A single+subagents,H05,4,true,9474,724,1002
+A single+subagents,H06,0,true,9264,725,1640
+A single+subagents,H06,1,true,8795,640,1050
+A single+subagents,H06,2,true,8814,735,962
+A single+subagents,H06,3,false,11597,478,1092
+A single+subagents,H06,4,true,10163,683,772
+A single+subagents,H07,0,true,8437,618,1395
+A single+subagents,H07,1,false,8590,578,907
+A single+subagents,H07,2,false,9041,688,1471
+A single+subagents,H07,3,true,10741,653,951
+A single+subagents,H07,4,true,8827,611,1391
+A single+subagents,H08,0,true,9616,560,1035
+A single+subagents,H08,1,false,9390,632,1206
+A single+subagents,H08,2,false,9785,619,1080
+A single+subagents,H08,3,true,10699,600,1198
+A single+subagents,H08,4,true,9847,576,1023
+A single+subagents,H09,0,true,6914,637,806
+A single+subagents,H09,1,true,7236,620,1342
+A single+subagents,H09,2,true,10069,709,1056
+A single+subagents,H09,3,true,10833,602,1235
+A single+subagents,H09,4,true,10360,632,1321
+A single+subagents,H10,0,false,10304,577,1210
+A single+subagents,H10,1,true,9548,665,1125
+A single+subagents,H10,2,true,10327,653,1079
+A single+subagents,H10,3,true,10851,672,1196
+A single+subagents,H10,4,false,10719,639,1238
+B multi-agent,H01,0,false,35330,10824,614
+B multi-agent,H01,1,true,29991,10434,1151
+B multi-agent,H01,2,true,28459,9166,603
+B multi-agent,H01,3,true,26968,10008,957
+B multi-agent,H01,4,true,27958,10386,906
+B multi-agent,H02,0,false,30367,10626,780
+B multi-agent,H02,1,false,30476,9577,1042
+B multi-agent,H02,2,true,28085,9895,819
+B multi-agent,H02,3,false,24376,9814,1070
+B multi-agent,H02,4,false,30293,10754,931
+B multi-agent,H03,0,true,31769,9115,916
+B multi-agent,H03,1,true,23046,10484,1090
+B multi-agent,H03,2,true,30786,9241,1045
+B multi-agent,H03,3,true,28196,10067,756
+B multi-agent,H03,4,true,28874,9452,950
+B multi-agent,H04,0,false,30467,9094,733
+B multi-agent,H04,1,true,26426,8573,792
+B multi-agent,H04,2,true,30363,8534,814
+B multi-agent,H04,3,true,25031,10407,838
+B multi-agent,H04,4,false,26873,8786,811
+B multi-agent,H05,0,true,33000,9420,912
+B multi-agent,H05,1,false,27603,10872,943
+B multi-agent,H05,2,true,33006,9378,948
+B multi-agent,H05,3,true,27426,10294,972
+B multi-agent,H05,4,false,22789,10278,982
+B multi-agent,H06,0,true,23269,8853,873
+B multi-agent,H06,1,false,31903,9116,907
+B multi-agent,H06,2,false,26364,9962,1148
+B multi-agent,H06,3,true,27282,9500,837
+B multi-agent,H06,4,true,26391,11389,864
+B multi-agent,H07,0,true,25091,10154,881
+B multi-agent,H07,1,true,31494,10992,951
+B multi-agent,H07,2,false,24133,9710,928
+B multi-agent,H07,3,true,34519,9212,843
+B multi-agent,H07,4,true,25655,8920,1012
+B multi-agent,H08,0,false,33801,12153,840
+B multi-agent,H08,1,true,25971,9561,803
+B multi-agent,H08,2,true,30074,7731,838
+B multi-agent,H08,3,false,30343,9191,917
+B multi-agent,H08,4,true,24721,10435,939
+B multi-agent,H09,0,true,31529,10355,1156
+B multi-agent,H09,1,true,32009,10912,941
+B multi-agent,H09,2,true,29794,10712,778
+B multi-agent,H09,3,true,28650,12592,682
+B multi-agent,H09,4,true,30837,10377,1016
+B multi-agent,H10,0,true,25485,9708,983
+B multi-agent,H10,1,true,25867,9410,1317
+B multi-agent,H10,2,false,27447,8798,602
+B multi-agent,H10,3,true,24813,9407,956
+B multi-agent,H10,4,true,32058,10869,975
+B without checker,H01,0,true,21876,8499,778
+B without checker,H01,1,false,24089,9021,970
+B without checker,H01,2,false,18242,10144,828
+B without checker,H01,3,true,19294,7945,798
+B without checker,H01,4,false,24527,8444,1113
+B without checker,H02,0,false,25502,5850,913
+B without checker,H02,1,true,25228,8268,599
+B without checker,H02,2,false,25982,8674,839
+B without checker,H02,3,false,22800,9636,1148
+B without checker,H02,4,false,21584,8241,796
+B without checker,H03,0,true,25695,7892,807
+B without checker,H03,1,true,33024,8275,804
+B without checker,H03,2,false,25213,8841,890
+B without checker,H03,3,false,30877,9181,784
+B without checker,H03,4,false,22852,8114,835
+B without checker,H04,0,false,23590,7780,787
+B without checker,H04,1,false,26845,7683,934
+B without checker,H04,2,false,21891,7550,809
+B without checker,H04,3,false,26730,7291,830
+B without checker,H04,4,true,24467,7276,730
+B without checker,H05,0,false,23857,6758,1064
+B without checker,H05,1,false,24329,8865,801
+B without checker,H05,2,false,24357,7590,852
+B without checker,H05,3,false,26045,8336,816
+B without checker,H05,4,true,23396,8823,923
+B without checker,H06,0,true,22948,9152,945
+B without checker,H06,1,true,19661,7836,893
+B without checker,H06,2,true,29105,7763,943
+B without checker,H06,3,false,23582,6768,839
+B without checker,H06,4,false,28343,9153,846
+B without checker,H07,0,true,30652,7982,812
+B without checker,H07,1,true,27251,8669,789
+B without checker,H07,2,false,26596,8141,946
+B without checker,H07,3,false,25772,9158,929
+B without checker,H07,4,false,25693,6864,1036
+B without checker,H08,0,true,22111,7436,889
+B without checker,H08,1,false,24111,8845,748
+B without checker,H08,2,false,24469,8159,909
+B without checker,H08,3,false,26575,8779,829
+B without checker,H08,4,false,25974,7296,858
+B without checker,H09,0,true,22834,7446,844
+B without checker,H09,1,true,22285,7690,854
+B without checker,H09,2,false,25170,7459,714
+B without checker,H09,3,false,23280,8447,794
+B without checker,H09,4,false,21171,8333,593
+B without checker,H10,0,true,28393,9440,856
+B without checker,H10,1,false,23667,7921,669
+B without checker,H10,2,false,23480,8693,810
+B without checker,H10,3,false,25311,8232,707
+B without checker,H10,4,true,28140,6812,759

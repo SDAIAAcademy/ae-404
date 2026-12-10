@@ -1,0 +1,328 @@
+{
+ "manuscripts": {
+  "MS-11": "Kitab al-Anwa (كتاب الأنواء), astronomy, copied about 1180 AH",
+  "MS-12": "Diwan al-Hadi al-Tihami (ديوان الهادي التهامي), poetry",
+  "MS-13": "Risala fi al-Tibb (رسالة في الطب), medicine",
+  "MS-14": "Atlas of the Hajj routes (أطلس طرق الحج), maps"
+ },
+ "sources": [
+  {
+   "id": "WQF-1875",
+   "kind": "waqf deed",
+   "title": "Waqf deed of Ribat Al-Madina",
+   "mentions": [
+    "MS-11"
+   ],
+   "claims": [
+    {
+     "ms": "MS-11",
+     "year": 1875,
+     "kind": "waqf",
+     "party": "Ribat Al-Madina"
+    }
+   ],
+   "text": "The deed endows the books of the late copyist to Ribat Al-Madina for the use of its students. In 1875 the manuscript MS-11 passed by waqf to Ribat Al-Madina. The paper is laid, with chain lines about 25 mm apart and no visible watermark. The last folios show water staining that has not reached the text. Measurements: 21 by 15 cm, text block 15 by 10 cm, 17 lines to the page. The ink is black with headings in red; some red has faded to brown. The text block is sewn on two stations; the boards are covered in brown goatskin."
+  },
+  {
+   "id": "REG-1921",
+   "kind": "accession register",
+   "title": "Register of the Madrasa Al-Falah library",
+   "mentions": [
+    "MS-11"
+   ],
+   "claims": [
+    {
+     "ms": "MS-11",
+     "year": 1921,
+     "kind": "transfer",
+     "party": "Madrasa Al-Falah library"
+    }
+   ],
+   "text": "Entry 212 records the transfer of a volume on the anwa from the ribat to the madrasa. In 1921 the manuscript MS-11 passed by transfer to Madrasa Al-Falah library. Catchwords appear on most versos; a later hand has added folio numbers in Western digits. The paper is laid, with chain lines about 25 mm apart and no visible watermark. The text block is sewn on two stations; the boards are covered in brown goatskin. The ink is black with headings in red; some red has faded to brown. Measurements: 21 by 15 cm, text block 15 by 10 cm, 17 lines to the page."
+  },
+  {
+   "id": "LET-1948",
+   "kind": "letter",
+   "title": "Letter of the Household F-0003 to the madrasa",
+   "mentions": [
+    "MS-11"
+   ],
+   "claims": [
+    {
+     "ms": "MS-11",
+     "year": 1948,
+     "kind": "purchase",
+     "party": "Household F-0003"
+    }
+   ],
+   "text": "The family confirms the purchase of the astronomy volume and asks for its binding to be kept. In 1948 the manuscript MS-11 passed by purchase to Household F-0003. The ink is black with headings in red; some red has faded to brown. Marginal notes in a second hand comment on the readings of the main text. The text block is sewn on two stations; the boards are covered in brown goatskin. An ownership stamp on the first folio is partly erased and cannot be read. The paper is laid, with chain lines about 25 mm apart and no visible watermark."
+  },
+  {
+   "id": "REG-1979",
+   "kind": "accession register",
+   "title": "Al-Warraq accession register, 1970 to 1979",
+   "mentions": [
+    "MS-11",
+    "MS-13"
+   ],
+   "claims": [
+    {
+     "ms": "MS-11",
+     "year": 1979,
+     "kind": "gift",
+     "party": "Al-Warraq National Library"
+    },
+    {
+     "ms": "MS-13",
+     "year": 1972,
+     "kind": "gift",
+     "party": "Al-Warraq National Library"
+    }
+   ],
+   "text": "Two gifts are entered: a medical treatise from the school and an astronomy volume from the Household F-0003. In 1979 the manuscript MS-11 passed by gift to Al-Warraq National Library. In 1972 the manuscript MS-13 passed by gift to Al-Warraq National Library. The last folios show water staining that has not reached the text. Catchwords appear on most versos; a later hand has added folio numbers in Western digits. Marginal notes in a second hand comment on the readings of the main text. Measurements: 21 by 15 cm, text block 15 by 10 cm, 17 lines to the page. An ownership stamp on the first folio is partly erased and cannot be read."
+  },
+  {
+   "id": "LET-1902",
+   "kind": "letter",
+   "title": "Letter of Private collector C-0007",
+   "mentions": [
+    "MS-12"
+   ],
+   "claims": [
+    {
+     "ms": "MS-12",
+     "year": 1902,
+     "kind": "purchase",
+     "party": "Private collector C-0007"
+    }
+   ],
+   "text": "The sheikh writes that he bought the diwan in the market of the old town. In 1902 the manuscript MS-12 passed by purchase to Private collector C-0007. The text block is sewn on two stations; the boards are covered in brown goatskin. Catchwords appear on most versos; a later hand has added folio numbers in Western digits. The ink is black with headings in red; some red has faded to brown. Measurements: 21 by 15 cm, text block 15 by 10 cm, 17 lines to the page. Marginal notes in a second hand comment on the readings of the main text."
+  },
+  {
+   "id": "CON-1936",
+   "kind": "conservation report",
+   "title": "Conservation report on C-0007's old books",
+   "mentions": [
+    "MS-12"
+   ],
+   "claims": [
+    {
+     "ms": "MS-12",
+     "year": 1936,
+     "kind": "inheritance",
+     "party": "C-0007's heirs"
+    }
+   ],
+   "text": "The report lists the diwan among the books that passed to the heirs, with water damage to the last quire. In 1936 the manuscript MS-12 passed by inheritance to C-0007's heirs. The last folios show water staining that has not reached the text. An ownership stamp on the first folio is partly erased and cannot be read. Catchwords appear on most versos; a later hand has added folio numbers in Western digits. Measurements: 21 by 15 cm, text block 15 by 10 cm, 17 lines to the page. The ink is black with headings in red; some red has faded to brown."
+  },
+  {
+   "id": "AUC-1968",
+   "kind": "sale catalogue",
+   "title": "Sale catalogue of Dar Al-Kutub Al-Ahliyya",
+   "mentions": [
+    "MS-12"
+   ],
+   "claims": [
+    {
+     "ms": "MS-12",
+     "year": 1968,
+     "kind": "sale",
+     "party": "Dar Al-Kutub Al-Ahliyya"
+    }
+   ],
+   "text": "Lot 41 is the diwan, sold by the heirs to the bookshop. In 1968 the manuscript MS-12 passed by sale to Dar Al-Kutub Al-Ahliyya. An ownership stamp on the first folio is partly erased and cannot be read. The ink is black with headings in red; some red has faded to brown. The paper is laid, with chain lines about 25 mm apart and no visible watermark. The last folios show water staining that has not reached the text. The text block is sewn on two stations; the boards are covered in brown goatskin."
+  },
+  {
+   "id": "REG-1988",
+   "kind": "accession register",
+   "title": "Al-Warraq accession register, 1980 to 1999",
+   "mentions": [
+    "MS-12",
+    "MS-14"
+   ],
+   "claims": [
+    {
+     "ms": "MS-12",
+     "year": 1988,
+     "kind": "purchase",
+     "party": "Al-Warraq National Library"
+    },
+    {
+     "ms": "MS-14",
+     "year": 1994,
+     "kind": "deposit",
+     "party": "Al-Warraq National Library"
+    }
+   ],
+   "text": "A purchase from the bookshop and a deposit of maps from the ministry are entered. In 1988 the manuscript MS-12 passed by purchase to Al-Warraq National Library. In 1994 the manuscript MS-14 passed by deposit to Al-Warraq National Library. Measurements: 21 by 15 cm, text block 15 by 10 cm, 17 lines to the page. An ownership stamp on the first folio is partly erased and cannot be read. The text block is sewn on two stations; the boards are covered in brown goatskin. Marginal notes in a second hand comment on the readings of the main text. The paper is laid, with chain lines about 25 mm apart and no visible watermark."
+  },
+  {
+   "id": "WQF-1862",
+   "kind": "waqf deed",
+   "title": "Waqf deed of Zawiya Al-Sharqiyya",
+   "mentions": [
+    "MS-13"
+   ],
+   "claims": [
+    {
+     "ms": "MS-13",
+     "year": 1862,
+     "kind": "waqf",
+     "party": "Zawiya Al-Sharqiyya"
+    }
+   ],
+   "text": "The zawiya receives a medical treatise among its endowed books. In 1862 the manuscript MS-13 passed by waqf to Zawiya Al-Sharqiyya. An ownership stamp on the first folio is partly erased and cannot be read. The text block is sewn on two stations; the boards are covered in brown goatskin. The ink is black with headings in red; some red has faded to brown. Measurements: 21 by 15 cm, text block 15 by 10 cm, 17 lines to the page. The paper is laid, with chain lines about 25 mm apart and no visible watermark."
+  },
+  {
+   "id": "REG-1930",
+   "kind": "accession register",
+   "title": "Register of the Al-Sharqiyya school",
+   "mentions": [
+    "MS-13"
+   ],
+   "claims": [
+    {
+     "ms": "MS-13",
+     "year": 1930,
+     "kind": "transfer",
+     "party": "Al-Sharqiyya school"
+    }
+   ],
+   "text": "The school records the medical treatise as transferred from the zawiya. In 1930 the manuscript MS-13 passed by transfer to Al-Sharqiyya school. The paper is laid, with chain lines about 25 mm apart and no visible watermark. Marginal notes in a second hand comment on the readings of the main text. The text block is sewn on two stations; the boards are covered in brown goatskin. The last folios show water staining that has not reached the text. Catchwords appear on most versos; a later hand has added folio numbers in Western digits."
+  },
+  {
+   "id": "AUC-1957",
+   "kind": "sale catalogue",
+   "title": "Auction catalogue, spring sale",
+   "mentions": [
+    "MS-13"
+   ],
+   "claims": [
+    {
+     "ms": "MS-13",
+     "year": 1957,
+     "kind": "sale",
+     "party": "Private collector, Cairo"
+    }
+   ],
+   "text": "Lot 7 is described as the medical treatise, sold to a private collector. In 1957 the manuscript MS-13 passed by sale to Private collector, Cairo. The ink is black with headings in red; some red has faded to brown. An ownership stamp on the first folio is partly erased and cannot be read. Measurements: 21 by 15 cm, text block 15 by 10 cm, 17 lines to the page. The text block is sewn on two stations; the boards are covered in brown goatskin. Catchwords appear on most versos; a later hand has added folio numbers in Western digits. The catalogue's paper and type do not match the auction house's other catalogues of that year."
+  },
+  {
+   "id": "LET-1911",
+   "kind": "letter",
+   "title": "Letter of the Jeddah survey office",
+   "mentions": [
+    "MS-14"
+   ],
+   "claims": [
+    {
+     "ms": "MS-14",
+     "year": 1911,
+     "kind": "commission",
+     "party": "Jeddah survey office"
+    }
+   ],
+   "text": "The office reports that it commissioned an atlas of the Hajj routes. In 1911 the manuscript MS-14 passed by commission to Jeddah survey office. The paper is laid, with chain lines about 25 mm apart and no visible watermark. The text block is sewn on two stations; the boards are covered in brown goatskin. Catchwords appear on most versos; a later hand has added folio numbers in Western digits. The ink is black with headings in red; some red has faded to brown. The last folios show water staining that has not reached the text."
+  },
+  {
+   "id": "CON-1955",
+   "kind": "conservation report",
+   "title": "Conservation report of the ministry archive",
+   "mentions": [
+    "MS-14"
+   ],
+   "claims": [
+    {
+     "ms": "MS-14",
+     "year": 1955,
+     "kind": "transfer",
+     "party": "Ministry archive"
+    }
+   ],
+   "text": "The atlas was received from the survey office and its folds repaired. In 1955 the manuscript MS-14 passed by transfer to Ministry archive. The ink is black with headings in red; some red has faded to brown. Measurements: 21 by 15 cm, text block 15 by 10 cm, 17 lines to the page. An ownership stamp on the first folio is partly erased and cannot be read. The text block is sewn on two stations; the boards are covered in brown goatskin. Catchwords appear on most versos; a later hand has added folio numbers in Western digits."
+  }
+ ],
+ "answer_key": {
+  "MS-11": [
+   {
+    "year": 1875,
+    "kind": "waqf",
+    "party": "Ribat Al-Madina"
+   },
+   {
+    "year": 1921,
+    "kind": "transfer",
+    "party": "Madrasa Al-Falah library"
+   },
+   {
+    "year": 1948,
+    "kind": "purchase",
+    "party": "Household F-0003"
+   },
+   {
+    "year": 1979,
+    "kind": "gift",
+    "party": "Al-Warraq National Library"
+   }
+  ],
+  "MS-12": [
+   {
+    "year": 1902,
+    "kind": "purchase",
+    "party": "Private collector C-0007"
+   },
+   {
+    "year": 1936,
+    "kind": "inheritance",
+    "party": "C-0007's heirs"
+   },
+   {
+    "year": 1968,
+    "kind": "sale",
+    "party": "Dar Al-Kutub Al-Ahliyya"
+   },
+   {
+    "year": 1988,
+    "kind": "purchase",
+    "party": "Al-Warraq National Library"
+   }
+  ],
+  "MS-13": [
+   {
+    "year": 1862,
+    "kind": "waqf",
+    "party": "Zawiya Al-Sharqiyya"
+   },
+   {
+    "year": 1930,
+    "kind": "transfer",
+    "party": "Al-Sharqiyya school"
+   },
+   {
+    "year": 1972,
+    "kind": "gift",
+    "party": "Al-Warraq National Library"
+   }
+  ],
+  "MS-14": [
+   {
+    "year": 1911,
+    "kind": "commission",
+    "party": "Jeddah survey office"
+   },
+   {
+    "year": 1955,
+    "kind": "transfer",
+    "party": "Ministry archive"
+   },
+   {
+    "year": 1994,
+    "kind": "deposit",
+    "party": "Al-Warraq National Library"
+   }
+  ]
+ },
+ "forged": {
+  "AUC-1957": "Confirmed a forgery by the provenance researcher: paper and type do not match the house's catalogues of 1957."
+ }
+}

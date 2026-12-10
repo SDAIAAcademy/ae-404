@@ -1,0 +1,74 @@
+[
+ {
+  "id": "C01",
+  "fn": "clean_isbn",
+  "args": [
+   "978-0-306-40615-7"
+  ],
+  "expect": "9780306406157",
+  "why": "example in the specification"
+ },
+ {
+  "id": "C02",
+  "fn": "clean_isbn",
+  "args": [
+   "0 306 40615 2"
+  ],
+  "expect": "0306406152",
+  "why": "example in the specification"
+ },
+ {
+  "id": "C03",
+  "fn": "clean_isbn",
+  "args": [
+   "0-8044-2957-x"
+  ],
+  "expect": "080442957X",
+  "why": "a lower-case x check digit becomes X"
+ },
+ {
+  "id": "C04",
+  "fn": "is_valid_isbn10",
+  "args": [
+   "0306406152"
+  ],
+  "expect": true,
+  "why": "example in the specification"
+ },
+ {
+  "id": "C05",
+  "fn": "is_valid_isbn10",
+  "args": [
+   "0306406153"
+  ],
+  "expect": false,
+  "why": "example in the specification"
+ },
+ {
+  "id": "C06",
+  "fn": "is_valid_isbn13",
+  "args": [
+   "9780306406157"
+  ],
+  "expect": true,
+  "why": "example in the specification"
+ },
+ {
+  "id": "C07",
+  "fn": "is_valid_isbn13",
+  "args": [
+   "9780306406158"
+  ],
+  "expect": false,
+  "why": "example in the specification"
+ },
+ {
+  "id": "C08",
+  "fn": "to_isbn13",
+  "args": [
+   "0306406152"
+  ],
+  "expect": "9780306406157",
+  "why": "example in the specification"
+ }
+]

@@ -1,0 +1,56 @@
+{
+ "reset": [
+  {
+   "model": "model A",
+   "change": -0.117,
+   "low": -0.183,
+   "high": -0.05,
+   "tokens/acc with": 7091,
+   "min/acc with": 39.1,
+   "tokens/acc without": 11548,
+   "min/acc without": 52.3
+  },
+  {
+   "model": "model B",
+   "change": 0.0,
+   "low": 0.0,
+   "high": 0.0,
+   "tokens/acc with": 5475,
+   "min/acc with": 30.5,
+   "tokens/acc without": 6462,
+   "min/acc without": 31.3
+  }
+ ],
+ "memory": [
+  {
+   "model": "model A",
+   "change": -0.167,
+   "low": -0.267,
+   "high": -0.067,
+   "tokens/acc with": 7091,
+   "min/acc with": 39.1,
+   "tokens/acc without": 7726,
+   "min/acc without": 53.3
+  },
+  {
+   "model": "model B",
+   "change": -0.017,
+   "low": -0.05,
+   "high": 0.0,
+   "tokens/acc with": 5475,
+   "min/acc with": 30.5,
+   "tokens/acc without": 4469,
+   "min/acc without": 31.0
+  }
+ ],
+ "calls": {
+  "reset": {
+   "model A": "keep",
+   "model B": "simplify"
+  },
+  "memory": {
+   "model A": "keep",
+   "model B": "remove"
+  }
+ }
+}

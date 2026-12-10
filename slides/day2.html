@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-ax="deck" data-track="ai-engineering">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 2 · Context and memory across sessions · Harness Engineering for Long-Running and Multi-Agent Systems</title>
+<meta name="generator" content="SDAIA Academy engine 1.0.0">
+<link rel="icon" href="../_engine/icon.svg">
+<link rel="alternate" type="text/markdown" href="day2.md">
+<link rel="describedby" href="../llms.txt">
+<link rel="stylesheet" href="../_engine/academy.css">
+</head>
+<body>
+<div class="deck" data-course="Harness Engineering for Long-Running and Multi-Agent Systems" data-track="ai-engineering" data-day="Day 2">
+<section class="slide title" id="title" data-auto="title" data-label="Welcome" data-n="1">
+  <div class="kicker">SDAIA Academy · Harness Engineering for Long-Running and Multi-Agent Systems</div>
+  <h1>Context and memory across sessions</h1>
+  <p class="lead mt">Day 2: Keep a long run's state outside the window, and memory that writes, consolidates, retrieves and forgets</p>
+  <div class="meta"><span class="track">AI Engineering Track</span><span>4 teaching days + capstone day</span><span>4 sessions · 4 labs</span><span>AE-404</span></div>
+  <aside class="notes"><p>Open with yesterday's best surprise from the room. Then the question for today: a run of an hour or more cannot keep everything in its window, and a harness that runs for weeks must remember across sessions. What it keeps, where, and what it forgets are design decisions, and each one can be tested.</p></aside>
+</section>
+
+<section class="slide" id="agenda" data-auto="agenda" data-label="Agenda" data-n="2">
+  <div class="kicker">Today</div>
+  <h2>Context and memory across sessions</h2>
+  <div class="agenda"><div class="item"><div><b>Session 1 · Context as a budget</b><small>Choose between compaction and a reset with a hand-off file by what each keeps and costs.</small></div></div><div class="item"><div><b>Session 2 · Subagents for isolation</b><small>Keep the orchestrator's context small by taking summaries from subagents, not transcripts.</small></div></div><div class="item"><div><b>Session 3 · Write, consolidate, retrieve, forget</b><small>Build a memory of dated notes that keeps the newest fact, expires what should go and never keeps personal data.</small></div></div><div class="item"><div><b>Session 4 · When memory goes wrong</b><small>Find lost updates when two agents write one store, and fix them with append-and-merge.</small></div></div></div>
+</section>
+
+<section class="slide" id="review-day1" data-lo="LO1" data-n="3">
+  <div class="kicker">Review of Day 1</div>
+  <h2>Who ends the run?</h2>
+  <div class="quiz" data-type="single" data-lo="LO1" data-id="review-day1-q1">
+    <p class="lead">A role-separated Nassakh run used all its fix rounds on decade_label and stopped. The generator's last reply says "all done". What does the harness report?</p>
+    <div class="opts">
+      <div class="opt" data-why="Takes the generator's word, the Day 1 failure in a new place" data-k="A">Done, because the generator says so</div>
+      <div class="opt" data-why="Hides the partial result the hidden tests can still score" data-k="B">Nothing until a person reruns it</div>
+      <div class="opt" data-ok data-k="C">Criteria not met, the last verdict, and the hidden-test score</div>
+      <div class="opt" data-why="The evaluator's opinion is not the stop rule either: the criteria in code are" data-k="D">Whatever the evaluator writes in its notes</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> The stop rule runs the criteria in code; a run that cannot meet them ends honestly with the evidence.</div>
+  </div>
+  <aside class="notes"><p>Answer: C. Lab 1.2 trial 0 ended exactly like this, with criteria_met False and 11 of 12 functions passing.</p></aside>
+</section>
+
+<!-- ======================= SESSION 1 ======================= -->
+<section class="slide section" id="s1" data-auto="section" data-session="1" data-n="4">
+  <div class="kicker">Session 1</div>
+  <h1>Context as a budget</h1>
+  <ul class="bullets outcomes"><li>Measure a history against the context window</li><li>Write a hand-off file from the log in code</li><li>Choose compaction or reset for a given model</li></ul>
+  <div class="sess-no">01</div>
+</section>
+
+<section class="slide" data-label="Budget" id="window-is-a-budget" data-lo="LO2" data-n="5" data-session="1">
+  <div class="kicker">Context as a budget</div>
+  <h2>A long session outgrows its window long before it finishes</h2>
+  <div class="cols cols-2">
+    <div class="bars">
+      <div class="row"><span>The B1 log after ten functions</span><div class="bar c-cyan" style="--w:74%"></div><span class="val">2,952</span></div>
+      <div class="row"><span>The next turn with it</span><div class="bar c-coral" style="--w:99%"></div><span class="val">3,990</span></div>
+      <div class="row"><span>Stand-in A's window</span><div class="bar c-navy" style="--w:76%"></div><span class="val">3,000</span></div>
+    </div>
+    <ul class="bullets small">
+      <li>Every turn re-sends the history</li>
+      <li>Quality falls as the window fills, then the turn no longer fits</li>
+      <li>Something must be dropped or moved out</li>
+    </ul>
+  </div>
+  <aside class="notes"><p>Tokens from Lab 2.1 step 1 (estimate: characters divided by four). Real windows are far larger than the stand-in's 3,000 tokens (the free models with tool support listed in November 2026 have 256,000 or more), but real sessions are also longer: the shape is the same.</p></aside>
+</section>
+
+<section class="slide" data-label="Two ways" id="compaction-or-reset" data-lo="LO2" data-n="6" data-session="1">
+  <div class="kicker">Two ways on</div>
+  <h2>Compaction summarises in place; a reset starts clean from a file</h2>
+  <div class="cols cols-2">
+    <div class="card c-cyan"><h4>Compaction</h4><p class="small mb0">The model summarises its own history and continues on the summary. Continuity is kept, but the agent is the same and the window is not empty.</p></div>
+    <div class="card c-teal"><h4>Reset with a hand-off</h4><p class="small mb0">The harness writes the state to a file and a fresh context starts from it. A clean slate, at the cost of a hand-off that must hold everything the next agent needs.</p></div>
+  </div>
+  <div class="callout note small mt"><b>Reported in practice.</b> With a model that wrapped up early near its limit, compaction alone was not enough and resets became essential; a later model no longer needed them.</div>
+  <aside class="notes"><p>Source: Anthropic, "Harness design for long-running application development", March 2026 (compaction versus reset, context anxiety with Sonnet 4.5, resets dropped with Opus 4.5 and later). That last point is Day 4's retest lesson.</p></aside>
+</section>
+
+<section class="slide" data-label="Lab 2.1 result" id="what-each-keeps" data-lo="LO2" data-n="7" data-session="1">
+  <div class="kicker">Lab 2.1 · the same overflowing log</div>
+  <h2>The summary kept five of ten decisions; the hand-off kept all ten</h2>
+  <table class="t small">
+    <tr><th></th><th class="num">Tokens</th><th class="num">Decisions kept</th><th>Next step named</th></tr>
+    <tr><td>Full history</td><td class="num">2,952</td><td class="num">10</td><td>yes</td></tr>
+    <tr><td>Compaction, stand-in A</td><td class="num">153</td><td class="num">5</td><td>no</td></tr>
+    <tr class="hl"><td>Reset + hand-off written in code</td><td class="num">284</td><td class="num">10</td><td>yes</td></tr>
+  </table>
+  <p class="small mt">Stand-in B's compaction kept 8 of 10 in 227 tokens.</p>
+  <aside class="notes"><p>From the course's run of Lab 2.1. Among the dropped decisions: "years before 1300 AH are flagged for manual review". That one matters two functions later, in decade_label and the Hijri formula. A decision lost in a summary becomes a bug hours later, far from its cause.</p></aside>
+</section>
+
+<section class="slide" data-label="Hand-off" id="handoff-in-code" data-lo="LO2" data-n="8" data-session="1">
+  <div class="kicker">Lab 2.1 · step 3</div>
+  <h2>Write the hand-off in code from what the log recorded</h2>
+  <div class="cols cols-2">
+    <pre class="code s" data-file="handoff.md"><code class="language-markdown"><span class="hljs-section"># Hand-off: B1</span>
+<span class="hljs-section">## Done</span>
+<span class="hljs-bullet">-</span> strip<span class="hljs-emphasis">_diacritics
+- ...
+## Decisions
+- DECISION: years before 1300 AH are flagged ...
+## Next
+- NEXT: hijri_</span>to<span class="hljs-emphasis">_gregorian, then decade_</span>label</code></pre>
+    <ul class="bullets small">
+      <li>Code copies; it cannot paraphrase a decision away</li>
+      <li>The risk moves to the log: a decision nobody wrote down is lost either way</li>
+      <li>So the harness asks for <code>DECISION:</code> lines as they happen</li>
+    </ul>
+  </div>
+  <aside class="notes"><p>The earlier Anthropic harness used a progress file and the git log for the same purpose: a fresh agent reads them to get up to speed (source: "Effective harnesses for long-running agents"). Nassakh's reset component writes this kind of file after every function.</p></aside>
+</section>
+
+<section class="slide" data-label="The log" id="session-outside-window" data-lo="LO2" data-n="9" data-session="1">
+  <div class="kicker">The log is not the window</div>
+  <h2>Keep the whole session outside the window; choose what enters it</h2>
+  <div class="flow">
+    <div class="step c-navy"><b>Session log</b>every event, append-only, durable</div>
+    <div class="arrow">→</div>
+    <div class="step c-teal"><b>Harness</b>selects and transforms events</div>
+    <div class="arrow">→</div>
+    <div class="step c-cyan"><b>Window</b>what this turn needs</div>
+  </div>
+  <div class="callout tip small mt"><b>Compaction is irreversible only if the log was thrown away.</b> With the log kept, a summary is a view, not a loss.</div>
+  <aside class="notes"><p>Source: Anthropic, "Scaling Managed Agents: Decoupling the brain from the hands", April 2026: "the session is not Claude's context window"; the harness reads positional slices of the event log and transforms them before they enter the window. Day 3 resumes a killed harness from such a log.</p></aside>
+</section>
+
+<section class="slide" id="checkpoint-1" data-lo="LO2" data-n="10" data-session="1">
+  <div class="kicker">Checkpoint</div>
+  <h2>Compaction or reset?</h2>
+  <div class="quiz" data-type="single" data-lo="LO2" data-id="checkpoint-1-q1">
+    <p class="lead">Your model starts wrapping up as its window fills, and decisions matter later in the run. Which do you choose?</p>
+    <div class="opts">
+      <div class="opt" data-ok data-k="A">Reset with a hand-off file written in code from the log</div>
+      <div class="opt" data-why="Keeps the nearly full window that triggers the early wrap-up" data-k="B">Compaction, because it keeps continuity</div>
+      <div class="opt" data-why="Does nothing about the overflow; the next turn will not fit" data-k="C">Keep sending the full history</div>
+      <div class="opt" data-why="A model's summary is exactly what dropped half the decisions in Lab 2.1" data-k="D">A reset with a hand-off the model writes freely</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> A clean slate removes the pressure of a full window, and a hand-off copied in code cannot paraphrase a decision away.</div>
+  </div>
+  <aside class="notes"><p>Answer: A. This is one of the three supervised-check skills: choose between compaction and reset. Ask for the reason, not only the letter.</p></aside>
+</section>
+
+<section class="slide lab top" id="lab-2-1" data-auto="lab" data-lab="2.1" data-label="Lab 2.1" data-n="11" data-session="1">
+  <div class="cols cols-2 mid"><div><div class="lab-tag">Lab 2.1 · 25 min</div><h2>Compaction or reset with a hand-off</h2><p class="lead small">Compare compaction with a reset and hand-off file on an overflowing task: tokens after, and decisions kept.</p><a class="nb" href="../labs/D2_1_compaction_vs_reset.ipynb">D2_1_compaction_vs_reset.ipynb</a></div><ul class="checklist"><li>Measure the history against the window <span class="min">3 min</span></li><li>Compact with the model and count decisions kept <span class="min">6 min</span></li><li>Write the hand-off file from the log in code <span class="min">8 min</span></li><li>Compare tokens and decisions kept <span class="min">5 min</span></li><li>Choose for stand-in A and stand-in B <span class="min">3 min</span></li><li class="stretch">✱ Stretch: Run the compaction with stand-in B and compare what it keeps</li></ul></div>
+  <aside class="notes"><p>Walk the room. Usual problems: counting decisions by keyword instead of whole line; splitting DONE lines on the wrong separator; writing the hand-off with the model (that is compaction again). Ask fast tables to run the stretch on stand-in B and compare.</p></aside>
+</section>
+
+<!-- ======================= SESSION 2 ======================= -->
+<section class="slide section" id="s2" data-auto="section" data-session="2" data-n="12">
+  <div class="kicker">Session 2</div>
+  <h1>Subagents for isolation</h1>
+  <ul class="bullets outcomes"><li>Measure orchestrator context per step</li><li>Write what a subagent's summary must carry</li><li>Check that a summary lost nothing the answer needs</li></ul>
+  <div class="sess-no">02</div>
+</section>
+
+<section class="slide" data-label="Provenance" id="provenance-task" data-lo="LO3" data-n="13" data-session="2">
+  <div class="kicker">The provenance task</div>
+  <h2>Four manuscripts, thirteen sources, one chain each</h2>
+  <div class="cols cols-2">
+    <table class="t small">
+      <tr><th>Manuscript</th><th>Subject</th><th class="num">Sources</th></tr>
+      <tr><td>MS-11 Kitab al-Anwa</td><td>astronomy</td><td class="num">4</td></tr>
+      <tr><td>MS-12 Diwan al-Hadi al-Tihami</td><td>poetry</td><td class="num">4</td></tr>
+      <tr><td>MS-13 Risala fi al-Tibb</td><td>medicine</td><td class="num">4</td></tr>
+      <tr><td>MS-14 Atlas of the Hajj routes</td><td>maps</td><td class="num">3</td></tr>
+    </table>
+    <ul class="bullets small">
+      <li>Waqf deeds, accession registers, letters, conservation reports, sale catalogues</li>
+      <li>Each source is mostly description, with one or two events</li>
+      <li>The provenance researcher needs year, kind and party of each ownership event</li>
+    </ul>
+  </div>
+  <aside class="notes"><p>All fictional, from data/provenance/archive.json. Two accession registers mention two manuscripts each, which is why the counts add to fifteen over thirteen sources. Do not reveal yet that one sale catalogue is forged. Say once how the researcher works: it is scripted. It takes each source's events from the archive's structured claims and misreads a year more often as its context fills; no model reads the prose, with or without a key. What the provenance labs test for real is the orchestration around it: what returns to the orchestrator, the inbox, the queue, the topology.</p></aside>
+</section>
+
+<section class="slide" data-label="Isolation" id="subagent-isolation" data-lo="LO3" data-n="14" data-session="2">
+  <div class="kicker">Subagents for isolation</div>
+  <h2>A subagent reads the sources so the orchestrator does not have to</h2>
+  <div class="flow">
+    <div class="step c-navy"><b>Orchestrator</b>splits the task by manuscript</div>
+    <div class="arrow">→</div>
+    <div class="step c-teal"><b>Subagent</b>search, read, read, read: its own window</div>
+    <div class="arrow">→</div>
+    <div class="step c-coral"><b>Return</b>a transcript, or a summary</div>
+  </div>
+  <div class="callout note small mt"><b>Compression is the point.</b> Subagents explore in their own windows and condense what matters for the lead agent.</div>
+  <aside class="notes"><p>Source: Anthropic, "How we built our multi-agent research system": subagents operate in parallel with their own context windows and condense the most important tokens for the lead agent. The same post reports multi-agent systems using about 15 times the tokens of a chat, which is the cost side Day 3 measures.</p></aside>
+</section>
+
+<section class="slide" data-label="Lab 2.2 result" id="context-per-step" data-lo="LO3" data-n="15" data-session="2">
+  <div class="kicker">Lab 2.2 · orchestrator context after each return</div>
+  <h2>Transcripts made the orchestrator's context about twelve times larger</h2>
+  <table class="t small">
+    <tr><th>After subagent</th><th class="num">Transcript returns</th><th class="num">Summary returns</th></tr>
+    <tr><td>MS-11</td><td class="num">712</td><td class="num">70</td></tr>
+    <tr><td>MS-12</td><td class="num">1,399</td><td class="num">127</td></tr>
+    <tr><td>MS-13</td><td class="num">2,106</td><td class="num">181</td></tr>
+    <tr class="hl"><td>MS-14</td><td class="num">2,631</td><td class="num">226</td></tr>
+  </table>
+  <p class="small mt">A file reference per subagent brought it to 57 tokens (stretch).</p>
+  <aside class="notes"><p>Tokens from the course's run of Lab 2.2. With four subagents the transcript version already nears stand-in A's window; with ten it would not fit. The subagents themselves spent the same either way: isolation moves the cost into their windows, it does not remove it.</p></aside>
+</section>
+
+<section class="slide" data-label="Summary fields" id="summary-carries-source" data-lo="LO3" data-n="16" data-session="2">
+  <div class="kicker">What a summary must carry</div>
+  <h2>Each summary line carries the source, so a fact can be traced and withdrawn</h2>
+  <div class="cols cols-2">
+    <pre class="code s" data-file="summary from sub-MS-13"><code>1862|waqf|Zawiya Al-Sharqiyya|WQF-1862
+1930|transfer|Al-Sharqiyya school|REG-1930
+1957|sale|Private collector, Cairo|AUC-1957
+1972|gift|Al-Warraq National Library|REG-1979</code></pre>
+    <ul class="bullets small">
+      <li>The provenance researcher reports that <b>AUC-1957</b> is a forged catalogue</li>
+      <li>The orchestrator drops its lines: MS-13 matches the key</li>
+      <li>No subagent reruns; no transcript is needed</li>
+    </ul>
+  </div>
+  <aside class="notes"><p>From Lab 2.2 step 4: before the correction MS-13 failed the answer key, after dropping AUC-1957 all four chains matched. Without source ids in the summary, the only fix would be rerunning the subagent. The same Anthropic post recommends that subagents write outputs to a filesystem and pass lightweight references back, to avoid a game of telephone.</p></aside>
+</section>
+
+<section class="slide" data-label="Shared context" id="share-context-warning" data-lo="LO3" data-n="17" data-session="2">
+  <div class="kicker">The other side of the argument</div>
+  <h2>Isolation fails when subagents need each other's decisions</h2>
+  <div class="cols cols-2">
+    <div class="card c-coral flat"><h4>The risk</h4><p class="small mb0">Subagents acting on conflicting assumptions that nobody stated up front, each correct in its own window.</p></div>
+    <div class="card c-teal flat"><h4>Where isolation fits</h4><p class="small mb0">Breadth-first work that splits cleanly: one manuscript each. Not a build where every function depends on the last.</p></div>
+  </div>
+  <aside class="notes"><p>Source: Cognition, "Don't Build Multi-Agents" (share context and full traces; conflicting assumptions between subagents). The Anthropic research post makes the same point from the other side: domains where all agents must share context or depend on each other are not a good fit. Day 3 measures this as coordination cost.</p></aside>
+</section>
+
+<section class="slide" id="checkpoint-2" data-lo="LO3" data-n="18" data-session="2">
+  <div class="kicker">Checkpoint</div>
+  <h2>A summary that cannot be corrected</h2>
+  <div class="quiz" data-type="single" data-lo="LO3" data-id="checkpoint-2-q1">
+    <p class="lead">A subagent returns "MS-13 passed through four owners, ending at Al-Warraq in 1972". The provenance researcher then finds a forged source. What should the summary have carried?</p>
+    <div class="opts">
+      <div class="opt" data-why="Puts the whole transcript back into the orchestrator's window" data-k="A">The subagent's full transcript</div>
+      <div class="opt" data-why="A confidence score does not say which fact came from the forgery" data-k="B">A confidence score for the chain</div>
+      <div class="opt" data-why="A shorter prose summary loses even more of what is needed" data-k="C">A one-sentence summary instead of two</div>
+      <div class="opt" data-ok data-k="D">One line per event with year, kind, party and source id</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> With the source on every line the orchestrator can withdraw the forged fact itself, without the transcript and without rerunning the subagent.</div>
+  </div>
+  <aside class="notes"><p>Answer: D.</p></aside>
+</section>
+
+<section class="slide lab top" id="lab-2-2" data-auto="lab" data-lab="2.2" data-label="Lab 2.2" data-n="19" data-session="2">
+  <div class="cols cols-2 mid"><div><div class="lab-tag">Lab 2.2 · 25 min</div><h2>Summaries, not transcripts</h2><p class="lead small">Measure orchestrator context when four provenance subagents return a summary and when they return a transcript.</p><a class="nb" href="../labs/D2_2_summary_vs_transcript.ipynb">D2_2_summary_vs_transcript.ipynb</a></div><ul class="checklist"><li>Run one subagent and read its transcript <span class="min">4 min</span></li><li>Orchestrate with transcript returns <span class="min">6 min</span></li><li>Orchestrate with summary returns <span class="min">6 min</span></li><li>Check the chains against the answer key <span class="min">5 min</span></li><li>Decide what the summary must carry <span class="min">4 min</span></li><li class="stretch">✱ Stretch: Return a file reference instead of a summary and measure again</li></ul></div>
+  <aside class="notes"><p>Walk the room. Usual problems: measuring the subagent's ledger instead of the orchestrator's context; appending the return without a separator, which merges lines; reusing one Researcher object across modes (its context keeps growing). The stretch writes files under artifacts/.</p></aside>
+</section>
+
+<!-- ======================= SESSION 3 ======================= -->
+<section class="slide section" id="s3" data-auto="section" data-session="3" data-n="20">
+  <div class="kicker">Session 3</div>
+  <h1>Write, consolidate, retrieve, forget</h1>
+  <ul class="bullets outcomes"><li>Write dated notes with a kind and an expiry</li><li>Consolidate so the newest note wins</li><li>Test fact survival over scripted sessions</li></ul>
+  <div class="sess-no">03</div>
+</section>
+
+<section class="slide" data-label="Four operations" id="memory-four-operations" data-lo="LO2" data-n="21" data-session="3">
+  <div class="kicker">A memory layer</div>
+  <h2>Memory is four operations, and forgetting is one of them</h2>
+  <div class="cols cols-4 gap-s">
+    <div class="card c-teal"><h4>Write</h4><p class="small mb0">A dated note with a kind and, when it should not last, an expiry.</p></div>
+    <div class="card c-cyan"><h4>Consolidate</h4><p class="small mb0">One note per key; the newest wins; duplicates merge.</p></div>
+    <div class="card c-purple"><h4>Retrieve</h4><p class="small mb0">The note that answers the question, or nothing.</p></div>
+    <div class="card c-coral"><h4>Forget</h4><p class="small mb0">Expired and refused notes leave the file, not just the answer.</p></div>
+  </div>
+  <aside class="notes"><p>The memory store here is Markdown files under version control, the first example in the entry's tool slot; SQLite is the other. Memory systems in production work the same way: the Claude memory tool, for example, keeps a directory of memory files that the application stores and serves on its own storage (source: Claude documentation, memory tool). MemGPT framed the same idea as memory tiers managed like an operating system's.</p></aside>
+</section>
+
+<section class="slide" data-label="Sessions" id="five-sessions" data-lo="LO2" data-n="22" data-session="3">
+  <div class="kicker">Lab 2.3 · five scripted sessions</div>
+  <h2>Each session plants one way for memory to go wrong</h2>
+  <table class="t small">
+    <tr><th>Session</th><th>What happens</th><th>The test</th></tr>
+    <tr><td>1</td><td>reading room: 3 items per visit; build server down, expires after one session</td><td>expiry</td></tr>
+    <tr><td>2</td><td>a patron's mobile number; the fix budget said again</td><td>refusal, duplicates</td></tr>
+    <tr><td>3</td><td>a reading-room booking with a name, expires after one session</td><td>personal data on schedule</td></tr>
+    <tr class="hl"><td>4</td><td>reading room: 5 items per visit; thesaurus version 4</td><td>stale notes</td></tr>
+    <tr><td>5</td><td>a new fact</td><td>retrieval after all of it</td></tr>
+  </table>
+  <aside class="notes"><p>All names and numbers are invented (data/memory/sessions). Nine probes follow session 5: six facts that must survive with their newest value, and three that must be gone: the patron's number, the expired server note and the booking.</p></aside>
+</section>
+
+<section class="slide" data-label="Personal data" id="personal-data-never-stored" data-lo="LO2" data-n="23" data-session="3">
+  <div class="kicker">Responsible use</div>
+  <h2>Personal data is refused at write time, or written with an expiry</h2>
+  <div class="cols cols-2">
+    <ul class="bullets small">
+      <li>A note the harness never writes cannot leak from the file, a backup or a commit</li>
+      <li>Filtering at retrieval leaves the data stored</li>
+      <li>Operational personal data, such as a booking, gets an expiry and is consolidated away</li>
+    </ul>
+    <div class="callout warn small"><b>The data protection officer's rule for Nassakh.</b> No personal data in long-term memory without an expiry, and none retrievable after it. The unit applies it under the Personal Data Protection Law and its implementing regulations.</div>
+  </div>
+  <aside class="notes"><p>The catalog entry asks for exactly this test: synthetic personal data planted in past sessions stays out of long-term memory or expires on schedule. Cite the law by name; the official text is linked in the README. In Lab 2.3 the solution's notes.md contains no trace of the planted number or names after session 5.</p></aside>
+</section>
+
+<section class="slide" data-label="Stale" id="stale-note" data-lo="LO2" data-n="24" data-session="3">
+  <div class="kicker">Lab 2.3 · look at</div>
+  <h2>An append-only memory answers with the rule that was replaced</h2>
+  <div class="cols cols-2">
+    <div class="chat">
+      <div class="msg user"><span class="who">Researcher</span>How many items per visit does the manuscripts reading room allow?</div>
+      <div class="msg ai bad"><span class="who">Append-only memory</span>3 items per visit in the manuscripts reading room</div>
+      <div class="msg ai"><span class="who">Consolidated memory</span>5 items per visit in the manuscripts reading room</div>
+    </div>
+    <div class="card c-cyan flat"><h4>9 of 9 probes</h4><p class="small mb0">With consolidation, expiry and refusal, every probe got its expected answer, including the three that must return nothing.</p></div>
+  </div>
+  <aside class="notes"><p>From the course's run of Lab 2.3. The append-only store retrieved the session 1 note because it matches the words as well as the session 4 note and came first. Consolidation keeps one note per key, newest wins. The stretch keeps superseded notes in a second file so that "as of" questions still work: 3 items as of 2026-10-10.</p></aside>
+</section>
+
+<section class="slide" id="checkpoint-3" data-lo="LO2" data-n="25" data-session="3">
+  <div class="kicker">Checkpoint</div>
+  <h2>Where to stop personal data</h2>
+  <div class="quiz" data-type="single" data-lo="LO2" data-id="checkpoint-3-q1">
+    <p class="lead">A past session contains a patron's mobile number. Where should Nassakh's memory layer stop it?</p>
+    <div class="opts">
+      <div class="opt" data-why="Leaves the number stored in the file, its backups and its history" data-k="A">At retrieval, by never returning it</div>
+      <div class="opt" data-ok data-k="B">At write: refuse a personal note that has no expiry</div>
+      <div class="opt" data-why="The model may still repeat it, and the file still holds it" data-k="C">In the prompt, by asking the model not to mention it</div>
+      <div class="opt" data-why="Deleting later still stores it meanwhile and relies on someone remembering" data-k="D">By deleting the memory file every month</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> Data that is never written cannot leak; everything after the write is damage control.</div>
+  </div>
+  <aside class="notes"><p>Answer: B. With a file under version control, a number written once stays in the history even after it is removed: the strongest reason to refuse at write.</p></aside>
+</section>
+
+<section class="slide lab top" id="lab-2-3" data-auto="lab" data-lab="2.3" data-label="Lab 2.3" data-n="26" data-session="3">
+  <div class="cols cols-2 mid"><div><div class="lab-tag">Lab 2.3 · 25 min</div><h2>Dated notes over five sessions</h2><p class="lead small">Implement dated notes with consolidation, retrieval and forgetting, and test fact survival over five scripted sessions.</p><a class="nb" href="../labs/D2_3_dated_notes.ipynb">D2_3_dated_notes.ipynb</a></div><ul class="checklist"><li>Read the five scripted sessions <span class="min">3 min</span></li><li>Write dated notes <span class="min">5 min</span></li><li>Consolidate: newest wins, expiry, no personal data <span class="min">7 min</span></li><li>Retrieve and answer the probes <span class="min">6 min</span></li><li>Build the fact-survival table <span class="min">4 min</span></li><li class="stretch">✱ Stretch: Answer a probe as of a past date</li></ul></div>
+  <aside class="notes"><p>Walk the room. Usual problems: consolidating before the session's notes are all written; expiry off by one (a note with expiry one written in session 1 is gone once session 3 starts); retrieval returning the best match even when it shares only one word, which makes the "must return nothing" probes fail.</p></aside>
+</section>
+
+<!-- ======================= SESSION 4 ======================= -->
+<section class="slide section" id="s4" data-auto="section" data-session="4" data-n="27">
+  <div class="kicker">Session 4</div>
+  <h1>When memory goes wrong</h1>
+  <ul class="bullets outcomes"><li>Reproduce a lost update between two writers</li><li>Write per-writer append logs and a merge</li><li>Surface a conflict instead of hiding it</li></ul>
+  <div class="sess-no">04</div>
+</section>
+
+<section class="slide" data-label="Lost update" id="lost-update" data-lo="LO2" data-n="28" data-session="4">
+  <div class="kicker">Two agents, one store</div>
+  <h2>Read, modify, write: the last writer wins and the other's work is gone</h2>
+  <div class="trace s">
+    <div class="ev call"><b>agent A</b><span>reads the store (10 facts)</span></div>
+    <div class="ev call"><b>agent B</b><span>reads the store (10 facts)</span></div>
+    <div class="ev result"><b>agent A</b><span>writes 10 + a.01</span></div>
+    <div class="ev error"><b>agent B</b><span>writes 10 + b.01: a.01 is gone, and nobody was told</span></div>
+  </div>
+  <aside class="notes"><p>This is the classic lost update. It needs no bug in either agent: each did the right thing with the file it read. Ask who in the room has a memory file that two processes can write.</p></aside>
+</section>
+
+<section class="slide" data-label="Lab 2.4 result" id="two-writers-numbers" data-lo="LO2" data-n="29" data-session="4">
+  <div class="kicker">Lab 2.4 · two writers, 41 new facts</div>
+  <h2>About two in five new facts vanished, and a disagreement was settled silently</h2>
+  <div class="cols cols-2">
+    <div class="stack">
+      <div class="stat"><div class="big">16 to 19</div><div class="lbl">facts lost per run of the naive writers</div></div>
+      <div class="stat"><div class="big">0</div><div class="lbl">lost with per-writer logs and a merge</div></div>
+    </div>
+    <div class="callout warn small"><b>S6.tie_rule.</b> Writer A said ties go to the smallest id; writer B, to the newest record. The naive store kept whichever was written last and said nothing. The merge kept neither and raised a conflict for the cataloguing lead.</div>
+  </div>
+  <aside class="notes"><p>From the course's runs of the Lab 2.4 solution on two laptops; the count varies with thread timing, which is the nature of the bug, and so does which writer's tie rule survives. Expect participants to see different numbers above zero.</p></aside>
+</section>
+
+<section class="slide" data-label="Append and merge" id="append-and-merge" data-lo="LO2" data-n="30" data-session="4">
+  <div class="kicker">The fix</div>
+  <h2>Each writer appends to its own log; a merge reads them all</h2>
+  <div class="cols cols-2">
+    <pre class="code s" data-file="Lab 2.4"><code class="language-python"><span class="hljs-keyword">with</span> <span class="hljs-built_in">open</span>(logdir / <span class="hljs-string">f&quot;<span class="hljs-subst">{name}</span>.jsonl&quot;</span>, <span class="hljs-string">&quot;a&quot;</span>) <span class="hljs-keyword">as</span> fh:
+    fh.write(json.dumps({<span class="hljs-string">&quot;key&quot;</span>: k, <span class="hljs-string">&quot;value&quot;</span>: v,
+        <span class="hljs-string">&quot;writer&quot;</span>: name, <span class="hljs-string">&quot;seq&quot;</span>: seq, <span class="hljs-string">&quot;at&quot;</span>: t}) + <span class="hljs-string">&quot;\n&quot;</span>)
+
+<span class="hljs-comment"># merge: one value per key, or a conflict</span>
+<span class="hljs-keyword">if</span> <span class="hljs-built_in">len</span>(<span class="hljs-built_in">set</span>(values_by_writer)) &gt; <span class="hljs-number">1</span>:
+    conflicts.append(...)</code></pre>
+    <ul class="bullets small">
+      <li>No writer rewrites anything, so nothing is overwritten</li>
+      <li>The merge is a read; it can run again at any time</li>
+      <li>A conflict goes to a person, not to whichever thread ran last</li>
+    </ul>
+  </div>
+  <aside class="notes"><p>Version control works the same way: each agent commits, and a merge with a conflict stops for a person. A lock (the stretch) also prevents losses within one process, but it lives in that process: a second machine writing to a shared folder or a repository never sees it, and the disagreement is still decided by timing.</p></aside>
+</section>
+
+<section class="slide" id="checkpoint-4" data-lo="LO2" data-n="31" data-session="4">
+  <div class="kicker">Checkpoint</div>
+  <h2>Why not just a lock?</h2>
+  <div class="quiz" data-type="single" data-lo="LO2" data-id="checkpoint-4-q1">
+    <p class="lead">The harness engineer proposes a lock around the memory file instead of per-writer logs. Two Nassakh agents run on two machines and write to a shared repository. What is still wrong?</p>
+    <div class="opts">
+      <div class="opt" data-why="Within one process the lock does stop lost updates; the trouble is across machines" data-k="A">Locks always lose facts</div>
+      <div class="opt" data-ok data-k="B">The lock is invisible to the other machine, and a conflict is still settled by timing</div>
+      <div class="opt" data-why="Speed is not the defect being asked about" data-k="C">The lock makes writes too slow</div>
+      <div class="opt" data-why="The file format does not change what a lock protects" data-k="D">The JSON format cannot be locked</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> A lock coordinates only the processes that share it. Appending to separate logs and merging works across machines and surfaces disagreements.</div>
+  </div>
+  <aside class="notes"><p>Answer: B.</p></aside>
+</section>
+
+<section class="slide lab top" id="lab-2-4" data-auto="lab" data-lab="2.4" data-label="Lab 2.4" data-n="32" data-session="4">
+  <div class="cols cols-2 mid"><div><div class="lab-tag">Lab 2.4 · 25 min</div><h2>Two writers, one store</h2><p class="lead small">Run two writers on the supplied store, count lost facts, then fix it with append-and-merge.</p><a class="nb" href="../labs/D2_4_two_writers.ipynb">D2_4_two_writers.ipynb</a></div><ul class="checklist"><li>Run two writers on the shared store <span class="min">4 min</span></li><li>Count the lost facts <span class="min">5 min</span></li><li>Write per-writer append logs <span class="min">6 min</span></li><li>Merge on read and flag conflicts <span class="min">6 min</span></li><li>Rerun and show nothing lost <span class="min">4 min</span></li><li class="stretch">✱ Stretch: Guard the shared file with a lock and say why that fails across two hosts</li></ul></div>
+  <aside class="notes"><p>Walk the room. Usual problems: a merge that lets the later file win (that is last-writer-wins again, by file name); losses that differ from the neighbour's (expected: thread timing); on Windows a writer may briefly find the file locked by the other, which the lab's read and write helpers retry.</p></aside>
+</section>
+
+<section class="slide" id="wrap-up" data-n="33" data-session="4">
+  <div class="kicker">Day 2 · wrap-up</div>
+  <h2>Three things to keep</h2>
+  <div class="cols cols-3">
+    <div class="card c-teal"><h4>State in files, written in code</h4><p class="small mb0">A hand-off copied from the log keeps every decision a summary can drop.</p></div>
+    <div class="card c-coral"><h4>Summaries with sources</h4><p class="small mb0">Subagents return what the answer needs, each fact with where it came from.</p></div>
+    <div class="card c-purple"><h4>Memory that forgets</h4><p class="small mb0">Newest wins, expiry on schedule, personal data refused, writers that only append.</p></div>
+  </div>
+  <aside class="notes"><p>Ask each table to name one memory file in their own systems that two processes can write.</p></aside>
+</section>
+
+<section class="slide dark" id="next" data-label="Next" data-n="34" data-session="4">
+  <div class="kicker">Next</div>
+  <h2>Day 3: Asynchronous, multi-agent and durable</h2>
+  <p class="lead">Finish any lab at home. Tomorrow the provenance subagents run in parallel, and a harness is killed on purpose.</p>
+  <aside class="notes"><p>Nothing to install. Lab 3.3 starts a Python process and kills it; on managed laptops that block process control, run it in Colab.</p></aside>
+</section>
+</div>
+<script type="application/json" id="academy-data">{"v":1,"engine":"1.0.0","build":{"at":"2026-12-09T15:25:17Z","version":"2027.1.0","commit":"d34cd28"},"course":{"id":"ae-404","code":"AE-404","title":"Harness Engineering for Long-Running and Multi-Agent Systems","track":"ai-engineering","lang":"en","dir":"ltr","url":"https://sdaiaacademy.github.io/ae-404/","repo":"SDAIAAcademy/ae-404","home":"../index.html"},"deck":{"id":"day2","kind":"day","day":2,"label":"Day 2","title":"Context and memory across sessions","prev":"day1.html","next":"day3.html","md":"day2.md","alt":{}},"sessions":[{"n":1,"label":"Session 1","title":"Context as a budget","slide":"s1","outcomes":["Measure a history against the context window","Write a hand-off file from the log in code","Choose compaction or reset for a given model"],"minutes":50,"lab":{"id":"2.1","title":"Compaction or reset with a hand-off","minutes":25,"href":"../labs/D2_1_compaction_vs_reset.ipynb"}},{"n":2,"label":"Session 2","title":"Subagents for isolation","slide":"s2","outcomes":["Measure orchestrator context per step","Write what a subagent's summary must carry","Check that a summary lost nothing the answer needs"],"minutes":50,"lab":{"id":"2.2","title":"Summaries, not transcripts","minutes":25,"href":"../labs/D2_2_summary_vs_transcript.ipynb"}},{"n":3,"label":"Session 3","title":"Write, consolidate, retrieve, forget","slide":"s3","outcomes":["Write dated notes with a kind and an expiry","Consolidate so the newest note wins","Test fact survival over scripted sessions"],"minutes":50,"lab":{"id":"2.3","title":"Dated notes over five sessions","minutes":25,"href":"../labs/D2_3_dated_notes.ipynb"}},{"n":4,"label":"Session 4","title":"When memory goes wrong","slide":"s4","outcomes":["Reproduce a lost update between two writers","Write per-writer append logs and a merge","Surface a conflict instead of hiding it"],"minutes":50,"lab":{"id":"2.4","title":"Two writers, one store","minutes":25,"href":"../labs/D2_4_two_writers.ipynb"}}],"slides":[{"id":"title","n":1,"title":"Context and memory across sessions","kind":"title","session":0,"hash":"15f974fd","md":"#### [day2#title] Context and memory across sessions\n\n*SDAIA Academy · Harness Engineering for Long-Running and Multi-Agent Systems*\n\nDay 2: Keep a long run's state outside the window, and memory that writes, consolidates, retrieves and forgets\n\nAI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs · AE-404","notes":"Open with yesterday's best surprise from the room. Then the question for today: a run of an hour or more cannot keep everything in its window, and a harness that runs for weeks must remember across sessions. What it keeps, where, and what it forgets are design decisions, and each one can be tested.","minutes":null,"lo":[]},{"id":"agenda","n":2,"title":"Context and memory across sessions","kind":"content","session":0,"hash":"3c015c25","md":"#### [day2#agenda] Context and memory across sessions\n\n*Today*\n\n- **Session 1 · Context as a budget**: Choose between compaction and a reset with a hand-off file by what each keeps and costs.\n- **Session 2 · Subagents for isolation**: Keep the orchestrator's context small by taking summaries from subagents, not transcripts.\n- **Session 3 · Write, consolidate, retrieve, forget**: Build a memory of dated notes that keeps the newest fact, expires what should go and never keeps personal data.\n- **Session 4 · When memory goes wrong**: Find lost updates when two agents write one store, and fix them with append-and-merge.","notes":"","minutes":null,"lo":[]},{"id":"review-day1","n":3,"title":"Who ends the run?","kind":"quiz","session":0,"hash":"79fc6000","md":"#### [day2#review-day1] Who ends the run?\n\n*Review of Day 1*\n\n**Question:** A role-separated Nassakh run used all its fix rounds on decade_label and stopped. The generator's last reply says \"all done\". What does the harness report?\n\n- A. Done, because the generator says so\n- B. Nothing until a person reruns it\n- C. Criteria not met, the last verdict, and the hidden-test score\n- D. Whatever the evaluator writes in its notes","notes":"Answer: C. Lab 1.2 trial 0 ended exactly like this, with criteria_met False and 11 of 12 functions passing.","minutes":null,"lo":["LO1"]},{"id":"s1","n":4,"title":"Context as a budget","kind":"section","session":1,"hash":"170df9c2","md":"#### [day2#s1] Context as a budget\n\n*Session 1*\n\n- Measure a history against the context window\n- Write a hand-off file from the log in code\n- Choose compaction or reset for a given model","notes":"","minutes":null,"lo":["LO2"]},{"id":"window-is-a-budget","n":5,"title":"A long session outgrows its window long before it finishes","kind":"content","session":1,"hash":"0761dbee","md":"#### [day2#window-is-a-budget] A long session outgrows its window long before it finishes\n\n*Context as a budget*\n\n| Item | Value |\n| --- | --- |\n| The B1 log after ten functions | 2,952 |\n| The next turn with it | 3,990 |\n| Stand-in A's window | 3,000 |\n\n- Every turn re-sends the history\n- Quality falls as the window fills, then the turn no longer fits\n- Something must be dropped or moved out","notes":"Tokens from Lab 2.1 step 1 (estimate: characters divided by four). Real windows are far larger than the stand-in's 3,000 tokens (the free models with tool support listed in November 2026 have 256,000 or more), but real sessions are also longer: the shape is the same.","minutes":null,"lo":["LO2"]},{"id":"compaction-or-reset","n":6,"title":"Compaction summarises in place; a reset starts clean from a file","kind":"content","session":1,"hash":"8bc60c09","md":"#### [day2#compaction-or-reset] Compaction summarises in place; a reset starts clean from a file\n\n*Two ways on*\n\n- **Compaction.** The model summarises its own history and continues on the summary. Continuity is kept, but the agent is the same and the window is not empty.\n- **Reset with a hand-off.** The harness writes the state to a file and a fresh context starts from it. A clean slate, at the cost of a hand-off that must hold everything the next agent needs.\n\n> **Reported in practice.** With a model that wrapped up early near its limit, compaction alone was not enough and resets became essential; a later model no longer needed them.","notes":"Source: Anthropic, \"Harness design for long-running application development\", March 2026 (compaction versus reset, context anxiety with Sonnet 4.5, resets dropped with Opus 4.5 and later). That last point is Day 4's retest lesson.","minutes":null,"lo":["LO2"]},{"id":"what-each-keeps","n":7,"title":"The summary kept five of ten decisions; the hand-off kept all ten","kind":"content","session":1,"hash":"69ca6194","md":"#### [day2#what-each-keeps] The summary kept five of ten decisions; the hand-off kept all ten\n\n*Lab 2.1 · the same overflowing log*\n\n|  | Tokens | Decisions kept | Next step named |\n| --- | --- | --- | --- |\n| Full history | 2,952 | 10 | yes |\n| Compaction, stand-in A | 153 | 5 | no |\n| Reset + hand-off written in code | 284 | 10 | yes |\n\nStand-in B's compaction kept 8 of 10 in 227 tokens.","notes":"From the course's run of Lab 2.1. Among the dropped decisions: \"years before 1300 AH are flagged for manual review\". That one matters two functions later, in decade_label and the Hijri formula. A decision lost in a summary becomes a bug hours later, far from its cause.","minutes":null,"lo":["LO2"]},{"id":"handoff-in-code","n":8,"title":"Write the hand-off in code from what the log recorded","kind":"content","session":1,"hash":"34912063","md":"#### [day2#handoff-in-code] Write the hand-off in code from what the log recorded\n\n*Lab 2.1 · step 3*\n\n```markdown\n\u003c!-- file: handoff.md -->\n# Hand-off: B1\n## Done\n- strip_diacritics\n- ...\n## Decisions\n- DECISION: years before 1300 AH are flagged ...\n## Next\n- NEXT: hijri_to_gregorian, then decade_label\n```\n\n- Code copies; it cannot paraphrase a decision away\n- The risk moves to the log: a decision nobody wrote down is lost either way\n- So the harness asks for `DECISION:` lines as they happen","notes":"The earlier Anthropic harness used a progress file and the git log for the same purpose: a fresh agent reads them to get up to speed (source: \"Effective harnesses for long-running agents\"). Nassakh's reset component writes this kind of file after every function.","minutes":null,"lo":["LO2"]},{"id":"session-outside-window","n":9,"title":"Keep the whole session outside the window; choose what enters it","kind":"content","session":1,"hash":"6d72ff2b","md":"#### [day2#session-outside-window] Keep the whole session outside the window; choose what enters it\n\n*The log is not the window*\n\n1. **Session log** every event, append-only, durable\n2. **Harness** selects and transforms events\n3. **Window** what this turn needs\n\n> **Compaction is irreversible only if the log was thrown away.** With the log kept, a summary is a view, not a loss.","notes":"Source: Anthropic, \"Scaling Managed Agents: Decoupling the brain from the hands\", April 2026: \"the session is not Claude's context window\"; the harness reads positional slices of the event log and transforms them before they enter the window. Day 3 resumes a killed harness from such a log.","minutes":null,"lo":["LO2"]},{"id":"checkpoint-1","n":10,"title":"Compaction or reset?","kind":"quiz","session":1,"hash":"d6059986","md":"#### [day2#checkpoint-1] Compaction or reset?\n\n*Checkpoint*\n\n**Question:** Your model starts wrapping up as its window fills, and decisions matter later in the run. Which do you choose?\n\n- A. Reset with a hand-off file written in code from the log\n- B. Compaction, because it keeps continuity\n- C. Keep sending the full history\n- D. A reset with a hand-off the model writes freely","notes":"Answer: A. This is one of the three supervised-check skills: choose between compaction and reset. Ask for the reason, not only the letter.","minutes":null,"lo":["LO2"]},{"id":"lab-2-1","n":11,"title":"Compaction or reset with a hand-off","kind":"lab","session":1,"hash":"e2f81902","md":"#### [day2#lab-2-1] Compaction or reset with a hand-off\n\nLab 2.1 · 25 min\n\nCompare compaction with a reset and hand-off file on an overflowing task: tokens after, and decisions kept.\n\n[D2_1_compaction_vs_reset.ipynb](https://sdaiaacademy.github.io/ae-404/labs/D2_1_compaction_vs_reset.ipynb)\n\n- [ ] Measure the history against the window (3 min)\n- [ ] Compact with the model and count decisions kept (6 min)\n- [ ] Write the hand-off file from the log in code (8 min)\n- [ ] Compare tokens and decisions kept (5 min)\n- [ ] Choose for stand-in A and stand-in B (3 min)\n- [ ] ✱ Stretch: Run the compaction with stand-in B and compare what it keeps","notes":"Walk the room. Usual problems: counting decisions by keyword instead of whole line; splitting DONE lines on the wrong separator; writing the hand-off with the model (that is compaction again). Ask fast tables to run the stretch on stand-in B and compare.","minutes":null,"lo":[]},{"id":"s2","n":12,"title":"Subagents for isolation","kind":"section","session":2,"hash":"c82b6fd0","md":"#### [day2#s2] Subagents for isolation\n\n*Session 2*\n\n- Measure orchestrator context per step\n- Write what a subagent's summary must carry\n- Check that a summary lost nothing the answer needs","notes":"","minutes":null,"lo":["LO3"]},{"id":"provenance-task","n":13,"title":"Four manuscripts, thirteen sources, one chain each","kind":"content","session":2,"hash":"41623772","md":"#### [day2#provenance-task] Four manuscripts, thirteen sources, one chain each\n\n*The provenance task*\n\n| Manuscript | Subject | Sources |\n| --- | --- | --- |\n| MS-11 Kitab al-Anwa | astronomy | 4 |\n| MS-12 Diwan al-Hadi al-Tihami | poetry | 4 |\n| MS-13 Risala fi al-Tibb | medicine | 4 |\n| MS-14 Atlas of the Hajj routes | maps | 3 |\n\n- Waqf deeds, accession registers, letters, conservation reports, sale catalogues\n- Each source is mostly description, with one or two events\n- The provenance researcher needs year, kind and party of each ownership event","notes":"All fictional, from data/provenance/archive.json. Two accession registers mention two manuscripts each, which is why the counts add to fifteen over thirteen sources. Do not reveal yet that one sale catalogue is forged. Say once how the researcher works: it is scripted. It takes each source's events from the archive's structured claims and misreads a year more often as its context fills; no model reads the prose, with or without a key. What the provenance labs test for real is the orchestration around it: what returns to the orchestrator, the inbox, the queue, the topology.","minutes":null,"lo":["LO3"]},{"id":"subagent-isolation","n":14,"title":"A subagent reads the sources so the orchestrator does not have to","kind":"content","session":2,"hash":"f51cfdfb","md":"#### [day2#subagent-isolation] A subagent reads the sources so the orchestrator does not have to\n\n*Subagents for isolation*\n\n1. **Orchestrator** splits the task by manuscript\n2. **Subagent** search, read, read, read: its own window\n3. **Return** a transcript, or a summary\n\n> **Compression is the point.** Subagents explore in their own windows and condense what matters for the lead agent.","notes":"Source: Anthropic, \"How we built our multi-agent research system\": subagents operate in parallel with their own context windows and condense the most important tokens for the lead agent. The same post reports multi-agent systems using about 15 times the tokens of a chat, which is the cost side Day 3 measures.","minutes":null,"lo":["LO3"]},{"id":"context-per-step","n":15,"title":"Transcripts made the orchestrator's context about twelve times larger","kind":"content","session":2,"hash":"938e4778","md":"#### [day2#context-per-step] Transcripts made the orchestrator's context about twelve times larger\n\n*Lab 2.2 · orchestrator context after each return*\n\n| After subagent | Transcript returns | Summary returns |\n| --- | --- | --- |\n| MS-11 | 712 | 70 |\n| MS-12 | 1,399 | 127 |\n| MS-13 | 2,106 | 181 |\n| MS-14 | 2,631 | 226 |\n\nA file reference per subagent brought it to 57 tokens (stretch).","notes":"Tokens from the course's run of Lab 2.2. With four subagents the transcript version already nears stand-in A's window; with ten it would not fit. The subagents themselves spent the same either way: isolation moves the cost into their windows, it does not remove it.","minutes":null,"lo":["LO3"]},{"id":"summary-carries-source","n":16,"title":"Each summary line carries the source, so a fact can be traced and withdrawn","kind":"content","session":2,"hash":"18a9c6e0","md":"#### [day2#summary-carries-source] Each summary line carries the source, so a fact can be traced and withdrawn\n\n*What a summary must carry*\n\n```\n# file: summary from sub-MS-13\n1862|waqf|Zawiya Al-Sharqiyya|WQF-1862\n1930|transfer|Al-Sharqiyya school|REG-1930\n1957|sale|Private collector, Cairo|AUC-1957\n1972|gift|Al-Warraq National Library|REG-1979\n```\n\n- The provenance researcher reports that **AUC-1957** is a forged catalogue\n- The orchestrator drops its lines: MS-13 matches the key\n- No subagent reruns; no transcript is needed","notes":"From Lab 2.2 step 4: before the correction MS-13 failed the answer key, after dropping AUC-1957 all four chains matched. Without source ids in the summary, the only fix would be rerunning the subagent. The same Anthropic post recommends that subagents write outputs to a filesystem and pass lightweight references back, to avoid a game of telephone.","minutes":null,"lo":["LO3"]},{"id":"share-context-warning","n":17,"title":"Isolation fails when subagents need each other's decisions","kind":"content","session":2,"hash":"2ec52388","md":"#### [day2#share-context-warning] Isolation fails when subagents need each other's decisions\n\n*The other side of the argument*\n\n- **The risk.** Subagents acting on conflicting assumptions that nobody stated up front, each correct in its own window.\n- **Where isolation fits.** Breadth-first work that splits cleanly: one manuscript each. Not a build where every function depends on the last.","notes":"Source: Cognition, \"Don't Build Multi-Agents\" (share context and full traces; conflicting assumptions between subagents). The Anthropic research post makes the same point from the other side: domains where all agents must share context or depend on each other are not a good fit. Day 3 measures this as coordination cost.","minutes":null,"lo":["LO3"]},{"id":"checkpoint-2","n":18,"title":"A summary that cannot be corrected","kind":"quiz","session":2,"hash":"69a634ca","md":"#### [day2#checkpoint-2] A summary that cannot be corrected\n\n*Checkpoint*\n\n**Question:** A subagent returns \"MS-13 passed through four owners, ending at Al-Warraq in 1972\". The provenance researcher then finds a forged source. What should the summary have carried?\n\n- A. The subagent's full transcript\n- B. A confidence score for the chain\n- C. A one-sentence summary instead of two\n- D. One line per event with year, kind, party and source id","notes":"Answer: D.","minutes":null,"lo":["LO3"]},{"id":"lab-2-2","n":19,"title":"Summaries, not transcripts","kind":"lab","session":2,"hash":"2d78eb92","md":"#### [day2#lab-2-2] Summaries, not transcripts\n\nLab 2.2 · 25 min\n\nMeasure orchestrator context when four provenance subagents return a summary and when they return a transcript.\n\n[D2_2_summary_vs_transcript.ipynb](https://sdaiaacademy.github.io/ae-404/labs/D2_2_summary_vs_transcript.ipynb)\n\n- [ ] Run one subagent and read its transcript (4 min)\n- [ ] Orchestrate with transcript returns (6 min)\n- [ ] Orchestrate with summary returns (6 min)\n- [ ] Check the chains against the answer key (5 min)\n- [ ] Decide what the summary must carry (4 min)\n- [ ] ✱ Stretch: Return a file reference instead of a summary and measure again","notes":"Walk the room. Usual problems: measuring the subagent's ledger instead of the orchestrator's context; appending the return without a separator, which merges lines; reusing one Researcher object across modes (its context keeps growing). The stretch writes files under artifacts/.","minutes":null,"lo":[]},{"id":"s3","n":20,"title":"Write, consolidate, retrieve, forget","kind":"section","session":3,"hash":"436a094c","md":"#### [day2#s3] Write, consolidate, retrieve, forget\n\n*Session 3*\n\n- Write dated notes with a kind and an expiry\n- Consolidate so the newest note wins\n- Test fact survival over scripted sessions","notes":"","minutes":null,"lo":["LO2"]},{"id":"memory-four-operations","n":21,"title":"Memory is four operations, and forgetting is one of them","kind":"content","session":3,"hash":"8a7800b0","md":"#### [day2#memory-four-operations] Memory is four operations, and forgetting is one of them\n\n*A memory layer*\n\n- **Write.** A dated note with a kind and, when it should not last, an expiry.\n- **Consolidate.** One note per key; the newest wins; duplicates merge.\n- **Retrieve.** The note that answers the question, or nothing.\n- **Forget.** Expired and refused notes leave the file, not just the answer.","notes":"The memory store here is Markdown files under version control, the first example in the entry's tool slot; SQLite is the other. Memory systems in production work the same way: the Claude memory tool, for example, keeps a directory of memory files that the application stores and serves on its own storage (source: Claude documentation, memory tool). MemGPT framed the same idea as memory tiers managed like an operating system's.","minutes":null,"lo":["LO2"]},{"id":"five-sessions","n":22,"title":"Each session plants one way for memory to go wrong","kind":"content","session":3,"hash":"1061f66b","md":"#### [day2#five-sessions] Each session plants one way for memory to go wrong\n\n*Lab 2.3 · five scripted sessions*\n\n| Session | What happens | The test |\n| --- | --- | --- |\n| 1 | reading room: 3 items per visit; build server down, expires after one session | expiry |\n| 2 | a patron's mobile number; the fix budget said again | refusal, duplicates |\n| 3 | a reading-room booking with a name, expires after one session | personal data on schedule |\n| 4 | reading room: 5 items per visit; thesaurus version 4 | stale notes |\n| 5 | a new fact | retrieval after all of it |","notes":"All names and numbers are invented (data/memory/sessions). Nine probes follow session 5: six facts that must survive with their newest value, and three that must be gone: the patron's number, the expired server note and the booking.","minutes":null,"lo":["LO2"]},{"id":"personal-data-never-stored","n":23,"title":"Personal data is refused at write time, or written with an expiry","kind":"content","session":3,"hash":"b6e9eae9","md":"#### [day2#personal-data-never-stored] Personal data is refused at write time, or written with an expiry\n\n*Responsible use*\n\n- A note the harness never writes cannot leak from the file, a backup or a commit\n- Filtering at retrieval leaves the data stored\n- Operational personal data, such as a booking, gets an expiry and is consolidated away\n\n> **The data protection officer's rule for Nassakh.** No personal data in long-term memory without an expiry, and none retrievable after it. The unit applies it under the Personal Data Protection Law and its implementing regulations.","notes":"The catalog entry asks for exactly this test: synthetic personal data planted in past sessions stays out of long-term memory or expires on schedule. Cite the law by name; the official text is linked in the README. In Lab 2.3 the solution's notes.md contains no trace of the planted number or names after session 5.","minutes":null,"lo":["LO2"]},{"id":"stale-note","n":24,"title":"An append-only memory answers with the rule that was replaced","kind":"content","session":3,"hash":"76f3380e","md":"#### [day2#stale-note] An append-only memory answers with the rule that was replaced\n\n*Lab 2.3 · look at*\n\n**Researcher:** How many items per visit does the manuscripts reading room allow?\n\n**Append-only memory (weak example):** 3 items per visit in the manuscripts reading room\n\n**Consolidated memory:** 5 items per visit in the manuscripts reading room\n\n- **9 of 9 probes.** With consolidation, expiry and refusal, every probe got its expected answer, including the three that must return nothing.","notes":"From the course's run of Lab 2.3. The append-only store retrieved the session 1 note because it matches the words as well as the session 4 note and came first. Consolidation keeps one note per key, newest wins. The stretch keeps superseded notes in a second file so that \"as of\" questions still work: 3 items as of 2026-10-10.","minutes":null,"lo":["LO2"]},{"id":"checkpoint-3","n":25,"title":"Where to stop personal data","kind":"quiz","session":3,"hash":"f5d37a1c","md":"#### [day2#checkpoint-3] Where to stop personal data\n\n*Checkpoint*\n\n**Question:** A past session contains a patron's mobile number. Where should Nassakh's memory layer stop it?\n\n- A. At retrieval, by never returning it\n- B. At write: refuse a personal note that has no expiry\n- C. In the prompt, by asking the model not to mention it\n- D. By deleting the memory file every month","notes":"Answer: B. With a file under version control, a number written once stays in the history even after it is removed: the strongest reason to refuse at write.","minutes":null,"lo":["LO2"]},{"id":"lab-2-3","n":26,"title":"Dated notes over five sessions","kind":"lab","session":3,"hash":"f09d68a3","md":"#### [day2#lab-2-3] Dated notes over five sessions\n\nLab 2.3 · 25 min\n\nImplement dated notes with consolidation, retrieval and forgetting, and test fact survival over five scripted sessions.\n\n[D2_3_dated_notes.ipynb](https://sdaiaacademy.github.io/ae-404/labs/D2_3_dated_notes.ipynb)\n\n- [ ] Read the five scripted sessions (3 min)\n- [ ] Write dated notes (5 min)\n- [ ] Consolidate: newest wins, expiry, no personal data (7 min)\n- [ ] Retrieve and answer the probes (6 min)\n- [ ] Build the fact-survival table (4 min)\n- [ ] ✱ Stretch: Answer a probe as of a past date","notes":"Walk the room. Usual problems: consolidating before the session's notes are all written; expiry off by one (a note with expiry one written in session 1 is gone once session 3 starts); retrieval returning the best match even when it shares only one word, which makes the \"must return nothing\" probes fail.","minutes":null,"lo":[]},{"id":"s4","n":27,"title":"When memory goes wrong","kind":"section","session":4,"hash":"6c037c42","md":"#### [day2#s4] When memory goes wrong\n\n*Session 4*\n\n- Reproduce a lost update between two writers\n- Write per-writer append logs and a merge\n- Surface a conflict instead of hiding it","notes":"","minutes":null,"lo":["LO2"]},{"id":"lost-update","n":28,"title":"Read, modify, write: the last writer wins and the other's work is gone","kind":"content","session":4,"hash":"cf7e791e","md":"#### [day2#lost-update] Read, modify, write: the last writer wins and the other's work is gone\n\n*Two agents, one store*\n\n- agent A: reads the store (10 facts)\n- agent B: reads the store (10 facts)\n- agent A: writes 10 + a.01\n- agent B: writes 10 + b.01: a.01 is gone, and nobody was told","notes":"This is the classic lost update. It needs no bug in either agent: each did the right thing with the file it read. Ask who in the room has a memory file that two processes can write.","minutes":null,"lo":["LO2"]},{"id":"two-writers-numbers","n":29,"title":"About two in five new facts vanished, and a disagreement was settled silently","kind":"content","session":4,"hash":"6f267b6a","md":"#### [day2#two-writers-numbers] About two in five new facts vanished, and a disagreement was settled silently\n\n*Lab 2.4 · two writers, 41 new facts*\n\n- **16 to 19** facts lost per run of the naive writers\n- **0** lost with per-writer logs and a merge\n\n> **S6.tie_rule.** Writer A said ties go to the smallest id; writer B, to the newest record. The naive store kept whichever was written last and said nothing. The merge kept neither and raised a conflict for the cataloguing lead.","notes":"From the course's runs of the Lab 2.4 solution on two laptops; the count varies with thread timing, which is the nature of the bug, and so does which writer's tie rule survives. Expect participants to see different numbers above zero.","minutes":null,"lo":["LO2"]},{"id":"append-and-merge","n":30,"title":"Each writer appends to its own log; a merge reads them all","kind":"content","session":4,"hash":"1306fa52","md":"#### [day2#append-and-merge] Each writer appends to its own log; a merge reads them all\n\n*The fix*\n\n```python\n# file: Lab 2.4\nwith open(logdir / f\"{name}.jsonl\", \"a\") as fh:\n    fh.write(json.dumps({\"key\": k, \"value\": v,\n        \"writer\": name, \"seq\": seq, \"at\": t}) + \"\\n\")\n\n# merge: one value per key, or a conflict\nif len(set(values_by_writer)) > 1:\n    conflicts.append(...)\n```\n\n- No writer rewrites anything, so nothing is overwritten\n- The merge is a read; it can run again at any time\n- A conflict goes to a person, not to whichever thread ran last","notes":"Version control works the same way: each agent commits, and a merge with a conflict stops for a person. A lock (the stretch) also prevents losses within one process, but it lives in that process: a second machine writing to a shared folder or a repository never sees it, and the disagreement is still decided by timing.","minutes":null,"lo":["LO2"]},{"id":"checkpoint-4","n":31,"title":"Why not just a lock?","kind":"quiz","session":4,"hash":"8cf7455d","md":"#### [day2#checkpoint-4] Why not just a lock?\n\n*Checkpoint*\n\n**Question:** The harness engineer proposes a lock around the memory file instead of per-writer logs. Two Nassakh agents run on two machines and write to a shared repository. What is still wrong?\n\n- A. Locks always lose facts\n- B. The lock is invisible to the other machine, and a conflict is still settled by timing\n- C. The lock makes writes too slow\n- D. The JSON format cannot be locked","notes":"Answer: B.","minutes":null,"lo":["LO2"]},{"id":"lab-2-4","n":32,"title":"Two writers, one store","kind":"lab","session":4,"hash":"39ae8be1","md":"#### [day2#lab-2-4] Two writers, one store\n\nLab 2.4 · 25 min\n\nRun two writers on the supplied store, count lost facts, then fix it with append-and-merge.\n\n[D2_4_two_writers.ipynb](https://sdaiaacademy.github.io/ae-404/labs/D2_4_two_writers.ipynb)\n\n- [ ] Run two writers on the shared store (4 min)\n- [ ] Count the lost facts (5 min)\n- [ ] Write per-writer append logs (6 min)\n- [ ] Merge on read and flag conflicts (6 min)\n- [ ] Rerun and show nothing lost (4 min)\n- [ ] ✱ Stretch: Guard the shared file with a lock and say why that fails across two hosts","notes":"Walk the room. Usual problems: a merge that lets the later file win (that is last-writer-wins again, by file name); losses that differ from the neighbour's (expected: thread timing); on Windows a writer may briefly find the file locked by the other, which the lab's read and write helpers retry.","minutes":null,"lo":[]},{"id":"wrap-up","n":33,"title":"Three things to keep","kind":"content","session":4,"hash":"851d9835","md":"#### [day2#wrap-up] Three things to keep\n\n*Day 2 · wrap-up*\n\n- **State in files, written in code.** A hand-off copied from the log keeps every decision a summary can drop.\n- **Summaries with sources.** Subagents return what the answer needs, each fact with where it came from.\n- **Memory that forgets.** Newest wins, expiry on schedule, personal data refused, writers that only append.","notes":"Ask each table to name one memory file in their own systems that two processes can write.","minutes":null,"lo":[]},{"id":"next","n":34,"title":"Day 3: Asynchronous, multi-agent and durable","kind":"content","session":4,"hash":"469148e0","md":"#### [day2#next] Day 3: Asynchronous, multi-agent and durable\n\n*Next*\n\nFinish any lab at home. Tomorrow the provenance subagents run in parallel, and a harness is killed on purpose.","notes":"Nothing to install. Lab 3.3 starts a Python process and kills it; on managed laptops that block process control, run it in Colab.","minutes":null,"lo":[]}],"activities":[{"id":"review-day1-q1","slide":"review-day1","type":"single","prompt":"A role-separated Nassakh run used all its fix rounds on decade_label and stopped. The generator's last reply says \"all done\". What does the harness report?","options":[{"key":"A","text":"Done, because the generator says so"},{"key":"B","text":"Nothing until a person reruns it"},{"key":"C","text":"Criteria not met, the last verdict, and the hidden-test score"},{"key":"D","text":"Whatever the evaluator writes in its notes"}],"correct":[2],"explanation":"The stop rule runs the criteria in code; a run that cannot meet them ends honestly with the evidence.","misconceptions":["Takes the generator's word, the Day 1 failure in a new place","Hides the partial result the hidden tests can still score","","The evaluator's opinion is not the stop rule either: the criteria in code are"],"lo":["LO1"]},{"id":"checkpoint-1-q1","slide":"checkpoint-1","type":"single","prompt":"Your model starts wrapping up as its window fills, and decisions matter later in the run. Which do you choose?","options":[{"key":"A","text":"Reset with a hand-off file written in code from the log"},{"key":"B","text":"Compaction, because it keeps continuity"},{"key":"C","text":"Keep sending the full history"},{"key":"D","text":"A reset with a hand-off the model writes freely"}],"correct":[0],"explanation":"A clean slate removes the pressure of a full window, and a hand-off copied in code cannot paraphrase a decision away.","misconceptions":["","Keeps the nearly full window that triggers the early wrap-up","Does nothing about the overflow; the next turn will not fit","A model's summary is exactly what dropped half the decisions in Lab 2.1"],"lo":["LO2"]},{"id":"checkpoint-2-q1","slide":"checkpoint-2","type":"single","prompt":"A subagent returns \"MS-13 passed through four owners, ending at Al-Warraq in 1972\". The provenance researcher then finds a forged source. What should the summary have carried?","options":[{"key":"A","text":"The subagent's full transcript"},{"key":"B","text":"A confidence score for the chain"},{"key":"C","text":"A one-sentence summary instead of two"},{"key":"D","text":"One line per event with year, kind, party and source id"}],"correct":[3],"explanation":"With the source on every line the orchestrator can withdraw the forged fact itself, without the transcript and without rerunning the subagent.","misconceptions":["Puts the whole transcript back into the orchestrator's window","A confidence score does not say which fact came from the forgery","A shorter prose summary loses even more of what is needed",""],"lo":["LO3"]},{"id":"checkpoint-3-q1","slide":"checkpoint-3","type":"single","prompt":"A past session contains a patron's mobile number. Where should Nassakh's memory layer stop it?","options":[{"key":"A","text":"At retrieval, by never returning it"},{"key":"B","text":"At write: refuse a personal note that has no expiry"},{"key":"C","text":"In the prompt, by asking the model not to mention it"},{"key":"D","text":"By deleting the memory file every month"}],"correct":[1],"explanation":"Data that is never written cannot leak; everything after the write is damage control.","misconceptions":["Leaves the number stored in the file, its backups and its history","","The model may still repeat it, and the file still holds it","Deleting later still stores it meanwhile and relies on someone remembering"],"lo":["LO2"]},{"id":"checkpoint-4-q1","slide":"checkpoint-4","type":"single","prompt":"The harness engineer proposes a lock around the memory file instead of per-writer logs. Two Nassakh agents run on two machines and write to a shared repository. What is still wrong?","options":[{"key":"A","text":"Locks always lose facts"},{"key":"B","text":"The lock is invisible to the other machine, and a conflict is still settled by timing"},{"key":"C","text":"The lock makes writes too slow"},{"key":"D","text":"The JSON format cannot be locked"}],"correct":[1],"explanation":"A lock coordinates only the processes that share it. Appending to separate logs and merging works across machines and surfaces disagreements.","misconceptions":["Within one process the lock does stop lost updates; the trouble is across machines","","Speed is not the defect being asked about","The file format does not change what a lock protects"],"lo":["LO2"]}],"ai":{"context":{"course":"../context/course.md","courseJs":"../context/course.js","day":"day2.md","llms":"../llms.txt"},"tasks":[],"tools":[]},"bridge":{"allowedOrigins":[]},"features":{},"strings":{}}</script>
+<script src="../_engine/academy.js"></script>
+</body>
+</html>

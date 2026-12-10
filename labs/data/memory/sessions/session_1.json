@@ -1,0 +1,27 @@
+{
+ "session": 1,
+ "date": "2026-09-06",
+ "notes": [
+  {
+   "key": "reading_room.items_per_visit",
+   "value": "3 items per visit in the manuscripts reading room",
+   "kind": "rule"
+  },
+  {
+   "key": "spec.S4.owner",
+   "value": "The cataloguing lead owns specification S4",
+   "kind": "fact"
+  },
+  {
+   "key": "harness.fix_budget",
+   "value": "2 fix rounds per function",
+   "kind": "fact"
+  },
+  {
+   "key": "build_server.status",
+   "value": "the build server is down for maintenance",
+   "kind": "fact",
+   "ttl": 1
+  }
+ ]
+}

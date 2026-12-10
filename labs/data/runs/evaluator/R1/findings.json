@@ -1,0 +1,12 @@
+[
+ {
+  "check": "C03",
+  "fn": "clean_isbn",
+  "args": [
+   "0-8044-2957-x"
+  ],
+  "expected": "080442957X",
+  "got": "080442957x",
+  "error": null
+ }
+]

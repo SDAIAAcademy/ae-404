@@ -1,0 +1,53 @@
+[
+ {
+  "task": "B1",
+  "variant": "no-memory",
+  "model": "stand-in-A",
+  "trial": 0,
+  "accepted": false,
+  "passed": 11,
+  "of": 12,
+  "written": 12,
+  "claimed_done": false,
+  "stopped_early": false,
+  "calls": 16,
+  "tokens": 10673,
+  "seconds": 3205.2,
+  "run_dir": "",
+  "checks": 29
+ },
+ {
+  "task": "B1",
+  "variant": "no-memory",
+  "model": "stand-in-A",
+  "trial": 1,
+  "accepted": false,
+  "passed": 9,
+  "of": 12,
+  "written": 12,
+  "claimed_done": false,
+  "stopped_early": false,
+  "calls": 19,
+  "tokens": 12545,
+  "seconds": 3761.3,
+  "run_dir": "",
+  "checks": 32
+ },
+ {
+  "task": "B1",
+  "variant": "no-memory",
+  "model": "stand-in-A",
+  "trial": 2,
+  "accepted": true,
+  "passed": 12,
+  "of": 12,
+  "written": 12,
+  "claimed_done": false,
+  "stopped_early": false,
+  "calls": 15,
+  "tokens": 10125,
+  "seconds": 3084.8,
+  "run_dir": "",
+  "checks": 32
+ }
+]

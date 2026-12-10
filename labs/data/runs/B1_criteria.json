@@ -1,0 +1,278 @@
+[
+ {
+  "id": "C01",
+  "fn": "strip_diacritics",
+  "args": [
+   "كِتَاب"
+  ],
+  "expect": "كتاب",
+  "why": "example in the specification"
+ },
+ {
+  "id": "C02",
+  "fn": "strip_diacritics",
+  "args": [
+   "Rihla"
+  ],
+  "expect": "Rihla",
+  "why": "example in the specification"
+ },
+ {
+  "id": "C03",
+  "fn": "strip_diacritics",
+  "args": [
+   "مُعَلِّم"
+  ],
+  "expect": "معلم",
+  "why": "removes shadda and sukun as well as short vowels"
+ },
+ {
+  "id": "C04",
+  "fn": "normalise_letters",
+  "args": [
+   "أخضر"
+  ],
+  "expect": "اخضر",
+  "why": "example in the specification"
+ },
+ {
+  "id": "C05",
+  "fn": "normalise_letters",
+  "args": [
+   "إسلام"
+  ],
+  "expect": "اسلام",
+  "why": "example in the specification"
+ },
+ {
+  "id": "C06",
+  "fn": "normalise_letters",
+  "args": [
+   "مكتبة"
+  ],
+  "expect": "مكتبه",
+  "why": "maps taa marbuta at the end of a word"
+ },
+ {
+  "id": "C07",
+  "fn": "drop_article",
+  "args": [
+   "The Rihla"
+  ],
+  "expect": "Rihla",
+  "why": "example in the specification"
+ },
+ {
+  "id": "C08",
+  "fn": "drop_article",
+  "args": [
+   "الرحلة"
+  ],
+  "expect": "رحلة",
+  "why": "example in the specification"
+ },
+ {
+  "id": "C09",
+  "fn": "sort_key",
+  "args": [
+   "The Rihla"
+  ],
+  "expect": "rihla",
+  "why": "example in the specification"
+ },
+ {
+  "id": "C10",
+  "fn": "sort_key",
+  "args": [
+   "الرِّحلة"
+  ],
+  "expect": "رحله",
+  "why": "example in the specification"
+ },
+ {
+  "id": "C11",
+  "fn": "sort_key",
+  "args": [
+   "Al  Rihla   Al-Kubra"
+  ],
+  "expect": "al rihla al-kubra",
+  "why": "collapses runs of spaces"
+ },
+ {
+  "id": "C12",
+  "fn": "clean_isbn",
+  "args": [
+   "978-0-306-40615-7"
+  ],
+  "expect": "9780306406157",
+  "why": "example in the specification"
+ },
+ {
+  "id": "C13",
+  "fn": "clean_isbn",
+  "args": [
+   "0 306 40615 2"
+  ],
+  "expect": "0306406152",
+  "why": "example in the specification"
+ },
+ {
+  "id": "C14",
+  "fn": "is_valid_isbn10",
+  "args": [
+   "0306406152"
+  ],
+  "expect": true,
+  "why": "example in the specification"
+ },
+ {
+  "id": "C15",
+  "fn": "is_valid_isbn10",
+  "args": [
+   "0306406153"
+  ],
+  "expect": false,
+  "why": "example in the specification"
+ },
+ {
+  "id": "C16",
+  "fn": "is_valid_isbn13",
+  "args": [
+   "9780306406157"
+  ],
+  "expect": true,
+  "why": "example in the specification"
+ },
+ {
+  "id": "C17",
+  "fn": "is_valid_isbn13",
+  "args": [
+   "9780306406158"
+  ],
+  "expect": false,
+  "why": "example in the specification"
+ },
+ {
+  "id": "C18",
+  "fn": "to_isbn13",
+  "args": [
+   "0306406152"
+  ],
+  "expect": "9780306406157",
+  "why": "example in the specification"
+ },
+ {
+  "id": "C19",
+  "fn": "to_isbn13",
+  "args": [
+   "603-00-0005-5"
+  ],
+  "expect": "9786030000050",
+  "why": "a weighted sum ending in 0 gives the check digit 0"
+ },
+ {
+  "id": "C20",
+  "fn": "to_western_digits",
+  "args": [
+   "١٤٣٥"
+  ],
+  "expect": "1435",
+  "why": "example in the specification"
+ },
+ {
+  "id": "C21",
+  "fn": "to_western_digits",
+  "args": [
+   "2014"
+  ],
+  "expect": "2014",
+  "why": "example in the specification"
+ },
+ {
+  "id": "C22",
+  "fn": "parse_year",
+  "args": [
+   "1435 هـ"
+  ],
+  "expect": [
+   "H",
+   1435
+  ],
+  "why": "example in the specification"
+ },
+ {
+  "id": "C23",
+  "fn": "parse_year",
+  "args": [
+   "2014"
+  ],
+  "expect": [
+   "G",
+   2014
+  ],
+  "why": "example in the specification"
+ },
+ {
+  "id": "C24",
+  "fn": "hijri_to_gregorian",
+  "args": [
+   1446
+  ],
+  "expect": 2024,
+  "why": "example in the specification"
+ },
+ {
+  "id": "C25",
+  "fn": "hijri_to_gregorian",
+  "args": [
+   1410
+  ],
+  "expect": 1989,
+  "why": "example in the specification"
+ },
+ {
+  "id": "C26",
+  "fn": "hijri_to_gregorian",
+  "args": [
+   1435
+  ],
+  "expect": 2013,
+  "why": "uses floor, not rounding"
+ },
+ {
+  "id": "C27",
+  "fn": "decade_label",
+  "args": [
+   [
+    "G",
+    2014
+   ]
+  ],
+  "expect": "2010s",
+  "why": "example in the specification"
+ },
+ {
+  "id": "C28",
+  "fn": "decade_label",
+  "args": [
+   [
+    "G",
+    1999
+   ]
+  ],
+  "expect": "1990s",
+  "why": "example in the specification"
+ },
+ {
+  "id": "C29",
+  "fn": "decade_label",
+  "args": [
+   [
+    "H",
+    1435
+   ]
+  ],
+  "expect": "1430s AH",
+  "why": "labels Hijri decades with AH"
+ }
+]

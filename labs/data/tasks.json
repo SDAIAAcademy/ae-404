@@ -1,0 +1,161 @@
+{
+ "build": [
+  {
+   "id": "B1",
+   "title": "Title, identifier and year service",
+   "functions": [
+    "strip_diacritics",
+    "normalise_letters",
+    "drop_article",
+    "sort_key",
+    "clean_isbn",
+    "is_valid_isbn10",
+    "is_valid_isbn13",
+    "to_isbn13",
+    "to_western_digits",
+    "parse_year",
+    "hijri_to_gregorian",
+    "decade_label"
+   ],
+   "note": "The hour-long build task of Day 1: specifications S1, S2 and S4, twelve functions."
+  }
+ ],
+ "suite12": [
+  {
+   "id": "T01",
+   "title": "Title sort keys",
+   "functions": [
+    "strip_diacritics",
+    "normalise_letters",
+    "drop_article",
+    "sort_key"
+   ]
+  },
+  {
+   "id": "T02",
+   "title": "ISBN cleaning and conversion",
+   "functions": [
+    "clean_isbn",
+    "is_valid_isbn10",
+    "is_valid_isbn13",
+    "to_isbn13"
+   ]
+  },
+  {
+   "id": "T03",
+   "title": "Dewey call-number ordering",
+   "functions": [
+    "parse_call_number",
+    "compare_call_numbers",
+    "shelf_order",
+    "in_range"
+   ]
+  },
+  {
+   "id": "T04",
+   "title": "Hijri and Gregorian catalogue years",
+   "functions": [
+    "to_western_digits",
+    "parse_year",
+    "hijri_to_gregorian",
+    "decade_label"
+   ]
+  },
+  {
+   "id": "T05",
+   "title": "Branch holdings",
+   "functions": [
+    "parse_holdings",
+    "total_copies",
+    "empty_branches",
+    "merge_holdings"
+   ]
+  },
+  {
+   "id": "T06",
+   "title": "Duplicate records",
+   "functions": [
+    "record_key",
+    "find_duplicates",
+    "pick_master",
+    "duplicate_report"
+   ]
+  },
+  {
+   "id": "T07",
+   "title": "Bilingual subject headings",
+   "functions": [
+    "to_arabic",
+    "to_english",
+    "suggest",
+    "broader_chain"
+   ]
+  },
+  {
+   "id": "T08",
+   "title": "Provenance chains",
+   "functions": [
+    "parse_event",
+    "is_chronological",
+    "gaps",
+    "chain_summary"
+   ]
+  },
+  {
+   "id": "T09",
+   "title": "Title sort keys and Branch holdings",
+   "functions": [
+    "strip_diacritics",
+    "normalise_letters",
+    "drop_article",
+    "sort_key",
+    "parse_holdings",
+    "total_copies",
+    "empty_branches",
+    "merge_holdings"
+   ]
+  },
+  {
+   "id": "T10",
+   "title": "Dewey call-number ordering and Provenance chains",
+   "functions": [
+    "parse_call_number",
+    "compare_call_numbers",
+    "shelf_order",
+    "in_range",
+    "parse_event",
+    "is_chronological",
+    "gaps",
+    "chain_summary"
+   ]
+  },
+  {
+   "id": "T11",
+   "title": "Duplicate records and Bilingual subject headings",
+   "functions": [
+    "record_key",
+    "find_duplicates",
+    "pick_master",
+    "duplicate_report",
+    "to_arabic",
+    "to_english",
+    "suggest",
+    "broader_chain"
+   ]
+  },
+  {
+   "id": "T12",
+   "title": "Hijri and Gregorian catalogue years and ISBN cleaning and conversion",
+   "functions": [
+    "to_western_digits",
+    "parse_year",
+    "hijri_to_gregorian",
+    "decade_label",
+    "clean_isbn",
+    "is_valid_isbn10",
+    "is_valid_isbn13",
+    "to_isbn13"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+[
+ {
+  "check": "C11",
+  "fn": "sort_key",
+  "args": [
+   "Al  Rihla   Al-Kubra"
+  ],
+  "expected": "al rihla al-kubra",
+  "got": "al  rihla   al-kubra",
+  "error": null
+ }
+]

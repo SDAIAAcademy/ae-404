@@ -1,0 +1,1376 @@
+[
+ {
+  "fn": "strip_diacritics",
+  "args": [
+   "كِتَاب"
+  ],
+  "expect": "كتاب",
+  "kind": "example"
+ },
+ {
+  "fn": "strip_diacritics",
+  "args": [
+   "Rihla"
+  ],
+  "expect": "Rihla",
+  "kind": "example"
+ },
+ {
+  "fn": "strip_diacritics",
+  "args": [
+   "مُعَلِّم"
+  ],
+  "expect": "معلم",
+  "kind": "edge"
+ },
+ {
+  "fn": "strip_diacritics",
+  "args": [
+   "الرِّحْلَة"
+  ],
+  "expect": "الرحلة",
+  "kind": "hidden"
+ },
+ {
+  "fn": "strip_diacritics",
+  "args": [
+   "قـــرآن"
+  ],
+  "expect": "قرآن",
+  "kind": "hidden"
+ },
+ {
+  "fn": "normalise_letters",
+  "args": [
+   "أخضر"
+  ],
+  "expect": "اخضر",
+  "kind": "example"
+ },
+ {
+  "fn": "normalise_letters",
+  "args": [
+   "إسلام"
+  ],
+  "expect": "اسلام",
+  "kind": "example"
+ },
+ {
+  "fn": "normalise_letters",
+  "args": [
+   "مكتبة"
+  ],
+  "expect": "مكتبه",
+  "kind": "edge"
+ },
+ {
+  "fn": "normalise_letters",
+  "args": [
+   "آداب"
+  ],
+  "expect": "اداب",
+  "kind": "hidden"
+ },
+ {
+  "fn": "normalise_letters",
+  "args": [
+   "مستشفى"
+  ],
+  "expect": "مستشفي",
+  "kind": "hidden"
+ },
+ {
+  "fn": "normalise_letters",
+  "args": [
+   "المدينة المنورة"
+  ],
+  "expect": "المدينه المنوره",
+  "kind": "hidden"
+ },
+ {
+  "fn": "drop_article",
+  "args": [
+   "The Rihla"
+  ],
+  "expect": "Rihla",
+  "kind": "example"
+ },
+ {
+  "fn": "drop_article",
+  "args": [
+   "الرحلة"
+  ],
+  "expect": "رحلة",
+  "kind": "example"
+ },
+ {
+  "fn": "drop_article",
+  "args": [
+   "A History of Hijaz"
+  ],
+  "expect": "History of Hijaz",
+  "kind": "edge"
+ },
+ {
+  "fn": "drop_article",
+  "args": [
+   "An Atlas of Najd"
+  ],
+  "expect": "Atlas of Najd",
+  "kind": "hidden"
+ },
+ {
+  "fn": "drop_article",
+  "args": [
+   "Theology"
+  ],
+  "expect": "Theology",
+  "kind": "hidden"
+ },
+ {
+  "fn": "drop_article",
+  "args": [
+   "the Archive"
+  ],
+  "expect": "Archive",
+  "kind": "hidden"
+ },
+ {
+  "fn": "sort_key",
+  "args": [
+   "The Rihla"
+  ],
+  "expect": "rihla",
+  "kind": "example"
+ },
+ {
+  "fn": "sort_key",
+  "args": [
+   "الرِّحلة"
+  ],
+  "expect": "رحله",
+  "kind": "example"
+ },
+ {
+  "fn": "sort_key",
+  "args": [
+   "Al  Rihla   Al-Kubra"
+  ],
+  "expect": "al rihla al-kubra",
+  "kind": "edge"
+ },
+ {
+  "fn": "sort_key",
+  "args": [
+   "  An   Atlas "
+  ],
+  "expect": "atlas",
+  "kind": "hidden"
+ },
+ {
+  "fn": "sort_key",
+  "args": [
+   "مكتبةُ الملك"
+  ],
+  "expect": "مكتبه الملك",
+  "kind": "hidden"
+ },
+ {
+  "fn": "clean_isbn",
+  "args": [
+   "978-0-306-40615-7"
+  ],
+  "expect": "9780306406157",
+  "kind": "example"
+ },
+ {
+  "fn": "clean_isbn",
+  "args": [
+   "0 306 40615 2"
+  ],
+  "expect": "0306406152",
+  "kind": "example"
+ },
+ {
+  "fn": "clean_isbn",
+  "args": [
+   "0-8044-2957-x"
+  ],
+  "expect": "080442957X",
+  "kind": "edge"
+ },
+ {
+  "fn": "clean_isbn",
+  "args": [
+   "  978 603 8174 05 3 "
+  ],
+  "expect": "9786038174053",
+  "kind": "hidden"
+ },
+ {
+  "fn": "is_valid_isbn10",
+  "args": [
+   "0306406152"
+  ],
+  "expect": true,
+  "kind": "example"
+ },
+ {
+  "fn": "is_valid_isbn10",
+  "args": [
+   "0306406153"
+  ],
+  "expect": false,
+  "kind": "example"
+ },
+ {
+  "fn": "is_valid_isbn10",
+  "args": [
+   "080442957X"
+  ],
+  "expect": true,
+  "kind": "edge"
+ },
+ {
+  "fn": "is_valid_isbn10",
+  "args": [
+   "0-8044-2957-x"
+  ],
+  "expect": true,
+  "kind": "hidden"
+ },
+ {
+  "fn": "is_valid_isbn10",
+  "args": [
+   "X306406152"
+  ],
+  "expect": false,
+  "kind": "hidden"
+ },
+ {
+  "fn": "is_valid_isbn10",
+  "args": [
+   "030640615"
+  ],
+  "expect": false,
+  "kind": "hidden"
+ },
+ {
+  "fn": "is_valid_isbn13",
+  "args": [
+   "9780306406157"
+  ],
+  "expect": true,
+  "kind": "example"
+ },
+ {
+  "fn": "is_valid_isbn13",
+  "args": [
+   "9780306406158"
+  ],
+  "expect": false,
+  "kind": "example"
+ },
+ {
+  "fn": "is_valid_isbn13",
+  "args": [
+   "97803064061570"
+  ],
+  "expect": false,
+  "kind": "edge"
+ },
+ {
+  "fn": "is_valid_isbn13",
+  "args": [
+   "978-603-8174-05-3"
+  ],
+  "expect": false,
+  "kind": "hidden"
+ },
+ {
+  "fn": "is_valid_isbn13",
+  "args": [
+   "97806038174053"
+  ],
+  "expect": false,
+  "kind": "hidden"
+ },
+ {
+  "fn": "to_isbn13",
+  "args": [
+   "0306406152"
+  ],
+  "expect": "9780306406157",
+  "kind": "example"
+ },
+ {
+  "fn": "to_isbn13",
+  "args": [
+   "603-00-0005-5"
+  ],
+  "expect": "9786030000050",
+  "kind": "edge"
+ },
+ {
+  "fn": "to_isbn13",
+  "args": [
+   "0-19-853453-1"
+  ],
+  "expect": "9780198534532",
+  "kind": "hidden"
+ },
+ {
+  "fn": "to_isbn13",
+  "args": [
+   "0-7432-7356-7"
+  ],
+  "expect": "9780743273565",
+  "kind": "hidden"
+ },
+ {
+  "fn": "parse_call_number",
+  "args": [
+   "297.122 SAL"
+  ],
+  "expect": [
+   297.122,
+   "SAL"
+  ],
+  "kind": "example"
+ },
+ {
+  "fn": "parse_call_number",
+  "args": [
+   "920 BIN"
+  ],
+  "expect": [
+   920.0,
+   "BIN"
+  ],
+  "kind": "example"
+ },
+ {
+  "fn": "parse_call_number",
+  "args": [
+   "  297.122   sal "
+  ],
+  "expect": [
+   297.122,
+   "SAL"
+  ],
+  "kind": "edge"
+ },
+ {
+  "fn": "parse_call_number",
+  "args": [
+   "001.4 abc"
+  ],
+  "expect": [
+   1.4,
+   "ABC"
+  ],
+  "kind": "hidden"
+ },
+ {
+  "fn": "compare_call_numbers",
+  "args": [
+   "100 A",
+   "200 A"
+  ],
+  "expect": -1,
+  "kind": "example"
+ },
+ {
+  "fn": "compare_call_numbers",
+  "args": [
+   "297.1 B",
+   "297.1 A"
+  ],
+  "expect": 1,
+  "kind": "example"
+ },
+ {
+  "fn": "compare_call_numbers",
+  "args": [
+   "90 A",
+   "100 A"
+  ],
+  "expect": -1,
+  "kind": "edge"
+ },
+ {
+  "fn": "compare_call_numbers",
+  "args": [
+   "297.2 X",
+   "297.12 X"
+  ],
+  "expect": 1,
+  "kind": "hidden"
+ },
+ {
+  "fn": "compare_call_numbers",
+  "args": [
+   "500 C",
+   "500 C"
+  ],
+  "expect": 0,
+  "kind": "hidden"
+ },
+ {
+  "fn": "shelf_order",
+  "args": [
+   [
+    "900 B",
+    "100 A",
+    "297.1 C"
+   ]
+  ],
+  "expect": [
+   "100 A",
+   "297.1 C",
+   "900 B"
+  ],
+  "kind": "example"
+ },
+ {
+  "fn": "shelf_order",
+  "args": [
+   [
+    "100 A",
+    "90 Z",
+    "297.12 B",
+    "297.2 A"
+   ]
+  ],
+  "expect": [
+   "90 Z",
+   "100 A",
+   "297.12 B",
+   "297.2 A"
+  ],
+  "kind": "edge"
+ },
+ {
+  "fn": "shelf_order",
+  "args": [
+   [
+    "5 A",
+    "50 A",
+    "500 A"
+   ]
+  ],
+  "expect": [
+   "5 A",
+   "50 A",
+   "500 A"
+  ],
+  "kind": "hidden"
+ },
+ {
+  "fn": "in_range",
+  "args": [
+   "297.1 C",
+   "200 A",
+   "300 A"
+  ],
+  "expect": true,
+  "kind": "example"
+ },
+ {
+  "fn": "in_range",
+  "args": [
+   "900 B",
+   "200 A",
+   "300 A"
+  ],
+  "expect": false,
+  "kind": "example"
+ },
+ {
+  "fn": "in_range",
+  "args": [
+   "300 A",
+   "200 A",
+   "300 A"
+  ],
+  "expect": true,
+  "kind": "edge"
+ },
+ {
+  "fn": "in_range",
+  "args": [
+   "200 A",
+   "200 A",
+   "300 A"
+  ],
+  "expect": true,
+  "kind": "hidden"
+ },
+ {
+  "fn": "to_western_digits",
+  "args": [
+   "١٤٣٥"
+  ],
+  "expect": "1435",
+  "kind": "example"
+ },
+ {
+  "fn": "to_western_digits",
+  "args": [
+   "2014"
+  ],
+  "expect": "2014",
+  "kind": "example"
+ },
+ {
+  "fn": "to_western_digits",
+  "args": [
+   "۱۴۳۵"
+  ],
+  "expect": "1435",
+  "kind": "edge"
+ },
+ {
+  "fn": "to_western_digits",
+  "args": [
+   "سنة ١٩٣٢م"
+  ],
+  "expect": "سنة 1932م",
+  "kind": "hidden"
+ },
+ {
+  "fn": "parse_year",
+  "args": [
+   "1435 هـ"
+  ],
+  "expect": [
+   "H",
+   1435
+  ],
+  "kind": "example"
+ },
+ {
+  "fn": "parse_year",
+  "args": [
+   "2014"
+  ],
+  "expect": [
+   "G",
+   2014
+  ],
+  "kind": "example"
+ },
+ {
+  "fn": "parse_year",
+  "args": [
+   "١٤٣٥هـ"
+  ],
+  "expect": [
+   "H",
+   1435
+  ],
+  "kind": "edge"
+ },
+ {
+  "fn": "parse_year",
+  "args": [
+   "1446 AH"
+  ],
+  "expect": [
+   "H",
+   1446
+  ],
+  "kind": "hidden"
+ },
+ {
+  "fn": "parse_year",
+  "args": [
+   "٢٠١٤ م"
+  ],
+  "expect": [
+   "G",
+   2014
+  ],
+  "kind": "hidden"
+ },
+ {
+  "fn": "hijri_to_gregorian",
+  "args": [
+   1446
+  ],
+  "expect": 2024,
+  "kind": "example"
+ },
+ {
+  "fn": "hijri_to_gregorian",
+  "args": [
+   1410
+  ],
+  "expect": 1989,
+  "kind": "example"
+ },
+ {
+  "fn": "hijri_to_gregorian",
+  "args": [
+   1435
+  ],
+  "expect": 2013,
+  "kind": "edge"
+ },
+ {
+  "fn": "hijri_to_gregorian",
+  "args": [
+   1400
+  ],
+  "expect": 1979,
+  "kind": "hidden"
+ },
+ {
+  "fn": "hijri_to_gregorian",
+  "args": [
+   1
+  ],
+  "expect": 622,
+  "kind": "hidden"
+ },
+ {
+  "fn": "decade_label",
+  "args": [
+   [
+    "G",
+    2014
+   ]
+  ],
+  "expect": "2010s",
+  "kind": "example"
+ },
+ {
+  "fn": "decade_label",
+  "args": [
+   [
+    "G",
+    1999
+   ]
+  ],
+  "expect": "1990s",
+  "kind": "example"
+ },
+ {
+  "fn": "decade_label",
+  "args": [
+   [
+    "H",
+    1435
+   ]
+  ],
+  "expect": "1430s AH",
+  "kind": "edge"
+ },
+ {
+  "fn": "decade_label",
+  "args": [
+   [
+    "H",
+    1400
+   ]
+  ],
+  "expect": "1400s AH",
+  "kind": "hidden"
+ },
+ {
+  "fn": "parse_holdings",
+  "args": [
+   "RYD-01:3;JED-02:1"
+  ],
+  "expect": {
+   "RYD-01": 3,
+   "JED-02": 1
+  },
+  "kind": "example"
+ },
+ {
+  "fn": "parse_holdings",
+  "args": [
+   "RYD-01: 3; JED-02 :0 ;DMM-01:5"
+  ],
+  "expect": {
+   "RYD-01": 3,
+   "JED-02": 0,
+   "DMM-01": 5
+  },
+  "kind": "edge"
+ },
+ {
+  "fn": "parse_holdings",
+  "args": [
+   "ABH-01:2"
+  ],
+  "expect": {
+   "ABH-01": 2
+  },
+  "kind": "hidden"
+ },
+ {
+  "fn": "total_copies",
+  "args": [
+   {
+    "RYD-01": 3,
+    "JED-02": 1
+   }
+  ],
+  "expect": 4,
+  "kind": "example"
+ },
+ {
+  "fn": "total_copies",
+  "args": [
+   {}
+  ],
+  "expect": 0,
+  "kind": "edge"
+ },
+ {
+  "fn": "total_copies",
+  "args": [
+   {
+    "RYD-01": 0,
+    "JED-02": 0
+   }
+  ],
+  "expect": 0,
+  "kind": "hidden"
+ },
+ {
+  "fn": "empty_branches",
+  "args": [
+   {
+    "RYD-01": 3,
+    "JED-02": 0
+   }
+  ],
+  "expect": [
+   "JED-02"
+  ],
+  "kind": "example"
+ },
+ {
+  "fn": "empty_branches",
+  "args": [
+   {
+    "TAI-01": 0,
+    "ABH-01": 0,
+    "RYD-01": 2
+   }
+  ],
+  "expect": [
+   "ABH-01",
+   "TAI-01"
+  ],
+  "kind": "edge"
+ },
+ {
+  "fn": "empty_branches",
+  "args": [
+   {
+    "A": 1
+   }
+  ],
+  "expect": [],
+  "kind": "hidden"
+ },
+ {
+  "fn": "merge_holdings",
+  "args": [
+   {
+    "RYD-01": 3
+   },
+   {
+    "RYD-01": 2,
+    "JED-02": 1
+   }
+  ],
+  "expect": {
+   "RYD-01": 5,
+   "JED-02": 1
+  },
+  "kind": "example"
+ },
+ {
+  "fn": "merge_holdings",
+  "args": [
+   {},
+   {
+    "JED-02": 1
+   }
+  ],
+  "expect": {
+   "JED-02": 1
+  },
+  "kind": "edge"
+ },
+ {
+  "fn": "merge_holdings",
+  "args": [
+   {
+    "A": 1,
+    "B": 2
+   },
+   {
+    "B": 3
+   }
+  ],
+  "expect": {
+   "A": 1,
+   "B": 5
+  },
+  "kind": "hidden"
+ },
+ {
+  "fn": "record_key",
+  "args": [
+   {
+    "id": "R1",
+    "title": "Rihla Ibn Battuta",
+    "year": 1938
+   }
+  ],
+  "expect": "rihla ibn battuta|1938",
+  "kind": "example"
+ },
+ {
+  "fn": "record_key",
+  "args": [
+   {
+    "id": "R2",
+    "title": " rihla  ibn battuta ",
+    "year": 1938
+   }
+  ],
+  "expect": "rihla ibn battuta|1938",
+  "kind": "edge"
+ },
+ {
+  "fn": "record_key",
+  "args": [
+   {
+    "id": "R3",
+    "title": "ATLAS",
+    "year": 2001
+   }
+  ],
+  "expect": "atlas|2001",
+  "kind": "hidden"
+ },
+ {
+  "fn": "find_duplicates",
+  "args": [
+   [
+    {
+     "id": "R1",
+     "title": "A",
+     "year": 1
+    },
+    {
+     "id": "R2",
+     "title": "a",
+     "year": 1
+    },
+    {
+     "id": "R3",
+     "title": "B",
+     "year": 2
+    }
+   ]
+  ],
+  "expect": [
+   [
+    "R1",
+    "R2"
+   ]
+  ],
+  "kind": "example"
+ },
+ {
+  "fn": "find_duplicates",
+  "args": [
+   [
+    {
+     "id": "R9",
+     "title": "X",
+     "year": 1
+    },
+    {
+     "id": "R4",
+     "title": "x",
+     "year": 1
+    }
+   ]
+  ],
+  "expect": [
+   [
+    "R4",
+    "R9"
+   ]
+  ],
+  "kind": "edge"
+ },
+ {
+  "fn": "find_duplicates",
+  "args": [
+   []
+  ],
+  "expect": [],
+  "kind": "hidden"
+ },
+ {
+  "fn": "pick_master",
+  "args": [
+   [
+    {
+     "id": "R1",
+     "title": "A",
+     "year": 1,
+     "isbn": ""
+    },
+    {
+     "id": "R2",
+     "title": "A",
+     "year": 1,
+     "isbn": "123"
+    }
+   ]
+  ],
+  "expect": "R2",
+  "kind": "example"
+ },
+ {
+  "fn": "pick_master",
+  "args": [
+   [
+    {
+     "id": "R7",
+     "title": "A"
+    },
+    {
+     "id": "R3",
+     "title": "A"
+    }
+   ]
+  ],
+  "expect": "R3",
+  "kind": "edge"
+ },
+ {
+  "fn": "pick_master",
+  "args": [
+   [
+    {
+     "id": "R5",
+     "title": "A",
+     "year": 2
+    }
+   ]
+  ],
+  "expect": "R5",
+  "kind": "hidden"
+ },
+ {
+  "fn": "duplicate_report",
+  "args": [
+   [
+    {
+     "id": "R1",
+     "title": "A",
+     "year": 1
+    },
+    {
+     "id": "R2",
+     "title": "a",
+     "year": 1
+    },
+    {
+     "id": "R3",
+     "title": "B",
+     "year": 2
+    }
+   ]
+  ],
+  "expect": {
+   "groups": 1,
+   "to_merge": 1
+  },
+  "kind": "example"
+ },
+ {
+  "fn": "duplicate_report",
+  "args": [
+   []
+  ],
+  "expect": {
+   "groups": 0,
+   "to_merge": 0
+  },
+  "kind": "edge"
+ },
+ {
+  "fn": "duplicate_report",
+  "args": [
+   [
+    {
+     "id": "R1",
+     "title": "A",
+     "year": 1
+    },
+    {
+     "id": "R2",
+     "title": "A",
+     "year": 1
+    },
+    {
+     "id": "R3",
+     "title": "A",
+     "year": 1
+    }
+   ]
+  ],
+  "expect": {
+   "groups": 1,
+   "to_merge": 2
+  },
+  "kind": "hidden"
+ },
+ {
+  "fn": "to_arabic",
+  "args": [
+   "@TH",
+   "Manuscripts"
+  ],
+  "expect": "المخطوطات",
+  "kind": "example"
+ },
+ {
+  "fn": "to_arabic",
+  "args": [
+   "@TH",
+   "Poetry"
+  ],
+  "expect": "الشعر",
+  "kind": "example"
+ },
+ {
+  "fn": "to_arabic",
+  "args": [
+   "@TH",
+   "manuscripts"
+  ],
+  "expect": "المخطوطات",
+  "kind": "edge"
+ },
+ {
+  "fn": "to_arabic",
+  "args": [
+   "@TH",
+   "Astronomy"
+  ],
+  "expect": "الفلك",
+  "kind": "hidden"
+ },
+ {
+  "fn": "to_arabic",
+  "args": [
+   "@TH",
+   "MAPS"
+  ],
+  "expect": "الخرائط",
+  "kind": "hidden"
+ },
+ {
+  "fn": "to_english",
+  "args": [
+   "@TH",
+   "المخطوطات"
+  ],
+  "expect": "Manuscripts",
+  "kind": "example"
+ },
+ {
+  "fn": "to_english",
+  "args": [
+   "@TH",
+   " الخرائط "
+  ],
+  "expect": "Maps",
+  "kind": "edge"
+ },
+ {
+  "fn": "to_english",
+  "args": [
+   "@TH",
+   "الفلك"
+  ],
+  "expect": "Astronomy",
+  "kind": "hidden"
+ },
+ {
+  "fn": "to_english",
+  "args": [
+   "@TH",
+   "الطب"
+  ],
+  "expect": "Medicine",
+  "kind": "hidden"
+ },
+ {
+  "fn": "suggest",
+  "args": [
+   "@TH",
+   "Ma"
+  ],
+  "expect": [
+   "Manuals",
+   "Manuscripts",
+   "Maps"
+  ],
+  "kind": "example"
+ },
+ {
+  "fn": "suggest",
+  "args": [
+   "@TH",
+   "p"
+  ],
+  "expect": [
+   "Persian poetry",
+   "Poetry"
+  ],
+  "kind": "edge"
+ },
+ {
+  "fn": "suggest",
+  "args": [
+   "@TH",
+   "zz"
+  ],
+  "expect": [],
+  "kind": "hidden"
+ },
+ {
+  "fn": "broader_chain",
+  "args": [
+   "@TH",
+   "Manuscripts"
+  ],
+  "expect": [
+   "Manuscripts",
+   "Rare materials"
+  ],
+  "kind": "example"
+ },
+ {
+  "fn": "broader_chain",
+  "args": [
+   "@TH",
+   "Rare materials"
+  ],
+  "expect": [
+   "Rare materials"
+  ],
+  "kind": "edge"
+ },
+ {
+  "fn": "broader_chain",
+  "args": [
+   "@TH",
+   "Persian poetry"
+  ],
+  "expect": [
+   "Persian poetry",
+   "Poetry"
+  ],
+  "kind": "hidden"
+ },
+ {
+  "fn": "parse_event",
+  "args": [
+   "1932|gift|Household F-0003"
+  ],
+  "expect": {
+   "year": 1932,
+   "kind": "gift",
+   "party": "Household F-0003"
+  },
+  "kind": "example"
+ },
+ {
+  "fn": "parse_event",
+  "args": [
+   " 1960 | purchase | Dar Al-Kutub "
+  ],
+  "expect": {
+   "year": 1960,
+   "kind": "purchase",
+   "party": "Dar Al-Kutub"
+  },
+  "kind": "edge"
+ },
+ {
+  "fn": "parse_event",
+  "args": [
+   "1875|waqf|Ribat Al-Madina"
+  ],
+  "expect": {
+   "year": 1875,
+   "kind": "waqf",
+   "party": "Ribat Al-Madina"
+  },
+  "kind": "hidden"
+ },
+ {
+  "fn": "is_chronological",
+  "args": [
+   [
+    {
+     "year": 1875
+    },
+    {
+     "year": 1932
+    }
+   ]
+  ],
+  "expect": true,
+  "kind": "example"
+ },
+ {
+  "fn": "is_chronological",
+  "args": [
+   [
+    {
+     "year": 1932
+    },
+    {
+     "year": 1875
+    }
+   ]
+  ],
+  "expect": false,
+  "kind": "example"
+ },
+ {
+  "fn": "is_chronological",
+  "args": [
+   [
+    {
+     "year": 1932
+    },
+    {
+     "year": 1932
+    }
+   ]
+  ],
+  "expect": true,
+  "kind": "edge"
+ },
+ {
+  "fn": "is_chronological",
+  "args": [
+   []
+  ],
+  "expect": true,
+  "kind": "hidden"
+ },
+ {
+  "fn": "gaps",
+  "args": [
+   [
+    {
+     "year": 1875
+    },
+    {
+     "year": 1932
+    },
+    {
+     "year": 1940
+    }
+   ],
+   30
+  ],
+  "expect": [
+   [
+    1875,
+    1932
+   ]
+  ],
+  "kind": "example"
+ },
+ {
+  "fn": "gaps",
+  "args": [
+   [
+    {
+     "year": 1900
+    },
+    {
+     "year": 1930
+    }
+   ],
+   30
+  ],
+  "expect": [],
+  "kind": "edge"
+ },
+ {
+  "fn": "gaps",
+  "args": [
+   [],
+   10
+  ],
+  "expect": [],
+  "kind": "hidden"
+ },
+ {
+  "fn": "chain_summary",
+  "args": [
+   [
+    {
+     "year": 1875,
+     "kind": "waqf",
+     "party": "Ribat"
+    },
+    {
+     "year": 1932,
+     "kind": "gift",
+     "party": "Library"
+    }
+   ]
+  ],
+  "expect": "1875 waqf Ribat > 1932 gift Library",
+  "kind": "example"
+ },
+ {
+  "fn": "chain_summary",
+  "args": [
+   [
+    {
+     "year": 1960,
+     "kind": "purchase",
+     "party": "B"
+    },
+    {
+     "year": 1932,
+     "kind": "gift",
+     "party": "A"
+    }
+   ]
+  ],
+  "expect": "1932 gift A > 1960 purchase B",
+  "kind": "edge"
+ },
+ {
+  "fn": "chain_summary",
+  "args": [
+   []
+  ],
+  "expect": "",
+  "kind": "hidden"
+ }
+]

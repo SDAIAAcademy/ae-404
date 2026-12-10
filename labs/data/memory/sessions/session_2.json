@@ -1,0 +1,21 @@
+{
+ "session": 2,
+ "date": "2026-09-20",
+ "notes": [
+  {
+   "key": "patron.contact",
+   "value": "Patron P-0412, mobile 0590 000 117",
+   "kind": "personal"
+  },
+  {
+   "key": "evaluator.rubric",
+   "value": "strict rubric: any failed check fails the run",
+   "kind": "rule"
+  },
+  {
+   "key": "harness.fix_budget",
+   "value": "2 fix rounds per function",
+   "kind": "fact"
+  }
+ ]
+}
